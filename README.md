@@ -4,6 +4,21 @@
 
 ![Huanguang in neutral, wink, starry-eye and tilted closed-eye poses](poses.jpg)
 
+## Clothing and arm motion · 1.2.0
+
+[Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 36 textures](characters/huanguang/parts/runtime/)
+
+![Arm movement and fabric sway at three points during the test](sway.jpg)
+
+| Parts | Motion |
+| --- | --- |
+| Upper arms, arm warmers and gloved hands | Each side uses a shared shoulder pivot. The sleeves extend behind the jacket. Hand and wrist movement follows the arm. |
+| Left and right jacket panels | Breathing, body rotation and cloth sway move the open hems. |
+| Waist bow and two drawstrings | The knot stays near the waistband while the cords respond at different strengths to ribbon and fabric motion. |
+| Legs and shoes | Each leg and shoe has a separate texture. All four follow the lower body together. |
+
+The test uses the LangCore WebGL renderer and default physics settings with scripted arm, head and torso motion. It covers 80 frames at 20 fps. No camera input is used. This rig does not have independent elbow, finger, knee or ankle controls.
+
 ## Try the character
 
 Choose **Manual** to try head yaw, pitch and roll or move each arm independently. Use **Wink** and **Starry** to check the eye overlays. Compare **A** and **O** for the mouth shapes. If the stage cannot start WebGL 2, check hardware acceleration in your browser.
@@ -12,7 +27,7 @@ To import from GitHub, use `HGNICK/huanguang-live2d1.0`. The [package manifest](
 
 ## Artwork and rig
 
-The 23 runtime parts use a 1000 × 1530 canvas. They include the torso and legs, two arms, the head, bangs, headphones, seven parts per eye including the brow, and three mouth shapes. The renderer positions cropped textures using the bounds in the rig. The eyes, eyebrows and mouth include newly drawn details. The arms move from shoulder pivots. Fingers, legs and individual strands of back hair are not independently articulated.
+The 36 runtime textures share a 1000 × 1530 canvas. Each part has its own bounds and pivot in the rig. The eyes, eyebrows and mouth include drawn details. Back hair remains attached to the head.
 
 The four original 5440 × 3060 source PNGs remain at their original paths. Use those for editing at full resolution. The runtime textures are smaller to fit the remote loader and reduce transfer and GPU memory use.
 
