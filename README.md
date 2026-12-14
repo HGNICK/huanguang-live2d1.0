@@ -16,6 +16,10 @@ The 23 runtime parts use a 1000 × 1530 canvas. They include the torso and legs,
 
 The four original 5440 × 3060 source PNGs remain at their original paths. Use those for editing at full resolution. The runtime textures are smaller to fit the remote loader and reduce transfer and GPU memory use.
 
+## Head alignment · 1.1.2
+
+The head assembly rotates 7° clockwise relative to the original artwork. The updated neck extends behind the jaw to maintain coverage during turns and tilt. The four source images are unchanged.
+
 ## Blink refinement · 1.1.1
 
 The upper lashes follow the eyelid throughout a blink. Separate lower lashes track the lower edge. The upper and closed lash shapes were adapted from a text-only generation using RouteK Nano Banana 3.

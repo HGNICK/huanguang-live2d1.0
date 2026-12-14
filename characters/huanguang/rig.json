@@ -2,28 +2,28 @@
   "schema": 2,
   "bust": false,
   "modelName": "Huanguang",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [
-    499,
-    249
+    500.561,
+    252.973
   ],
   "neckPivot": [
-    500,
-    282
+    504,
+    280
   ],
   "eyeLCenter": [
-    527,
-    178
+    537.005,
+    185.915
   ],
   "eyeRCenter": [
-    464.5,
-    189
+    473.631,
+    189.216
   ],
   "mouthCenter": [
-    499,
-    226
+    503.364,
+    230.145
   ],
   "parts": [
     {
@@ -99,17 +99,17 @@
       "nameZh": "Head and back hair",
       "zIndex": 3,
       "pivot": [
-        499,
-        249
+        500.561,
+        252.973
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/face_base.png",
       "bounds": {
-        "x": 349,
-        "y": 17.5,
-        "w": 300,
-        "h": 276
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
       },
       "visible": true,
       "opacity": 1
@@ -121,17 +121,17 @@
       "nameZh": "Eye white R",
       "zIndex": 4,
       "pivot": [
-        458,
-        187.25
+        467.392,
+        186.687
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_sclera.png",
       "bounds": {
-        "x": 435.5,
-        "y": 173,
-        "w": 45,
-        "h": 28.5
+        "x": 443.392,
+        "y": 169.687,
+        "w": 48,
+        "h": 34
       },
       "visible": true,
       "opacity": 1
@@ -143,17 +143,17 @@
       "nameZh": "Iris R",
       "zIndex": 5,
       "pivot": [
-        464.5,
-        189
+        473.631,
+        189.216
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_iris.png",
       "bounds": {
-        "x": 454.5,
-        "y": 179,
-        "w": 20,
-        "h": 20
+        "x": 462.381,
+        "y": 177.966,
+        "w": 22.5,
+        "h": 22.5
       },
       "visible": true,
       "opacity": 1,
@@ -166,17 +166,17 @@
       "nameZh": "Starlight R",
       "zIndex": 6,
       "pivot": [
-        464.5,
-        189
+        473.631,
+        189.216
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_starry.png",
       "bounds": {
-        "x": 454.5,
-        "y": 179,
-        "w": 20,
-        "h": 20
+        "x": 462.381,
+        "y": 177.966,
+        "w": 22.5,
+        "h": 22.5
       },
       "visible": true,
       "opacity": 1,
@@ -189,17 +189,17 @@
       "nameZh": "下睫毛 R",
       "zIndex": 7,
       "pivot": [
-        458,
-        187.25
+        467.392,
+        186.687
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_lashes_lower.png",
       "bounds": {
-        "x": 435.5,
-        "y": 173,
-        "w": 45,
-        "h": 28.5
+        "x": 443.392,
+        "y": 169.687,
+        "w": 48,
+        "h": 34
       },
       "visible": true,
       "opacity": 1
@@ -211,17 +211,17 @@
       "nameZh": "Upper lashes R",
       "zIndex": 8,
       "pivot": [
-        458,
-        187.25
+        467.392,
+        186.687
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_lashes_upper.png",
       "bounds": {
-        "x": 435.5,
-        "y": 173,
-        "w": 45,
-        "h": 28.5
+        "x": 443.392,
+        "y": 169.687,
+        "w": 48,
+        "h": 34
       },
       "visible": true,
       "opacity": 1
@@ -233,17 +233,17 @@
       "nameZh": "Closed eyelid R",
       "zIndex": 9,
       "pivot": [
-        458,
-        187.25
+        467.392,
+        186.687
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_closed.png",
       "bounds": {
-        "x": 435.5,
-        "y": 173,
-        "w": 45,
-        "h": 28.5
+        "x": 443.392,
+        "y": 169.687,
+        "w": 48,
+        "h": 34
       },
       "visible": true,
       "opacity": 1
@@ -255,17 +255,17 @@
       "nameZh": "Brow R",
       "zIndex": 10,
       "pivot": [
-        454,
-        164
+        466.256,
+        163.123
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/brow_R.png",
       "bounds": {
-        "x": 434,
-        "y": 154,
-        "w": 40,
-        "h": 20
+        "x": 445.256,
+        "y": 150.873,
+        "w": 42,
+        "h": 24.5
       },
       "visible": true,
       "opacity": 1
@@ -277,17 +277,17 @@
       "nameZh": "Eye white L",
       "zIndex": 11,
       "pivot": [
-        528.75,
-        175.75
+        539.016,
+        183.895
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_sclera.png",
       "bounds": {
-        "x": 505.5,
-        "y": 162,
-        "w": 46.5,
-        "h": 27.5
+        "x": 514.266,
+        "y": 167.395,
+        "w": 49.5,
+        "h": 33
       },
       "visible": true,
       "opacity": 1
@@ -299,17 +299,17 @@
       "nameZh": "Iris L",
       "zIndex": 12,
       "pivot": [
-        527,
-        178
+        537.005,
+        185.915
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_iris.png",
       "bounds": {
-        "x": 517,
-        "y": 168,
-        "w": 20,
-        "h": 20
+        "x": 525.755,
+        "y": 174.665,
+        "w": 22.5,
+        "h": 22.5
       },
       "visible": true,
       "opacity": 1,
@@ -322,17 +322,17 @@
       "nameZh": "Starlight L",
       "zIndex": 13,
       "pivot": [
-        527,
-        178
+        537.005,
+        185.915
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_starry.png",
       "bounds": {
-        "x": 517,
-        "y": 168,
-        "w": 20,
-        "h": 20
+        "x": 525.755,
+        "y": 174.665,
+        "w": 22.5,
+        "h": 22.5
       },
       "visible": true,
       "opacity": 1,
@@ -345,17 +345,17 @@
       "nameZh": "下睫毛 L",
       "zIndex": 14,
       "pivot": [
-        528.75,
-        175.75
+        539.016,
+        183.895
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_lashes_lower.png",
       "bounds": {
-        "x": 505.5,
-        "y": 162,
-        "w": 46.5,
-        "h": 27.5
+        "x": 514.266,
+        "y": 167.395,
+        "w": 49.5,
+        "h": 33
       },
       "visible": true,
       "opacity": 1
@@ -367,17 +367,17 @@
       "nameZh": "Upper lashes L",
       "zIndex": 15,
       "pivot": [
-        528.75,
-        175.75
+        539.016,
+        183.895
       ],
       "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_lashes_upper.png",
       "bounds": {
-        "x": 505.5,
-        "y": 162,
-        "w": 46.5,
-        "h": 27.5
+        "x": 514.266,
+        "y": 167.395,
+        "w": 49.5,
+        "h": 33
       },
       "visible": true,
       "opacity": 1
@@ -389,17 +389,17 @@
       "nameZh": "Closed eyelid L",
       "zIndex": 16,
       "pivot": [
-        528.75,
-        175.75
+        539.016,
+        183.895
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_closed.png",
       "bounds": {
-        "x": 505.5,
-        "y": 162,
-        "w": 46.5,
-        "h": 27.5
+        "x": 514.266,
+        "y": 167.395,
+        "w": 49.5,
+        "h": 33
       },
       "visible": true,
       "opacity": 1
@@ -411,17 +411,17 @@
       "nameZh": "Brow L",
       "zIndex": 17,
       "pivot": [
-        522.5,
-        151.5
+        535.768,
+        159.064
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/brow_L.png",
       "bounds": {
-        "x": 500,
-        "y": 144,
-        "w": 45,
-        "h": 15
+        "x": 512.518,
+        "y": 148.814,
+        "w": 46.5,
+        "h": 20.5
       },
       "visible": true,
       "opacity": 1
@@ -433,17 +433,17 @@
       "nameZh": "Resting lips",
       "zIndex": 18,
       "pivot": [
-        499,
-        226.5
+        503.303,
+        230.641
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/mouth_closed.png",
       "bounds": {
-        "x": 486.5,
-        "y": 217.5,
-        "w": 25,
-        "h": 18
+        "x": 489.803,
+        "y": 220.141,
+        "w": 27,
+        "h": 21
       },
       "visible": true,
       "opacity": 1
@@ -455,17 +455,17 @@
       "nameZh": "Open mouth",
       "zIndex": 19,
       "pivot": [
-        499,
-        226.5
+        503.303,
+        230.641
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/mouth_cavity.png",
       "bounds": {
-        "x": 486.5,
-        "y": 217.5,
-        "w": 25,
-        "h": 18
+        "x": 489.803,
+        "y": 220.141,
+        "w": 27,
+        "h": 21
       },
       "visible": true,
       "opacity": 1
@@ -477,17 +477,17 @@
       "nameZh": "Rounded lips",
       "zIndex": 20,
       "pivot": [
-        499,
-        226.5
+        503.303,
+        230.641
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/mouth_pout.png",
       "bounds": {
-        "x": 486.5,
-        "y": 217.5,
-        "w": 25,
-        "h": 18
+        "x": 489.803,
+        "y": 220.141,
+        "w": 27,
+        "h": 21
       },
       "visible": true,
       "opacity": 1
@@ -499,17 +499,17 @@
       "nameZh": "Bangs",
       "zIndex": 21,
       "pivot": [
-        495,
-        72.5
+        518.101,
+        77.301
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/hair_bangs.png",
       "bounds": {
-        "x": 401,
-        "y": 48,
-        "w": 189,
-        "h": 240
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
       },
       "visible": true,
       "opacity": 1
@@ -521,17 +521,17 @@
       "nameZh": "Headphones",
       "zIndex": 22,
       "pivot": [
-        498.5,
-        100
+        518.223,
+        105.023
       ],
       "meshCols": 16,
       "meshRows": 16,
       "src": "parts/runtime/headphones.png",
       "bounds": {
-        "x": 381,
-        "y": 28,
-        "w": 238,
-        "h": 212
+        "x": 384.56899999999996,
+        "y": 19.201999999999998,
+        "w": 262,
+        "h": 239.5
       },
       "visible": true,
       "opacity": 1
