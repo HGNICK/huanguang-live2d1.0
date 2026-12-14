@@ -4,6 +4,16 @@
 
 ![Huanguang in neutral, wink, starry-eye and tilted closed-eye poses](poses.jpg)
 
+## Head and upper body · 1.3.0
+
+![Headset fit during turns](fit.jpg)
+
+[Watch the close-up motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/fit.mp4)
+
+The head, face and hair share nine-direction pose controls. The bangs retain softer follow-through. The headset follows a crown anchor, and the shirt moves with breathing and changes in torso direction. Enable physics and nine-axis head motion in Studio for this setup.
+
+In 40 local renderer samples with scripted turns up to 22 degrees, the crown anchor stayed fixed relative to the head. Relative displacement at the two earcup sample points stayed below 1.63 model pixels.
+
 ## Mesh attachments · 1.2.1
 
 Eleven mesh bindings keep the arms and hands connected to their sleeves, the jacket panels attached to the torso and the legs anchored to the shorts. The bow and both cords share one waistband anchor so the ends can swing freely. Shoes follow the legs. Elbows, knees and ankles have no independent controls.
