@@ -1,0 +1,1 @@
+# huanguang-live2d1.0
