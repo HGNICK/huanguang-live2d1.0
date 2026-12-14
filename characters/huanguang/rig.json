@@ -1,0 +1,116 @@
+{
+  "modelName": "Huanguang",
+  "version": "1.0.0",
+  "canvasWidth": 5440,
+  "canvasHeight": 3060,
+  "headPivot": [
+    0.5,
+    0.164
+  ],
+  "neckPivot": [
+    0.5,
+    0.19
+  ],
+  "eyeLCenter": [
+    0.51,
+    0.116
+  ],
+  "eyeRCenter": [
+    0.487,
+    0.123
+  ],
+  "mouthCenter": [
+    0.5,
+    0.148
+  ],
+  "parts": [
+    {
+      "id": "body_inner",
+      "name": "Body and neck",
+      "nameZh": "身体与颈部",
+      "group": "body",
+      "zIndex": 0,
+      "pivot": [
+        0.5,
+        0.39
+      ],
+      "meshCols": 16,
+      "meshRows": 24,
+      "src": "parts/body_inner.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 5440,
+        "h": 3060
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Head and back hair",
+      "nameZh": "头部与后发",
+      "group": "head",
+      "zIndex": 1,
+      "pivot": [
+        0.5,
+        0.164
+      ],
+      "meshCols": 16,
+      "meshRows": 24,
+      "src": "parts/face_base.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 5440,
+        "h": 3060
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs",
+      "nameZh": "刘海",
+      "group": "hair",
+      "zIndex": 2,
+      "pivot": [
+        0.5,
+        0.04
+      ],
+      "meshCols": 16,
+      "meshRows": 24,
+      "src": "parts/hair_bangs.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 5440,
+        "h": 3060
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "headphones",
+      "name": "Headphones",
+      "nameZh": "耳机",
+      "group": "head",
+      "zIndex": 3,
+      "pivot": [
+        0.5,
+        0.164
+      ],
+      "meshCols": 16,
+      "meshRows": 24,
+      "src": "parts/headphones.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 5440,
+        "h": 3060
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": {
+    "en": "Huanguang",
+    "zh-CN": "幻光"
+  },
+  "description": "Four-layer full-body character artwork",
+  "author": "HGNICK",
+  "characters": [
+    {
+      "id": "huanguang",
+      "pack": "characters/huanguang/pack.json"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "huanguang",
+  "order": 100,
+  "accent": "#ed819c",
+  "assetBase": ".",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "icon"
+  },
+  "i18n": {
+    "en": {
+      "name": "Huanguang",
+      "studioTitle": "Huanguang Live2D",
+      "tagline": "Four-layer character",
+      "featureHint": "Face and eyes are painted together.",
+      "keywords": "huanguang"
+    },
+    "zh-CN": {
+      "name": "幻光",
+      "studioTitle": "幻光 Live2D",
+      "tagline": "四层角色立绘",
+      "featureHint": "眼睛与脸部合并在同一层。",
+      "keywords": "幻光"
+    }
+  }
+}
