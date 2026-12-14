@@ -2,9 +2,12 @@
   "schema": 1,
   "name": {
     "en": "Huanguang",
-    "zh-CN": "幻光"
+    "zh-CN": "幻光",
+    "zh-TW": "幻光",
+    "ja": "幻光",
+    "ko": "환광"
   },
-  "description": "Four-layer full-body character artwork",
+  "description": "Huanguang for LangCore Studio: 21 runtime parts and four original PNG layers.",
   "author": "HGNICK",
   "characters": [
     {
