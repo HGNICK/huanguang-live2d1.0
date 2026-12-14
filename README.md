@@ -4,6 +4,12 @@
 
 ![Huanguang in neutral, wink, starry-eye and tilted closed-eye poses](poses.jpg)
 
+## Mesh attachments · 1.2.1
+
+Eleven mesh bindings keep the arms and hands connected to their sleeves, the jacket panels attached to the torso and the legs anchored to the shorts. The bow and both cords share one waistband anchor so the ends can swing freely. Shoes follow the legs. Elbows, knees and ankles have no independent controls.
+
+Across 40 sampled frames in the local LangCore renderer, the separation at each of the 11 bound points stayed below 0.001 model pixels. This measures the anchors only.
+
 ## Clothing and arm motion · 1.2.0
 
 [Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 36 textures](characters/huanguang/parts/runtime/)

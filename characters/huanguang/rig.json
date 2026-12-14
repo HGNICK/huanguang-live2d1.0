@@ -2,7 +2,7 @@
   "schema": 2,
   "bust": false,
   "modelName": "Huanguang",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [
@@ -46,7 +46,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 0
+      "zIndex": 0,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [
+          350.10526315789474,
+          491.9858611825193
+        ]
+      }
     },
     {
       "id": "hand_R",
@@ -68,7 +75,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 1
+      "zIndex": 1,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [
+          248.21052631578948,
+          725.1928020565553
+        ]
+      }
     },
     {
       "id": "sleeve_R",
@@ -112,7 +126,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 3
+      "zIndex": 3,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [
+          651.578947368421,
+          495.353470437018
+        ]
+      }
     },
     {
       "id": "hand_L",
@@ -134,7 +155,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 4
+      "zIndex": 4,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [
+          748.421052631579,
+          733.611825192802
+        ]
+      }
     },
     {
       "id": "sleeve_L",
@@ -164,8 +192,8 @@
       "nameZh": "右腿",
       "group": "body",
       "pivot": [
-        397.2631578947368,
-        777.3907455012853
+        396.42105263157896,
+        888.521850899743
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -178,7 +206,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 6
+      "zIndex": 6,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          396.42105263157896,
+          763.0784061696658
+        ]
+      }
     },
     {
       "id": "shoe_R",
@@ -209,7 +244,7 @@
       "group": "body",
       "pivot": [
         561.4736842105262,
-        790.0192802056556
+        888.521850899743
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -222,7 +257,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 8
+      "zIndex": 8,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          561.4736842105262,
+          779.9164524421594
+        ]
+      }
     },
     {
       "id": "shoe_L",
@@ -274,8 +316,8 @@
       "nameZh": "右侧外套",
       "group": "body",
       "pivot": [
-        385.4736842105263,
-        422.94987146529564
+        371.1578947368421,
+        631.741645244216
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -288,7 +330,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 11
+      "zIndex": 11,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          385.47368421052636,
+          449.8907455012853
+        ]
+      }
     },
     {
       "id": "jacket_torso_L",
@@ -296,8 +345,8 @@
       "nameZh": "左侧外套",
       "group": "body",
       "pivot": [
-        608.6315789473683,
-        422.94987146529564
+        633.0526315789473,
+        631.741645244216
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -310,7 +359,14 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 12
+      "zIndex": 12,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          606.9473684210527,
+          449.8907455012853
+        ]
+      }
     },
     {
       "id": "ribbon_drawstring_R",
@@ -318,8 +374,8 @@
       "nameZh": "右抽绳",
       "group": "body",
       "pivot": [
-        470.52631578947364,
-        636.793059125964
+        470.5263157894737,
+        654.4730077120823
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -333,7 +389,14 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.34,
-      "zIndex": 13
+      "zIndex": 13,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          473.89473684210526,
+          636.793059125964
+        ]
+      }
     },
     {
       "id": "ribbon_drawstring_L",
@@ -342,7 +405,7 @@
       "group": "body",
       "pivot": [
         477.2631578947368,
-        636.793059125964
+        654.4730077120823
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -356,7 +419,14 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.28,
-      "zIndex": 14
+      "zIndex": 14,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          473.89473684210526,
+          636.793059125964
+        ]
+      }
     },
     {
       "id": "ribbon_waist_bow",
@@ -365,7 +435,7 @@
       "group": "body",
       "pivot": [
         473.89473684210526,
-        635.1092544987147
+        658.6825192802057
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -379,7 +449,14 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.09,
-      "zIndex": 15
+      "zIndex": 15,
+      "grip": {
+        "part": "body_inner",
+        "at": [
+          473.89473684210526,
+          636.793059125964
+        ]
+      }
     },
     {
       "id": "face_base",
