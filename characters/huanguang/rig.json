@@ -2,7 +2,7 @@
   "schema": 2,
   "bust": false,
   "modelName": "Huanguang",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [
@@ -124,7 +124,7 @@
         458,
         187.25
       ],
-      "meshCols": 16,
+      "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_sclera.png",
       "bounds": {
@@ -183,16 +183,38 @@
       "clipBy": "eye_R_sclera"
     },
     {
-      "id": "eye_R_lashes_upper",
+      "id": "eye_R_lashes_lower",
       "group": "face",
-      "name": "Upper lashes R",
-      "nameZh": "Upper lashes R",
+      "name": "Lower lashes R",
+      "nameZh": "下睫毛 R",
       "zIndex": 7,
       "pivot": [
         458,
         187.25
       ],
-      "meshCols": 16,
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 435.5,
+        "y": 173,
+        "w": 45,
+        "h": 28.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes R",
+      "nameZh": "Upper lashes R",
+      "zIndex": 8,
+      "pivot": [
+        458,
+        187.25
+      ],
+      "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_R_lashes_upper.png",
       "bounds": {
@@ -209,7 +231,7 @@
       "group": "face",
       "name": "Closed eyelid R",
       "nameZh": "Closed eyelid R",
-      "zIndex": 8,
+      "zIndex": 9,
       "pivot": [
         458,
         187.25
@@ -231,7 +253,7 @@
       "group": "face",
       "name": "Brow R",
       "nameZh": "Brow R",
-      "zIndex": 9,
+      "zIndex": 10,
       "pivot": [
         454,
         164
@@ -253,12 +275,12 @@
       "group": "face",
       "name": "Eye white L",
       "nameZh": "Eye white L",
-      "zIndex": 10,
+      "zIndex": 11,
       "pivot": [
         528.75,
         175.75
       ],
-      "meshCols": 16,
+      "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_sclera.png",
       "bounds": {
@@ -275,7 +297,7 @@
       "group": "face",
       "name": "Iris L",
       "nameZh": "Iris L",
-      "zIndex": 11,
+      "zIndex": 12,
       "pivot": [
         527,
         178
@@ -298,7 +320,7 @@
       "group": "face",
       "name": "Starlight L",
       "nameZh": "Starlight L",
-      "zIndex": 12,
+      "zIndex": 13,
       "pivot": [
         527,
         178
@@ -317,16 +339,38 @@
       "clipBy": "eye_L_sclera"
     },
     {
-      "id": "eye_L_lashes_upper",
+      "id": "eye_L_lashes_lower",
       "group": "face",
-      "name": "Upper lashes L",
-      "nameZh": "Upper lashes L",
-      "zIndex": 13,
+      "name": "Lower lashes L",
+      "nameZh": "下睫毛 L",
+      "zIndex": 14,
       "pivot": [
         528.75,
         175.75
       ],
-      "meshCols": 16,
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 505.5,
+        "y": 162,
+        "w": 46.5,
+        "h": 27.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes L",
+      "nameZh": "Upper lashes L",
+      "zIndex": 15,
+      "pivot": [
+        528.75,
+        175.75
+      ],
+      "meshCols": 32,
       "meshRows": 16,
       "src": "parts/runtime/eye_L_lashes_upper.png",
       "bounds": {
@@ -343,7 +387,7 @@
       "group": "face",
       "name": "Closed eyelid L",
       "nameZh": "Closed eyelid L",
-      "zIndex": 14,
+      "zIndex": 16,
       "pivot": [
         528.75,
         175.75
@@ -365,7 +409,7 @@
       "group": "face",
       "name": "Brow L",
       "nameZh": "Brow L",
-      "zIndex": 15,
+      "zIndex": 17,
       "pivot": [
         522.5,
         151.5
@@ -387,7 +431,7 @@
       "group": "face",
       "name": "Resting lips",
       "nameZh": "Resting lips",
-      "zIndex": 16,
+      "zIndex": 18,
       "pivot": [
         499,
         226.5
@@ -409,7 +453,7 @@
       "group": "face",
       "name": "Open mouth",
       "nameZh": "Open mouth",
-      "zIndex": 17,
+      "zIndex": 19,
       "pivot": [
         499,
         226.5
@@ -431,7 +475,7 @@
       "group": "face",
       "name": "Rounded lips",
       "nameZh": "Rounded lips",
-      "zIndex": 18,
+      "zIndex": 20,
       "pivot": [
         499,
         226.5
@@ -453,7 +497,7 @@
       "group": "hair",
       "name": "Bangs",
       "nameZh": "Bangs",
-      "zIndex": 19,
+      "zIndex": 21,
       "pivot": [
         495,
         72.5
@@ -475,7 +519,7 @@
       "group": "head",
       "name": "Headphones",
       "nameZh": "Headphones",
-      "zIndex": 20,
+      "zIndex": 22,
       "pivot": [
         498.5,
         100
