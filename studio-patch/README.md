@@ -2,6 +2,27 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.11 与 1.10 对比 / Comparing 1.11 and 1.10
+
+2026-12-15 · [完整源码差异 / Full patch](huanguang-1.11.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
+
+从原始 langcore-source_2.zip 解压目录运行，只应用 1.11 补丁。  
+Apply only the 1.11 patch from a clean extraction of the supplied source. Substitute the local patch path.
+
+```sh
+git apply --check /path/to/huanguang-1.11.patch
+git apply /path/to/huanguang-1.11.patch
+npm ci
+npm run build
+npm run dev
+```
+
+加载幻光 1.11.0。调整后的头带依赖九轴网格。标准版请开启此选项。补丁版保留正面锁定，并在本地物理输出上平滑呼吸、胸部和发束响应。  
+Load Huanguang 1.11.0. Enable nine-axis head grids in standard Studio for the headband adjustment. The patch keeps the forward lock and filters breathing, chest and hair channels in the local physics pipeline.
+
+测试使用 80 帧脚本预览，逐帧检查头带下方的透明间隙。结果仅适用于测试姿势和分辨率。  
+All 80 frames of the scripted preview were checked for transparent gaps under the arch. Results apply to the tested poses and resolution.
+
 ## 1.10 与 1.9 对比 / Comparing 1.10 and 1.9
 
 2026-12-15 · [完整源码差异 / Full source patch](huanguang-1.10.patch) · [AGPL-3.0-only](AGPL-3.0.txt)

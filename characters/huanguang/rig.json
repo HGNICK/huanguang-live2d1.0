@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "bust": {
-    "left": [548,409],
-    "right": [453,409],
-    "radius": [78,74],
-    "amount": 0.17
+    "left": [552,410],
+    "right": [458,410],
+    "radius": [74,76],
+    "amount": 0.19
   },
   "modelName": "Huanguang",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [503,266],
@@ -385,7 +385,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.35,
+      "physicsScale": 0.41,
       "grip": {
         "part": "face_base",
         "at": [392,143]
@@ -409,7 +409,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.76,
+      "physicsScale": 0.64,
       "grip": {
         "part": "face_base",
         "at": [392,143]
@@ -433,7 +433,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.35,
+      "physicsScale": 0.41,
       "grip": {
         "part": "face_base",
         "at": [632,143]
@@ -457,7 +457,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.76,
+      "physicsScale": 0.64,
       "grip": {
         "part": "face_base",
         "at": [632,143]
@@ -827,7 +827,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.24,
+      "physicsScale": 0.18,
       "grip": {
         "part": "face_base",
         "at": [440,193]
@@ -851,7 +851,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.24,
+      "physicsScale": 0.18,
       "grip": {
         "part": "face_base",
         "at": [601,193]
@@ -875,7 +875,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.08,
+      "physicsScale": 1.12,
       "grip": {
         "part": "face_base",
         "at": [498,106]
@@ -899,7 +899,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.75,
+      "physicsScale": 1.55,
       "grip": {
         "part": "face_base",
         "at": [498,106]
@@ -923,7 +923,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.65,
+      "physicsScale": 0.69,
       "grip": {
         "part": "face_base",
         "at": [448,144]
@@ -947,7 +947,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.03,
+      "physicsScale": 0.94,
       "grip": {
         "part": "face_base",
         "at": [448,144]
@@ -995,7 +995,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.03,
+      "physicsScale": 0.94,
       "grip": {
         "part": "face_base",
         "at": [566,144]
@@ -1007,15 +1007,15 @@
       "name": "Headphones",
       "nameZh": "Headphones",
       "zIndex": 46,
-      "pivot": [510,36],
+      "pivot": [512,30],
       "meshCols": 32,
       "meshRows": 34,
       "src": "parts/runtime/headphones.png",
       "bounds": {
-        "x": 371,
-        "y": -16,
+        "x": 375,
+        "y": -6,
         "w": 267,
-        "h": 284
+        "h": 271
       },
       "visible": true,
       "opacity": 1,
@@ -1617,6 +1617,44 @@
         "downRight": {
           "dx": [0,0,0,0,3,3,3,3,21.6,21.6,21.6,21.6,30,30,30,30],
           "dy": [0,0,0,0,-0.9,-0.9,-0.9,-0.9,-6.48,-6.48,-6.48,-6.48,-9,-9,-9,-9]
+        }
+      },
+      "headphones": {
+        "center": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "left": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "right": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "up": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "down": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
         }
       }
     }

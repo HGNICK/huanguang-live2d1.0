@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.10.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.11.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -28,6 +28,18 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.11.0 · 耳机贴合与动态对比 / Headband fit and motion
+
+![左 1.10，右 1.11 / Left 1.10, right 1.11](headband.jpg)
+
+[动态预览 / Motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/breathe.mp4) · [完整补丁 / Full patch](studio-patch/huanguang-1.11.patch)
+
+调整头带弧度和耳罩位置，收紧鬓发摆幅。开启九轴头部网格后，同倍率正面近景中头带下方的最大透明间隙由 17 像素降至 0。  
+Refitted the arch and earcups and reduced temple hair travel. With nine-axis grids enabled, the largest transparent gap under the band in the matched front close-up fell from 17 pixels to zero.
+
+补丁版对呼吸和胸部运动分别做平滑处理，减弱追踪抖动。前发、侧发与后发共享部分运动，发梢保留延迟。正面锁定和关节控制保留。  
+The patch smooths breathing and chest motion separately to reduce tracker jitter. Fringe, side and rear hair share part of their motion while retaining tip lag. The forward lock and joint controls remain active.
 
 ### 1.10.0 · 站姿前后对比 / Stance before and after
 
