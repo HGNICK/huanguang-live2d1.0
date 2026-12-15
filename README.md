@@ -1,4 +1,8 @@
-# Huanguang · 幻光
+# Source · [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) · [语核酱 LangCore · NB3 Live2D v3](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/rig.json)
+
+Original Studio and reference character by [Misakago](https://github.com/Misakago). The uploaded Studio source identifies the bundled model as `langcore`. Its [character asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) credits Misakago and LangCore Live2D Studio Contributors © 2026 and specifies [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Huanguang uses its own artwork and rig. The reference model is used for comparison only.
+
+## Huanguang · 幻光
 
 [Open Huanguang in LangCore Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [Original PNGs](characters/huanguang/parts/) · [Runtime textures](characters/huanguang/parts/runtime/)
 
