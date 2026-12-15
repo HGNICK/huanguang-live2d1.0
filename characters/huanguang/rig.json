@@ -7,7 +7,7 @@
     "amount": 0.17
   },
   "modelName": "Huanguang",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [503,266],
@@ -21,9 +21,9 @@
       "name": "Right upper arm and jacket sleeve",
       "nameZh": "右上臂与短袖",
       "group": "body",
-      "pivot": [381,339],
+      "pivot": [376,350],
       "meshCols": 24,
-      "meshRows": 46,
+      "meshRows": 54,
       "src": "parts/runtime/arm_R.png",
       "bounds": {
         "x": 180,
@@ -44,9 +44,9 @@
       "name": "Left upper arm and jacket sleeve",
       "nameZh": "左上臂与短袖",
       "group": "body",
-      "pivot": [627,339],
+      "pivot": [632,350],
       "meshCols": 24,
-      "meshRows": 46,
+      "meshRows": 54,
       "src": "parts/runtime/arm_L.png",
       "bounds": {
         "x": 598.9473684210527,
@@ -170,7 +170,7 @@
       "name": "Right jacket panel",
       "nameZh": "右侧外套",
       "group": "body",
-      "pivot": [356,681],
+      "pivot": [352,695],
       "meshCols": 20,
       "meshRows": 28,
       "src": "parts/runtime/jacket_torso_R.png",
@@ -185,7 +185,7 @@
       "zIndex": 7,
       "grip": {
         "part": "body_inner",
-        "at": [383,433]
+        "at": [384,452]
       }
     },
     {
@@ -193,7 +193,7 @@
       "name": "Left jacket panel",
       "nameZh": "左侧外套",
       "group": "body",
-      "pivot": [644,694],
+      "pivot": [649,709],
       "meshCols": 20,
       "meshRows": 28,
       "src": "parts/runtime/jacket_torso_L.png",
@@ -208,7 +208,7 @@
       "zIndex": 8,
       "grip": {
         "part": "body_inner",
-        "at": [616,433]
+        "at": [617,452]
       }
     },
     {
@@ -216,7 +216,7 @@
       "name": "Right drawstring",
       "nameZh": "右抽绳",
       "group": "body",
-      "pivot": [462,689],
+      "pivot": [462,704],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/ribbon_drawstring_R.png",
@@ -228,7 +228,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "physicsScale": 0.28,
+      "physicsScale": 0.39,
       "zIndex": 9,
       "grip": {
         "part": "body_inner",
@@ -240,7 +240,7 @@
       "name": "Left drawstring",
       "nameZh": "左抽绳",
       "group": "body",
-      "pivot": [486,689],
+      "pivot": [485,704],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/ribbon_drawstring_L.png",
@@ -252,7 +252,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "physicsScale": 0.245,
+      "physicsScale": 0.32,
       "zIndex": 10,
       "grip": {
         "part": "body_inner",
@@ -288,9 +288,9 @@
       "name": "Right hand and glove",
       "nameZh": "右手与手套",
       "group": "body",
-      "pivot": [381,339],
+      "pivot": [376,350],
       "meshCols": 24,
-      "meshRows": 32,
+      "meshRows": 40,
       "src": "parts/runtime/hand_R.png",
       "bounds": {
         "x": 180,
@@ -311,9 +311,9 @@
       "name": "Right arm warmer",
       "nameZh": "右袖套",
       "group": "body",
-      "pivot": [381,339],
+      "pivot": [376,350],
       "meshCols": 24,
-      "meshRows": 32,
+      "meshRows": 40,
       "src": "parts/runtime/sleeve_R.png",
       "bounds": {
         "x": 180,
@@ -330,9 +330,9 @@
       "name": "Left hand and glove",
       "nameZh": "左手与手套",
       "group": "body",
-      "pivot": [627,339],
+      "pivot": [632,350],
       "meshCols": 24,
-      "meshRows": 32,
+      "meshRows": 40,
       "src": "parts/runtime/hand_L.png",
       "bounds": {
         "x": 598.9473684210527,
@@ -353,9 +353,9 @@
       "name": "Left arm warmer",
       "nameZh": "左袖套",
       "group": "body",
-      "pivot": [627,339],
+      "pivot": [632,350],
       "meshCols": 24,
-      "meshRows": 32,
+      "meshRows": 40,
       "src": "parts/runtime/sleeve_L.png",
       "bounds": {
         "x": 598.9473684210527,
@@ -385,7 +385,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.4,
+      "physicsScale": 0.35,
       "grip": {
         "part": "face_base",
         "at": [392,143]
@@ -409,7 +409,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.68,
+      "physicsScale": 0.76,
       "grip": {
         "part": "face_base",
         "at": [392,143]
@@ -433,7 +433,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.4,
+      "physicsScale": 0.35,
       "grip": {
         "part": "face_base",
         "at": [632,143]
@@ -457,7 +457,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.68,
+      "physicsScale": 0.76,
       "grip": {
         "part": "face_base",
         "at": [632,143]

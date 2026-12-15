@@ -1,0 +1,145 @@
+--- a/src/engine/physics.ts
++++ b/src/engine/physics.ts
+@@ -23,7 +23,13 @@
+  * - Smooth shoulder/sleeve arm follow-through
+  * - 2D under-damped bust spring (drives the renderer's local chest mesh-deform field)
+  */
++export const hgDelays = new WeakMap<ParamValues, Float64Array>();
+ export class Live2DPhysicsEngine {
++  // Huanguang 1.8, 2026-12-15. Two cascaded responses per arm, in seconds.
++  private readonly hgState = new Float64Array(4);
++  private readonly hgOffsets = new Float64Array(4);
++  private hgReady = false;
++
+   private hairFrontChain = new MultiPendulumChain([
+     { length: 0.8, reaction: 0.95, damping: 6.4, stiffness: 52, scale: 1.0 },
+   ]);
+@@ -101,6 +107,7 @@
+   private outParams: ParamValues = createDefaultParams();
+ 
+   public reset(): void {
++    this.hgReady = false;
+     this.hairFrontChain.reset();
+     this.hairSideChain.reset();
+     this.hairBackChain.reset();
+@@ -382,6 +389,18 @@
+     this.prevGazeY = out.ParamEyeBallY;
+     this.prevEyeOpen = (out.ParamEyeLOpen + out.ParamEyeROpen) * 0.5;
+ 
++    for (let k = 0; k < 4; k += 2) {
++      const arm = k === 0 ? out.ParamArmL : out.ParamArmR;
++      const inputAngle = Number.isFinite(arm) ? Math.min(1, Math.max(-1, arm)) : 0;
++      const state = this.hgState;
++      if (!this.hgReady || !config.enabled) state[k] = state[k + 1] = inputAngle;
++      state[k] += (inputAngle - state[k]) * -Math.expm1(-dt / 0.075);
++      state[k+1] += (state[k] - state[k+1]) * -Math.expm1(-dt / 0.105);
++      this.hgOffsets[k] = Math.tanh(state[k] - inputAngle);
++      this.hgOffsets[k+1] = Math.tanh(state[k+1] - inputAngle);
++    }
++    this.hgReady = config.enabled;
++    hgDelays.set(out, this.hgOffsets);
+     return out;
+   }
+ 
+--- a/src/engine/webglRenderer.ts
++++ b/src/engine/webglRenderer.ts
+@@ -1,3 +1,4 @@
++import { hgDelays } from './physics.ts';
+ import {
+   PARAM_DEFINITIONS,
+   type CharacterRenderConfig,
+@@ -1430,6 +1431,7 @@
+   private tmpY = 0;
+   private lastParams = new Float32Array(PARAM_KEYS.length);
+   private lastParamsValid = false;
++  private hgSettling = false;
+   private lastHead9AxisActive = false;
+   private drawOrderAngleX = NaN;
+   private hitPixel = new Uint8Array(4);
+@@ -3212,7 +3214,15 @@
+     const tailSpine = anchors.tailSpine;
+ 
+     // Precompute unified shoulder/fin/headdress/hair parent anchors for zero-seam sub-parts
++    // Huanguang changes, 2026-12-15. Preserve the upstream path for every other rig.
++    const hg = this.manifest?.modelName === 'Huanguang' &&
++      this.manifest.version === '1.8.0' && this.manifest.canvasWidth === 1000 &&
++      this.manifest.canvasHeight === 1530;
++    const delay = hg ? hgDelays.get(p) : undefined;
+     const isLeftArm = part.sideSign >= 0;
++    const armIndex = isLeftArm ? 0 : 2;
++    const elbowLag = delay?.[armIndex] ?? 0;
++    const wristLag = delay?.[armIndex + 1] ?? 0;
+     const armShX = isLeftArm
+       ? anchors.hasArmL ? anchors.armLRootX : rootX
+       : anchors.hasArmR ? anchors.armRRootX : rootX;
+@@ -3383,7 +3393,19 @@
+           const lapelSpread =
+             (u - 0.5) * (breath * 7.8 + Math.abs(bx) * 3.5) * (0.35 + v * 0.65);
+           const hemFloat = p.ParamSkirtSway * 7.0 * v * Math.sqrt(v);
+-          x += lapelSpread + hemFloat;
++          if (hg) {
++            // The edge next to the arm opens with the sleeve. The free hem follows cloth inertia.
++            const side = part.meta.id.endsWith('_L') ? 1 : -1;
++            const lift = (side > 0 ? p.ParamArmL : p.ParamArmR)
++              + 0.72 * (delay?.[side > 0 ? 1 : 3] ?? 0);
++            const outer = side > 0 ? u : 1 - u;
++            const free = v * v * (3 - 2 * v);
++            x += lapelSpread * 0.72 + hemFloat * (0.42 + 1.48 * free)
++              + side * outer * free * (Math.max(0, lift) * 9 + Math.min(0, lift) * 3);
++            y -= free * outer * (Math.max(0, lift) * 7 + Math.abs(hemFloat) * 0.33);
++          } else {
++            x += lapelSpread + hemFloat;
++          }
+           this.evalBodyPointInPlace(x, y, 1.1, true);
+           x = this.tmpX;
+           y = this.tmpY;
+@@ -3535,7 +3557,36 @@
+           const manualSwing = armParam * 0.25 * (isLeftArm ? -1 : 1);
+           const armV = Math.max(0, Math.min(1, (by0 - armTopY) / armH));
+           const cuffWeight = Math.pow(armV, 1.65);
+-          x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          if (hg) {
++            // Rest-space coordinates keep the sleeve and hand on the same curve.
++            const dir = isLeftArm ? -1 : 1;
++            const elbowX = 504 - dir * 174;
++            const wristX = 504 - dir * 255.79;
++            const bend = Math.max(0, Math.min(1, (by0 - 485) / 98));
++            const wrist = Math.max(0, Math.min(1, (by0 - 701) / 53));
++            const flex = -dir * (0.12 * Math.max(0, armParam) + 0.072 * Math.max(0, -armParam))
++              - 0.038 * p.ParamRibbonSway + dir * 0.23 * elbowLag;
++            // Shoulder elevation fades at the jacket seam. All three layers share rest space.
++            const lift = Math.max(0, armParam);
++            const reach = Math.min(1, Math.max(0, (by0 - 318) / 150));
++            y -= 6 * lift * reach * reach * (3 - 2 * reach);
++            x += dir * 3 * p.ParamSkirtSway * reach * (1 - reach);
++            const cloth = Math.sin(Math.PI * Math.max(0, Math.min(1, (by0 - 535) / 155)));
++            x += cloth * (0.9 * p.ParamRibbonSway + dir * wristLag * 8);
++            if (wrist > 0) {
++              this.rotate2DInPlace(x, y, wristX, 725.19,
++                (dir * (armParam * 0.052 + 0.29 * (wristLag - elbowLag)) - p.ParamSkirtSway * 0.044) * wrist * wrist * (3 - 2 * wrist));
++              x = this.tmpX;
++              y = this.tmpY;
++            }
++            if (bend > 0) {
++              this.rotate2DInPlace(x, y, elbowX, 534, flex * bend * bend * (3 - 2 * bend));
++              x = this.tmpX + p.ParamRibbonSway * 2.8 * cuffWeight;
++              y = this.tmpY;
++            }
++          } else {
++            x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          }
+ 
+           this.rotate2DInPlace(x, y, armShX, armShY, breathSwing + physicsSwing + manualSwing);
+           const armLocalX = this.tmpX - armShX;
+@@ -4572,7 +4623,10 @@
+     if (head9AxisChanged) {
+       this.lastHead9AxisActive = active9Axis;
+     }
+-    const frameChanged = this.shouldDeformFrame(params) || head9AxisChanged;
++    const delayed = manifest.modelName === 'Huanguang' && manifest.version === '1.8.0'
++      && hgDelays.get(params)?.some(value => Math.abs(value) > 1e-6);
++    const frameChanged = this.shouldDeformFrame(params) || head9AxisChanged || !!delayed || this.hgSettling;
++    this.hgSettling = !!delayed;
+ 
+     let anyDirty = frameChanged;
+     if (!anyDirty) {

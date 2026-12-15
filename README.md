@@ -12,7 +12,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.7.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.8.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -26,6 +26,17 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.8.0 · 肩臂与衣摆联动对比 / Arm and jacket motion
+
+[同动作对比视频 / Matched motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/follow.mp4) · [1.8 源码补丁 / Source patch](studio-patch/huanguang-1.8.patch) · [安装及署名 / Installation and credits](studio-patch/README.md)
+
+- 左侧 01 · 标准版调整肩轴、袖口网格和衣襟固定点，增加抽绳与外层后发的摆幅。  
+  Left 01 · The standard rig revises shoulder pivots, sleeve meshes and jacket anchors. The cords and outer rear locks have more travel.
+- 右侧 02 · 补丁版左右手臂分别响应。肩部先抬起，手肘、手腕和外套下摆依次跟随。  
+  Right 02 · The patch gives each arm its own response. The shoulder lifts first, followed by the elbow, wrist and jacket hem.
+- 使用相同的 40 个脚本姿势，补丁版袖口接缝最大采样偏差从 1.7 的 0.1205 降至 0.0627 个模型像素。  
+  In 40 matched scripted poses, the maximum sampled sleeve seam offset fell from 0.1205 model pixels in the 1.7 patch to 0.0627 in 1.8.
 
 ### 1.7.0 · 标准版与源码补丁对比 / Standard vs. patched motion
 
