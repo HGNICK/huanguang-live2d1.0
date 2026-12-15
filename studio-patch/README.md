@@ -2,6 +2,27 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.10 与 1.9 对比 / Comparing 1.10 and 1.9
+
+2026-12-15 · [完整源码差异 / Full source patch](huanguang-1.10.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
+
+使用未修改的 langcore-source_2.zip 源码，仅应用 1.10 补丁。已包含 1.9 的关节与发束控制。  
+Start with a clean extraction of langcore-source_2.zip. Apply only the 1.10 patch. It includes the 1.9 joint and hair controls.
+
+```sh
+git apply --check /path/to/huanguang-1.10.patch
+git apply /path/to/huanguang-1.10.patch
+npm ci
+npm run build
+npm run dev
+```
+
+导入幻光 1.10.0。无论输入来源，渲染时都会将头部与躯干角度、身体位移及视线偏移归零。摄像机平移和缩放仍可用。  
+Import Huanguang 1.10.0. The renderer neutralizes head and torso angles, body translation and gaze offsets for this rig across input modes. Camera pan and zoom remain available.
+
+测试中双脚在 40 个采样姿势下保持固定。呼吸与布料物理仍可使上身轻微移动。  
+Both shoes stayed fixed in 40 sampled poses. Breathing and cloth physics can still produce small upper-body movements.
+
 ## 1.9 与 1.8 对比 / Comparing 1.9 and 1.8
 
 2026-12-15 · [幻光 1.9 完整补丁 / Huanguang 1.9 full patch](huanguang-1.9.patch) · [AGPL-3.0-only](AGPL-3.0.txt)

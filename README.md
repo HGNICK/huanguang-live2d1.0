@@ -8,11 +8,13 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [10 秒预览 / 10-second preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/locks.mp4) · [绑定 / Rig](characters/huanguang/rig.json)
 
-![幻光转头测试 / Huanguang head turns](locks.jpg)
+[最新站姿 / Current stance](stance.jpg) · [正面动作 / Front-facing motion](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/upright.mp4)
+
+![历史版本幻光转头测试 / Huanguang head turns](locks.jpg)
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.9.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.10.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -26,6 +28,18 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.10.0 · 站姿前后对比 / Stance before and after
+
+![左 1.9，右 1.10 / Left 1.9, right 1.10](stance.jpg)
+
+[正面动作预览 / Front-facing motion](upright.mp4) · [1.10 完整补丁 / Full patch](studio-patch/huanguang-1.10.patch)
+
+标准角色包对齐腰线、骨盆、膝盖、脚踝和鞋底。原始图层保持不变。标准 Studio 仍可通过追踪改变朝向。  
+The character package realigns the waist, hips, knees, ankles and soles while preserving the original source layers. Standard Studio can still turn the character during tracking.
+
+1.10 补丁将头部、身体和视线锁定在正面，保留呼吸、眨眼、口型、独立关节与发束物理。此前的转头预览展示旧版本。  
+The 1.10 patch locks head, body and gaze forward. Breathing, blinking, mouth shapes, joints and hair physics remain active. Turn previews below show earlier versions.
 
 ### 1.9.0 · 独立关节与统一发束控制 / Independent joints and shared hair motion
 
