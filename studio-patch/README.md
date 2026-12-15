@@ -2,6 +2,27 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.12 与 1.11 对比 / Comparing 1.12 and 1.11
+
+2026-12-15 · [完整源码差异 / Full patch](huanguang-1.12.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
+
+从原始 langcore-source_2.zip 解压目录运行，仅应用 1.12 补丁，导入幻光 1.12.0。  
+Use a clean extraction of the supplied Studio source. Substitute the local patch path. Apply only this patch and import Huanguang 1.12.0.
+
+```sh
+git apply --check /path/to/huanguang-1.12.patch
+git apply /path/to/huanguang-1.12.patch
+npm ci
+npm run build
+npm test
+npm run dev
+```
+
+物理开启时，左右肩独立使用临界阻尼响应。关闭物理或重置会清除肩部延迟。内收角度限制只取决于同侧肩肘腕输入，不能检测所有手部碰撞。  
+With physics enabled, each shoulder uses a critically damped response. Resetting or disabling physics clears the delay. The inward reach limit uses joint inputs from the same arm and cannot detect every possible hand collision.
+
+回归测试 / Regression test · `tests/huanguang.test.mjs` checks independence, settling, reset and physics-off behavior at 30, 60 and 120 Hz. 测试覆盖左右独立性、稳定性、重置与关闭物理。
+
 ## 1.11 与 1.10 对比 / Comparing 1.11 and 1.10
 
 2026-12-15 · [完整源码差异 / Full patch](huanguang-1.11.patch) · [AGPL-3.0-only](AGPL-3.0.txt)

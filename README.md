@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.11.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.12.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -28,6 +28,18 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.12.0 · 急停与反向对比 / Stops and reversals
+
+![左 1.11，右 1.12 / Left 1.11, right 1.12](reach.jpg)
+
+[动作测试 / Motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/reversal.mp4) · [完整补丁 / Full patch](studio-patch/huanguang-1.12.patch) · [安装与测试 / Setup and checks](studio-patch/README.md)
+
+左右肩分别平滑响应，肘和腕跟随各自的肩部。手臂向内收时，深弯角度逐渐受限，减少手指交叠。  
+Each shoulder now eases into motion independently. The elbow and wrist follow that shoulder. A gradual limit on deep inward bends reduces finger overlap.
+
+同一段 240 帧、60 Hz 的突变输入测试中，角色右腕最大单帧位移从 163.27 降到 39.00 个模型像素。视频按 20 fps 输出。此优化需使用 1.12 补丁。  
+In a 240-frame test at 60 Hz with identical abrupt inputs, peak right-wrist travel fell from 163.27 to 39.00 model pixels per frame. The video samples the test at 20 fps. The new response requires the 1.12 patch.
 
 ### 1.11.0 · 耳机贴合与动态对比 / Headband fit and motion
 
