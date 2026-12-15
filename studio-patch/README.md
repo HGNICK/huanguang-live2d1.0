@@ -2,6 +2,27 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.13 与 1.12 对比 / Comparing 1.13 and 1.12
+
+2026-12-15 · [完整源码差异 / Full patch](huanguang-1.13.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
+
+从用户提供的原始 langcore-source_2.zip 解压目录运行。只应用 1.13 补丁，然后加载幻光 1.13.0。  
+Use a clean extraction of the supplied Studio source, replace the local patch path, apply only 1.13 and load Huanguang 1.13.0.
+
+```sh
+git apply --check /path/to/huanguang-1.13.patch
+git apply /path/to/huanguang-1.13.patch
+npm ci
+npm run build
+npm test
+npm run dev
+```
+
+改用每只手 56 个轮廓采样点估算间距。双手高度有重叠且水平间距低于 18 个模型像素时，修正逐渐介入。此方法只处理双手接近，不包含手臂与躯干碰撞，也不支持双手刻意交叠。  
+The patch samples 56 outline points per hand on the deformed meshes. Correction eases in below 18 model pixels of horizontal clearance when the vertical spans overlap. It addresses hand proximity only. It does not handle torso collisions or intentional hand overlap.
+
+测试 / Checks · 144 poses combine four arm positions per side with three wrist settings per side at 32° elbow flexion. The wrist binding error remained below 0.001 model pixels. 双肘弯曲 32° 时，每侧分别测试四个手臂位置和三个手腕角度，腕部绑定误差低于 0.001 个模型像素。
+
 ## 1.12 与 1.11 对比 / Comparing 1.12 and 1.11
 
 2026-12-15 · [完整源码差异 / Full patch](huanguang-1.12.patch) · [AGPL-3.0-only](AGPL-3.0.txt)

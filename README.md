@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.12.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.13.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -28,6 +28,18 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.13.0 · 单手伸展与双手间距 / Single-hand reach and two-hand clearance
+
+![左 1.12，右 1.13 / Left 1.12, right 1.13](clearance.jpg)
+
+[同动作对比 / Matched motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/clearance.mp4) · [完整补丁 / Full patch](studio-patch/huanguang-1.13.patch) · [安装 / Setup](studio-patch/README.md)
+
+单手可越过身体中线。双手接近同一高度且间距不足时，前臂略微向外转，袖口和手腕一起跟随。需使用 1.13 补丁。  
+One hand can reach across the centerline. When hands approach at similar heights, the forearms ease apart with the cuffs and hands moving together. Requires the 1.13 patch.
+
+相同单手输入下，右手向内多伸约 60 个模型像素，左手位置不变。144 个深弯姿势中，采样轮廓的最小水平间距为 8.84 个模型像素。  
+With identical input, the right hand reached about 60 model pixels farther inward while the left stayed in place. The minimum sampled horizontal clearance was 8.84 model pixels across 144 deep-bend poses.
 
 ### 1.12.0 · 急停与反向对比 / Stops and reversals
 
