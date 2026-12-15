@@ -1,0 +1,75 @@
+"""Huanguang / Misakago LangCore NB3 v3 comparison. See README for credits.
+Run with Python 3.10+ and Pillow. Optionally pass a Cubism export directory.
+"""
+import json
+import sys
+from pathlib import Path
+from PIL import Image
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def asset(base, name):
+    path = (base / name).resolve()
+    require(path.is_relative_to(base.resolve()) and path.is_file(), name)
+    return path
+
+def inspect_pack(root):
+    entry = next(c for c in read(root/'langcore.json')['characters'] if c['id']=='huanguang')
+    pack = asset(root, entry['pack'])
+    rig = read(asset(pack.parent, read(pack)['rig']))
+    parts = rig['parts']
+    ids = {p['id'] for p in parts}
+    require(len(ids)==len(parts)==47, 'Unexpected part count or duplicate ID')
+    require(len({p['zIndex'] for p in parts})==len(parts), 'Ambiguous draw order')
+    links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
+    for p in parts:
+        node = p['id']
+        seen = set()
+        while node in links:
+            require(node not in seen, f'Cycle at {node}')
+            seen.add(node)
+            node = links[node]
+            require(node in ids, f'Missing parent {node}')
+        require(min(p['meshCols'],p['meshRows'])>0, p['id'])
+        b = p['bounds']
+        with Image.open(asset(pack.parent,p['src'])) as im:
+            box = im.convert('RGBA').getchannel('A').getbbox()
+            require(box, p['id'])
+            for i,axis,size,limit in [(0,'x','w','canvasWidth'),(1,'y','h','canvasHeight')]:
+                scale = b[size]/im.size[i]
+                require(0 <= b[axis]+scale*box[i] < b[axis]+scale*box[i+2] <= rig[limit], p['id'])
+    print(len(parts),'parts,',len(links),'grips,',len({p['src'] for p in parts}),'textures')
+
+def inspect_export(root):
+    models = list(root.rglob('*.model3.json'))
+    require(models,'Missing Cubism .model3.json')
+    for model in models:
+        refs = read(model)['FileReferences']
+        with asset(model.parent,refs['Moc']).open('rb') as f:
+            require(f.read(4)==b'MOC3','Invalid moc3 header')
+        require(refs['Textures'],'No textures')
+        for tex in refs['Textures']:
+            with Image.open(asset(model.parent,tex)) as im:
+                im.load()
+        require(refs.get('Physics'),'Physics missing for Huanguang')
+        physics = read(asset(model.parent,refs['Physics']))
+        require(physics.get('PhysicsSettings'),'Empty physics')
+        for key in ('Pose','UserData','DisplayInfo'):
+            if key in refs:
+                read(asset(model.parent,refs[key]))
+        for group in [refs.get('Expressions',[]),*refs.get('Motions',{}).values()]:
+            for item in group:
+                read(asset(model.parent,item['File']))
+                if item.get('Sound'):
+                    asset(model.parent,item['Sound'])
+        print(model,'references checked. VTS playback still required.')
+
+if __name__=='__main__':
+    inspect_pack(Path(__file__).resolve().parent)
+    if len(sys.argv)>1:
+        inspect_export(Path(sys.argv[1]))

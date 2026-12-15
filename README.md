@@ -29,6 +29,18 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 在线版与 VTube Studio 对比 / Hosted Studio vs. VTube Studio
+
+[在线演示 / Launch demo](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=demo&zoom=0.96) · [7 秒录像 / 7-second render](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/showcase.mp4) · [极限姿势 / Stress poses](stress.jpg)
+
+**幻光个人测试 / Huanguang QA**  
+沿用 1.13.0 绑定。使用所提供的原版 Studio 渲染器离线测试，非网站录屏。600×600、缩放 0.96 下，140 帧演示与 32 组极限输入均未触及画布边缘。极限姿势下肩线倾斜，耳罩与头发的相对位置仍需近看。  
+The supplied stock renderer ran the demo equations at 60 simulation steps per second, sampling at 20 fps. All 140 frames and 32 additional pose combinations cleared the 600×600 canvas edges at 0.96 zoom. Stress inputs combined ±30° head angles, ±10° body X/Z, independent arm endpoints, eye closure and mouth opening. The shoulders tilt visibly. The lower 60 pixels show up to 3 px variation in the left silhouette edge across stress poses. Recheck foot placement and earcup contact at full resolution. The hosted package alone cannot install the custom elbow and upright controls.
+
+**本地检查 / Local checks**  
+安装 Pillow 后运行 `python preflight.py` 检查绑定。另行导出 Cubism 模型后运行 `python preflight.py "path/to/export"`。当前角色包不能直接在 VTS 中加载。  
+With Pillow installed, run `python preflight.py` for the LangCore rig. The 47 parts use 45 textures because each temple shares its side lock texture. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
+
 ### 1.13.0 · 单手伸展与双手间距 / Single-hand reach and two-hand clearance
 
 ![左 1.12，右 1.13 / Left 1.12, right 1.13](clearance.jpg)
