@@ -2,6 +2,16 @@
 
 [Open Huanguang in LangCore Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [Original PNGs](characters/huanguang/parts/) · [Runtime textures](characters/huanguang/parts/runtime/)
 
+## Hair and ear coverage · 1.5.0
+
+![Hair alone, headset and two turns](hair.jpg)
+
+[Watch the four-second hair motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/hair.mp4)
+
+The 47-part rig uses 45 textures. Two temple meshes reuse the side hair textures to cover the ears beneath the earcups. Ten moving sections share the front, side and rear spring channels with different response scales. The headset follows the head directly. The nine-axis grids correct the remaining three-degree tilt and the fringe casts a lighter shadow.
+
+The preview uses scripted turns in the local LangCore renderer. The following sections describe older revisions.
+
 ## Hair, headset and sleeves · 1.4.0
 
 The fringe and two cheek locks use separate meshes. Both locks use the side hair springs with slightly different motion scales. The back hair remains attached to the head. The raised band clears the crown while the earcups stay beside the ears. Upper torso spring strength is reduced from 0.24 to 0.17.
@@ -28,7 +38,7 @@ Across 40 sampled frames in the local LangCore renderer, the separation at each 
 
 ## Clothing and arm motion · 1.2.0
 
-[Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 38 textures](characters/huanguang/parts/runtime/)
+[Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 45 textures](characters/huanguang/parts/runtime/)
 
 ![Arm movement and fabric sway at three points during the test](sway.jpg)
 
@@ -49,7 +59,7 @@ To import from GitHub, use `HGNICK/huanguang-live2d1.0`. The [package manifest](
 
 ## Artwork and rig
 
-The 38 runtime textures share a 1000 × 1530 canvas. Each part has its own bounds and pivot in the rig. The eyes, eyebrows and mouth include drawn details. Back hair remains attached to the head.
+The 45 runtime textures share a 1000 × 1530 canvas. Each part has its own bounds and pivot in the rig. The eyes, eyebrows and mouth include drawn details. Back hair remains attached to the head.
 
 The four original 5440 × 3060 source PNGs remain at their original paths. Use those for editing at full resolution. The runtime textures are smaller to fit the remote loader and reduce transfer and GPU memory use.
 
