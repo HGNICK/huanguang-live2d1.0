@@ -409,7 +409,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.64,
+      "physicsScale": 0.53,
       "grip": {
         "part": "face_base",
         "at": [392,143]
@@ -457,7 +457,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.64,
+      "physicsScale": 0.53,
       "grip": {
         "part": "face_base",
         "at": [632,143]
@@ -875,7 +875,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.12,
+      "physicsScale": 0.88,
       "grip": {
         "part": "face_base",
         "at": [498,106]
@@ -899,7 +899,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 1.55,
+      "physicsScale": 0.99,
       "grip": {
         "part": "face_base",
         "at": [498,106]
@@ -923,7 +923,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.69,
+      "physicsScale": 0.62,
       "grip": {
         "part": "face_base",
         "at": [448,144]
@@ -947,7 +947,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.94,
+      "physicsScale": 0.72,
       "grip": {
         "part": "face_base",
         "at": [448,144]
@@ -971,7 +971,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.69,
+      "physicsScale": 0.62,
       "grip": {
         "part": "face_base",
         "at": [566,144]
@@ -995,7 +995,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.94,
+      "physicsScale": 0.72,
       "grip": {
         "part": "face_base",
         "at": [566,144]

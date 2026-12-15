@@ -1,0 +1,140 @@
+# 幻光与语核酱对比 · Huanguang vs. [语核酱 LangCore · NB3 Live2D v3](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/rig.json) · [原仓库 / Source — Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio)
+
+**来源与署名 / Source and credit**  
+参考模型语核酱由 Misakago 创作。幻光使用自己的原画与绑定数据，仓库不包含语核酱的模型素材。  
+Misakago created the reference character. Huanguang uses its own artwork and rig. The reference model assets are excluded from this package.
+
+[语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
+## 幻光版本对比 / Huanguang version comparison
+
+### 发束调整前后对比 / Hair motion comparison
+
+保留分束与鬓角固定点，减小碎发与主发束之间的摆幅差。  
+Reduced the difference in motion scales between bangs and wisps from 0.43 to 0.11 and between side locks and wisps from 0.25 to 0.10. Outer rear locks now use 0.53. Temple anchors, textures and 1.13.0 patch compatibility are unchanged.
+
+### 在线版与 VTube Studio 对比 / Hosted Studio vs. VTube Studio
+
+[在线演示 / Launch demo](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=demo&zoom=0.96) · [7 秒录像 / 7-second render](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/showcase.mp4) · [极限姿势 / Stress poses](stress.jpg)
+
+**幻光个人测试 / Huanguang QA**  
+沿用 1.13.0 绑定。使用所提供的原版 Studio 渲染器离线测试，非网站录屏。600×600、缩放 0.96 下，140 帧演示与 32 组极限输入均未触及画布边缘。极限姿势下肩线倾斜，耳罩与头发的相对位置仍需近看。  
+The supplied stock renderer ran the demo equations at 60 simulation steps per second, sampling at 20 fps. All 140 frames and 32 additional pose combinations cleared the 600×600 canvas edges at 0.96 zoom. Stress inputs combined ±30° head angles, ±10° body X/Z, independent arm endpoints, eye closure and mouth opening. The shoulders tilt visibly. The lower 60 pixels show up to 3 px variation in the left silhouette edge across stress poses. Recheck foot placement and earcup contact at full resolution. The hosted package alone cannot install the custom elbow and upright controls.
+
+**本地检查 / Local checks**  
+安装 Pillow 后运行 `python preflight.py` 检查绑定。另行导出 Cubism 模型后运行 `python preflight.py "path/to/export"`。当前角色包不能直接在 VTS 中加载。  
+With Pillow installed, run `python preflight.py` for the LangCore rig. The 47 parts use 45 textures because each temple shares its side lock texture. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
+
+### 1.13.0 · 单手伸展与双手间距 / Single-hand reach and two-hand clearance
+
+![左 1.12，右 1.13 / Left 1.12, right 1.13](clearance.jpg)
+
+[同动作对比 / Matched motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/clearance.mp4) · [完整补丁 / Full patch](../studio-patch/huanguang-1.13.patch) · [安装 / Setup](../studio-patch/README.md)
+
+单手可越过身体中线。双手接近同一高度且间距不足时，前臂略微向外转，袖口和手腕一起跟随。需使用 1.13 补丁。  
+One hand can reach across the centerline. When hands approach at similar heights, the forearms ease apart with the cuffs and hands moving together. Requires the 1.13 patch.
+
+相同单手输入下，右手向内多伸约 60 个模型像素，左手位置不变。144 个深弯姿势中，采样轮廓的最小水平间距为 8.84 个模型像素。  
+With identical input, the right hand reached about 60 model pixels farther inward while the left stayed in place. The minimum sampled horizontal clearance was 8.84 model pixels across 144 deep-bend poses.
+
+### 1.12.0 · 急停与反向对比 / Stops and reversals
+
+![左 1.11，右 1.12 / Left 1.11, right 1.12](reach.jpg)
+
+[动作测试 / Motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/reversal.mp4) · [完整补丁 / Full patch](../studio-patch/huanguang-1.12.patch) · [安装与测试 / Setup and checks](../studio-patch/README.md)
+
+左右肩分别平滑响应，肘和腕跟随各自的肩部。手臂向内收时，深弯角度逐渐受限，减少手指交叠。  
+Each shoulder now eases into motion independently. The elbow and wrist follow that shoulder. A gradual limit on deep inward bends reduces finger overlap.
+
+同一段 240 帧、60 Hz 的突变输入测试中，角色右腕最大单帧位移从 163.27 降到 39.00 个模型像素。视频按 20 fps 输出。此优化需使用 1.12 补丁。  
+In a 240-frame test at 60 Hz with identical abrupt inputs, peak right-wrist travel fell from 163.27 to 39.00 model pixels per frame. The video samples the test at 20 fps. The new response requires the 1.12 patch.
+
+### 1.11.0 · 耳机贴合与动态对比 / Headband fit and motion
+
+![左 1.10，右 1.11 / Left 1.10, right 1.11](headband.jpg)
+
+[动态预览 / Motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/breathe.mp4) · [完整补丁 / Full patch](../studio-patch/huanguang-1.11.patch)
+
+调整头带弧度和耳罩位置，收紧鬓发摆幅。开启九轴头部网格后，同倍率正面近景中头带下方的最大透明间隙由 17 像素降至 0。  
+Refitted the arch and earcups and reduced temple hair travel. With nine-axis grids enabled, the largest transparent gap under the band in the matched front close-up fell from 17 pixels to zero.
+
+补丁版对呼吸和胸部运动分别做平滑处理，减弱追踪抖动。前发、侧发与后发共享部分运动，发梢保留延迟。正面锁定和关节控制保留。  
+The patch smooths breathing and chest motion separately to reduce tracker jitter. Fringe, side and rear hair share part of their motion while retaining tip lag. The forward lock and joint controls remain active.
+
+### 1.10.0 · 站姿前后对比 / Stance before and after
+
+![左 1.9，右 1.10 / Left 1.9, right 1.10](stance.jpg)
+
+[正面动作预览 / Front-facing motion](upright.mp4) · [1.10 完整补丁 / Full patch](../studio-patch/huanguang-1.10.patch)
+
+标准角色包对齐腰线、骨盆、膝盖、脚踝和鞋底。原始图层保持不变。标准 Studio 仍可通过追踪改变朝向。  
+The character package realigns the waist, hips, knees, ankles and soles while preserving the original source layers. Standard Studio can still turn the character during tracking.
+
+1.10 补丁将头部、身体和视线锁定在正面，保留呼吸、眨眼、口型、独立关节与发束物理。此前的转头预览展示旧版本。  
+The 1.10 patch locks head, body and gaze forward. Breathing, blinking, mouth shapes, joints and hair physics remain active. Turn previews below show earlier versions.
+
+### 1.9.0 · 独立关节与统一发束控制 / Independent joints and shared hair motion
+
+[动作预览 / Motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/joints.mp4) · [安装与控制说明 / Setup and controls](../studio-patch/README.md) · [1.9 完整补丁 / Full patch](../studio-patch/huanguang-1.9.patch)
+
+- 左右肘、左右腕可以分别调整。关节角度叠加在自然跟随动作上，归零后恢复自动跟随。  
+  Each elbow and wrist has its own angle offset. Zero restores automatic follow-through.
+- 一个滑杆控制 12 束头发的物理摆幅，发根保持固定，发梢保留各自的响应。  
+  One slider scales the secondary motion of all 12 locks while preserving anchored roots and individual tip response.
+- 五个滑杆位于补丁版的「身体」面板。仅在标准线上 Studio 导入角色包时不会显示。  
+  All five sliders appear in the patched Body panel. Importing the character into unmodified Studio alone does not add sliders.
+
+### 1.8.0 · 肩臂与衣摆联动对比 / Arm and jacket motion
+
+[同动作对比视频 / Matched motion test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/follow.mp4) · [1.8 源码补丁 / Source patch](../studio-patch/huanguang-1.8.patch) · [安装及署名 / Installation and credits](../studio-patch/README.md)
+
+- 左侧 01 · 标准版调整肩轴、袖口网格和衣襟固定点，增加抽绳与外层后发的摆幅。  
+  Left 01 · The standard rig revises shoulder pivots, sleeve meshes and jacket anchors. The cords and outer rear locks have more travel.
+- 右侧 02 · 补丁版左右手臂分别响应。肩部先抬起，手肘、手腕和外套下摆依次跟随。  
+  Right 02 · The patch gives each arm its own response. The shoulder lifts first, followed by the elbow, wrist and jacket hem.
+- 使用相同的 40 个脚本姿势，补丁版袖口接缝最大采样偏差从 1.7 的 0.1205 降至 0.0627 个模型像素。  
+  In 40 matched scripted poses, the maximum sampled sleeve seam offset fell from 0.1205 model pixels in the 1.7 patch to 0.0627 in 1.8.
+
+### 1.7.0 · 标准版与源码补丁对比 / Standard vs. patched motion
+
+[左右对比视频 / Side-by-side video](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/arms.mp4) · [源码补丁与署名 / Source patch and credits](../studio-patch/README.md)
+
+- 左侧 01 · 标准版调整肩部旋转中心、袖口网格、外套固定点和抽绳摆幅。  
+  Left 01 · The standard rig revises shoulder pivots, sleeve meshes, jacket anchors and drawstring motion.
+- 右侧 02 · 可选补丁增加肘部弯曲、手腕跟随和随抬臂变化的衣摆。需在所提供源码上应用补丁并重新构建。  
+  Right 02 · The optional patch adds elbow flex, wrist follow-through and arm-driven hem lift. It requires rebuilding the supplied Studio source.
+- 40 个补丁版测试姿势中，肩腕锚点无可测偏移，抽样接缝偏差均小于 0.13 个模型像素。  
+  Across 40 patched poses, shoulder and wrist anchors showed no measurable drift. Sampled seam offsets stayed below 0.13 model pixels.
+
+### 1.6.0 · 发束运动 / Hair motion
+
+- 两侧鬓发加入物理运动，可动发片从 10 片增至 12 片。转头时，脸侧发束向外让开，减少遮眼。  
+  Both temple locks now move, bringing the moving hair sections from 10 to 12. Pose adjustments guide the cheek locks away from the eyes on turns.
+- 发根跟随头部，中段与发梢逐步增加摆幅。后发外层的摆幅大于内层。  
+  Roots stay anchored while motion increases through the middle and tips. Outer rear locks travel farther than inner locks.
+- 按发束分配网格，将本轮初稿的头发网格单元从 13,824 减至 6,704。  
+  Mesh density varies by section, reducing configured hair cells from 13,824 in the first 1.6 draft to 6,704.
+
+### 历史更新 / Earlier Huanguang releases
+
+| 版本 / Version | 幻光改动 / Huanguang changes |
+| --- | --- |
+| [1.5.0](hair.jpg) | 拆分后发，增加遮耳发片并校正倾角。 / Split rear hair, covered the ears and corrected head tilt. |
+| 1.4.0 | 分离侧发，统一袖套与肩部连接。 / Separated side locks and matched sleeves and shoulder anchors. |
+| [1.3.0](fit.jpg) | 调整耳机、头部转向和呼吸。 / Refined headset fit, head turns and breathing. |
+| [1.2.x](sway.jpg) | 拆分四肢、外套与抽绳，固定连接点。 / Separated limbs, jacket panels and cords and anchored their seams. |
+| [1.1.x](blink.jpg) | 调整头颈对齐和眨眼。 / Improved neck alignment and blinking. |
+
+[早期完整记录 / Full earlier notes](https://github.com/HGNICK/huanguang-live2d1.0/blob/9921a854967d69daaa351b3387b7a592384e1487/README.md)
+
+### 预览与验证 / Preview and checks
+
+在 Studio 中导入 `HGNICK/huanguang-live2d1.0`，开启物理与九轴头部运动。预览暂时隐藏耳机，便于观察鬓发。默认模型佩戴耳机。标准版手臂仍以肩部为轴，没有独立肘关节。  
+Import `HGNICK/huanguang-live2d1.0` with physics and nine-axis head motion enabled. The preview hides the headset to show the temple locks. The model wears it by default. Standard arm motion still uses shoulder pivots without independent elbows.
+
+1.6.0 发束预览使用所提供的源码渲染 200 帧脚本动作，包括转向、反向和停顿。此仓库为角色包，不含 Cubism 模型或 SDK。  
+For the 1.6.0 hair preview, the supplied Studio source rendered 200 scripted frames locally, including turns, reversals and a pause. This character package contains no Cubism model or SDK.
+
+[原画 / Artwork](../characters/huanguang/parts/) · [运行时贴图 / Textures](../characters/huanguang/parts/runtime/) · [清单 / Manifest](../langcore.json) · [角色配置 / Pack](../characters/huanguang/pack.json)
+
+<!-- Future personal changes must build on the supplied langcore-source_2.zip source and preserve every reference.  后续更新保留首行双语对比及来源链接，更新记录仅收录幻光自己的迭代。 Keep the bilingual comparison and both source links first. Release notes cover Huanguang changes only. -->
