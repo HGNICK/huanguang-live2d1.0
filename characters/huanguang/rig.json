@@ -3,20 +3,20 @@
   "bust": {
     "left": [
       548,
-      413
+      409
     ],
     "right": [
       453,
-      413
+      409
     ],
     "radius": [
-      76,
-      82
+      78,
+      74
     ],
-    "amount": 0.24
+    "amount": 0.17
   },
   "modelName": "Huanguang",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [
@@ -46,8 +46,8 @@
       "nameZh": "右上臂与短袖",
       "group": "body",
       "pivot": [
-        380.42105263157896,
-        334.55012853470436
+        373,
+        353
       ],
       "meshCols": 20,
       "meshRows": 32,
@@ -62,63 +62,12 @@
       "visible": true,
       "zIndex": 0,
       "grip": {
-        "part": "sleeve_R",
+        "part": "body_inner",
         "at": [
-          350.10526315789474,
-          491.9858611825193
+          394,
+          315
         ]
       }
-    },
-    {
-      "id": "hand_R",
-      "name": "Right hand and glove",
-      "nameZh": "右手与手套",
-      "group": "body",
-      "pivot": [
-        380.42105263157896,
-        334.55012853470436
-      ],
-      "meshCols": 20,
-      "meshRows": 32,
-      "src": "parts/runtime/hand_R.png",
-      "bounds": {
-        "x": 180,
-        "y": 669.6272493573265,
-        "w": 229.05263157894734,
-        "h": 168.38046272493574
-      },
-      "opacity": 1,
-      "visible": true,
-      "zIndex": 1,
-      "grip": {
-        "part": "sleeve_R",
-        "at": [
-          248.21052631578948,
-          725.1928020565553
-        ]
-      }
-    },
-    {
-      "id": "sleeve_R",
-      "name": "Right arm warmer",
-      "nameZh": "右袖套",
-      "group": "body",
-      "pivot": [
-        380.42105263157896,
-        334.55012853470436
-      ],
-      "meshCols": 20,
-      "meshRows": 32,
-      "src": "parts/runtime/sleeve_R.png",
-      "bounds": {
-        "x": 180,
-        "y": 459.1516709511568,
-        "w": 229.05263157894734,
-        "h": 307.29434447300775
-      },
-      "opacity": 1,
-      "visible": true,
-      "zIndex": 2
     },
     {
       "id": "arm_L",
@@ -126,79 +75,28 @@
       "nameZh": "左上臂与短袖",
       "group": "body",
       "pivot": [
-        628.8421052631579,
-        334.55012853470436
+        635,
+        353
       ],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/arm_L.png",
       "bounds": {
-        "x": 601.0526315789473,
+        "x": 598.9473684210527,
         "y": 215,
-        "w": 218.94736842105263,
+        "w": 229.05263157894734,
         "h": 623.0077120822623
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 3,
+      "zIndex": 1,
       "grip": {
-        "part": "sleeve_L",
+        "part": "body_inner",
         "at": [
-          651.578947368421,
-          495.353470437018
+          614,
+          315
         ]
       }
-    },
-    {
-      "id": "hand_L",
-      "name": "Left hand and glove",
-      "nameZh": "左手与手套",
-      "group": "body",
-      "pivot": [
-        628.8421052631579,
-        334.55012853470436
-      ],
-      "meshCols": 20,
-      "meshRows": 32,
-      "src": "parts/runtime/hand_L.png",
-      "bounds": {
-        "x": 601.0526315789473,
-        "y": 669.6272493573265,
-        "w": 218.94736842105263,
-        "h": 168.38046272493574
-      },
-      "opacity": 1,
-      "visible": true,
-      "zIndex": 4,
-      "grip": {
-        "part": "sleeve_L",
-        "at": [
-          748.421052631579,
-          733.611825192802
-        ]
-      }
-    },
-    {
-      "id": "sleeve_L",
-      "name": "Left arm warmer",
-      "nameZh": "左袖套",
-      "group": "body",
-      "pivot": [
-        628.8421052631579,
-        334.55012853470436
-      ],
-      "meshCols": 20,
-      "meshRows": 32,
-      "src": "parts/runtime/sleeve_L.png",
-      "bounds": {
-        "x": 601.0526315789473,
-        "y": 459.1516709511568,
-        "w": 218.94736842105263,
-        "h": 307.29434447300775
-      },
-      "opacity": 1,
-      "visible": true,
-      "zIndex": 5
     },
     {
       "id": "leg_R",
@@ -220,7 +118,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 6,
+      "zIndex": 2,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -249,7 +147,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 7
+      "zIndex": 3
     },
     {
       "id": "leg_L",
@@ -271,7 +169,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 8,
+      "zIndex": 4,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -300,7 +198,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 9
+      "zIndex": 5
     },
     {
       "id": "body_inner",
@@ -322,7 +220,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 10
+      "zIndex": 6
     },
     {
       "id": "jacket_torso_R",
@@ -344,7 +242,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 11,
+      "zIndex": 7,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -373,7 +271,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "zIndex": 12,
+      "zIndex": 8,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -403,7 +301,7 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.34,
-      "zIndex": 13,
+      "zIndex": 9,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -433,7 +331,7 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.28,
-      "zIndex": 14,
+      "zIndex": 10,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -463,7 +361,7 @@
       "opacity": 1,
       "visible": true,
       "physicsScale": 0.09,
-      "zIndex": 15,
+      "zIndex": 11,
       "grip": {
         "part": "body_inner",
         "at": [
@@ -471,6 +369,108 @@
           636.793059125964
         ]
       }
+    },
+    {
+      "id": "hand_R",
+      "name": "Right hand and glove",
+      "nameZh": "右手与手套",
+      "group": "body",
+      "pivot": [
+        373,
+        353
+      ],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/runtime/hand_R.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 12,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [
+          248.21052631578948,
+          725.1928020565553
+        ]
+      }
+    },
+    {
+      "id": "sleeve_R",
+      "name": "Right arm warmer",
+      "nameZh": "右袖套",
+      "group": "body",
+      "pivot": [
+        373,
+        353
+      ],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/runtime/sleeve_R.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 13
+    },
+    {
+      "id": "hand_L",
+      "name": "Left hand and glove",
+      "nameZh": "左手与手套",
+      "group": "body",
+      "pivot": [
+        635,
+        353
+      ],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/runtime/hand_L.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 14,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [
+          759.7894736842105,
+          725.1928020565553
+        ]
+      }
+    },
+    {
+      "id": "sleeve_L",
+      "name": "Left arm warmer",
+      "nameZh": "左袖套",
+      "group": "body",
+      "pivot": [
+        635,
+        353
+      ],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/runtime/sleeve_L.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 15
     },
     {
       "id": "face_base",
@@ -875,12 +875,12 @@
     {
       "id": "hair_bangs",
       "group": "hair",
-      "name": "Bangs",
-      "nameZh": "Bangs",
+      "name": "hair bangs",
+      "nameZh": "刘海",
       "zIndex": 34,
       "pivot": [
-        518.101,
-        77.301
+        506.459,
+        112
       ],
       "meshCols": 24,
       "meshRows": 26,
@@ -893,26 +893,72 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.64
+      "physicsScale": 0.49
+    },
+    {
+      "id": "hair_side_R",
+      "group": "hair",
+      "name": "hair side R",
+      "nameZh": "右侧发",
+      "zIndex": 35,
+      "pivot": [
+        445.459,
+        112
+      ],
+      "meshCols": 24,
+      "meshRows": 26,
+      "src": "parts/runtime/hair_side_R.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.42
+    },
+    {
+      "id": "hair_side_L",
+      "group": "hair",
+      "name": "hair side L",
+      "nameZh": "左侧发",
+      "zIndex": 36,
+      "pivot": [
+        562.4590000000001,
+        112
+      ],
+      "meshCols": 24,
+      "meshRows": 26,
+      "src": "parts/runtime/hair_side_L.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.46
     },
     {
       "id": "headphones",
       "group": "head",
       "name": "Headphones",
       "nameZh": "Headphones",
-      "zIndex": 35,
+      "zIndex": 37,
       "pivot": [
         510,
-        38
+        115
       ],
       "meshCols": 26,
       "meshRows": 26,
       "src": "parts/runtime/headphones.png",
       "bounds": {
         "x": 380,
-        "y": 13,
+        "y": -19,
         "w": 267,
-        "h": 245
+        "h": 288
       },
       "visible": true,
       "opacity": 1,
@@ -920,7 +966,7 @@
         "part": "face_base",
         "at": [
           510,
-          44
+          29
         ]
       }
     }

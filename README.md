@@ -2,7 +2,13 @@
 
 [Open Huanguang in LangCore Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [Original PNGs](characters/huanguang/parts/) · [Runtime textures](characters/huanguang/parts/runtime/)
 
-![Huanguang in neutral, wink, starry-eye and tilted closed-eye poses](poses.jpg)
+## Hair, headset and sleeves · 1.4.0
+
+The fringe and two cheek locks use separate meshes. Both locks use the side hair springs with slightly different motion scales. The back hair remains attached to the head. The raised band clears the crown while the earcups stay beside the ears. Upper torso spring strength is reduced from 0.24 to 0.17.
+
+Both arms use the right sleeve and glove design, mirrored on the left. Shoulder seams follow the torso. Hands and arm warmers pass in front of the jacket. Both arm warmer junctions stayed within 0.002 model pixels in 40 scripted samples. Arms still rotate from the shoulder without independent elbow controls.
+
+The following previews show earlier revisions.
 
 ## Head and upper body · 1.3.0
 
@@ -22,7 +28,7 @@ Across 40 sampled frames in the local LangCore renderer, the separation at each 
 
 ## Clothing and arm motion · 1.2.0
 
-[Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 36 textures](characters/huanguang/parts/runtime/)
+[Watch the four-second physics test](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/sway.mp4) · [Browse all 38 textures](characters/huanguang/parts/runtime/)
 
 ![Arm movement and fabric sway at three points during the test](sway.jpg)
 
@@ -43,7 +49,7 @@ To import from GitHub, use `HGNICK/huanguang-live2d1.0`. The [package manifest](
 
 ## Artwork and rig
 
-The 36 runtime textures share a 1000 × 1530 canvas. Each part has its own bounds and pivot in the rig. The eyes, eyebrows and mouth include drawn details. Back hair remains attached to the head.
+The 38 runtime textures share a 1000 × 1530 canvas. Each part has its own bounds and pivot in the rig. The eyes, eyebrows and mouth include drawn details. Back hair remains attached to the head.
 
 The four original 5440 × 3060 source PNGs remain at their original paths. Use those for editing at full resolution. The runtime textures are smaller to fit the remote loader and reduce transfer and GPU memory use.
 
