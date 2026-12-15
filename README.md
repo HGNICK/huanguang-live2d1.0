@@ -12,7 +12,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.8.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.9.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -26,6 +26,17 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.9.0 · 独立关节与统一发束控制 / Independent joints and shared hair motion
+
+[动作预览 / Motion preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/joints.mp4) · [安装与控制说明 / Setup and controls](studio-patch/README.md) · [1.9 完整补丁 / Full patch](studio-patch/huanguang-1.9.patch)
+
+- 左右肘、左右腕可以分别调整。关节角度叠加在自然跟随动作上，归零后恢复自动跟随。  
+  Each elbow and wrist has its own angle offset. Zero restores automatic follow-through.
+- 一个滑杆控制 12 束头发的物理摆幅，发根保持固定，发梢保留各自的响应。  
+  One slider scales the secondary motion of all 12 locks while preserving anchored roots and individual tip response.
+- 五个滑杆位于补丁版的「身体」面板。仅在标准线上 Studio 导入角色包时不会显示。  
+  All five sliders appear in the patched Body panel. Importing the character into unmodified Studio alone does not add sliders.
 
 ### 1.8.0 · 肩臂与衣摆联动对比 / Arm and jacket motion
 

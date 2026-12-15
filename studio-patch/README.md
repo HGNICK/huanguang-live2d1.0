@@ -2,6 +2,38 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.9 与 1.8 对比 / Comparing 1.9 and 1.8
+
+2026-12-15 · [幻光 1.9 完整补丁 / Huanguang 1.9 full patch](huanguang-1.9.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
+
+在用户提供的原始 langcore-source_2.zip 解压目录下运行以下命令，替换补丁路径。1.9 已包含此前的肩臂和衣摆改动，无需叠加旧补丁。  
+From a fresh copy of the supplied Studio source, substitute the local patch path. The 1.9 patch includes the arm and jacket changes. Apply it once to clean source.
+
+```sh
+git apply --check /path/to/huanguang-1.9.patch
+git apply /path/to/huanguang-1.9.patch
+npm ci
+npm run build
+npm run dev
+```
+
+在本地 Studio 导入 `HGNICK/huanguang-live2d1.0`，选择手动模式，展开「身体」。两侧按角色自身左右区分。  
+Import `HGNICK/huanguang-live2d1.0` in local Studio. Choose Manual and open Body. Left and right refer to the character’s own sides.
+
+| 控制 / Control | 参数 / IDs | 范围 / Range | 默认 / Default |
+| --- | --- | --- | --- |
+| 肘部 / Elbows | `ParamHGElbowL`, `ParamHGElbowR` | −16° … +32° | 0° |
+| 手腕 / Wrists | `ParamHGWristL`, `ParamHGWristR` | −20° … +20° | 0° |
+| 头发整体摆幅 / Hair motion | `ParamHGHairMotion` | 0 … 1.5 | 1 |
+
+肘部正值让前臂向内收，手腕正值让手向外转。头发设为 0 时仍然随头部转动，1 保留原摆幅。开启物理可平滑滑杆输入。  
+Positive elbow values bring the forearm inward. Positive wrist values turn the hand outward. Hair at 0 follows the head without added spring motion. At 1 the original spring amplitudes are preserved. Enable physics to ease slider changes.
+
+仅修改幻光 1.9 的可见控制项。若使用 OBS 参数传输，请让两端使用相同版本的补丁。  
+The new sliders are scoped to Huanguang 1.9. Use matching patched versions on both ends for parameter streaming.
+
+验证 / Checks · 442 tests passed, 3 skipped, 0 failed. 固定时钟逐个测试五个滑杆。Each joint affected only its side, and the hair slider affected all 12 locks. Across 40 scripted poses, sampled shoulder and wrist attachment points stayed aligned and the largest measured seam offset was under 0.23 model pixels.
+
 ## 1.8 与 1.7 对比 / Comparing 1.8 and 1.7
 
 2026-12-15 · [幻光 1.8 完整补丁 / Huanguang 1.8 full patch](huanguang-1.8.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
