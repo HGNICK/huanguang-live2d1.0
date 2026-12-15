@@ -1,0 +1,64 @@
+--- a/src/engine/webglRenderer.ts
++++ b/src/engine/webglRenderer.ts
+@@ -3212,6 +3212,10 @@
+     const tailSpine = anchors.tailSpine;
+ 
+     // Precompute unified shoulder/fin/headdress/hair parent anchors for zero-seam sub-parts
++    // Huanguang changes, 2026-12-15. Preserve the upstream path for every other rig.
++    const hg = this.manifest?.modelName === 'Huanguang' &&
++      this.manifest.version === '1.7.0' && this.manifest.canvasWidth === 1000 &&
++      this.manifest.canvasHeight === 1530;
+     const isLeftArm = part.sideSign >= 0;
+     const armShX = isLeftArm
+       ? anchors.hasArmL ? anchors.armLRootX : rootX
+@@ -3383,7 +3387,18 @@
+           const lapelSpread =
+             (u - 0.5) * (breath * 7.8 + Math.abs(bx) * 3.5) * (0.35 + v * 0.65);
+           const hemFloat = p.ParamSkirtSway * 7.0 * v * Math.sqrt(v);
+-          x += lapelSpread + hemFloat;
++          if (hg) {
++            // The edge next to the arm opens with the sleeve. The free hem follows cloth inertia.
++            const side = part.meta.id.endsWith('_L') ? 1 : -1;
++            const lift = side > 0 ? p.ParamArmL : p.ParamArmR;
++            const outer = side > 0 ? u : 1 - u;
++            const free = v * v * (3 - 2 * v);
++            x += lapelSpread * 0.72 + hemFloat * (0.55 + 0.95 * free)
++              + side * outer * free * (Math.max(0, lift) * 6 + Math.min(0, lift) * 3);
++            y -= free * outer * (Math.max(0, lift) * 5 + Math.abs(hemFloat) * 0.33);
++          } else {
++            x += lapelSpread + hemFloat;
++          }
+           this.evalBodyPointInPlace(x, y, 1.1, true);
+           x = this.tmpX;
+           y = this.tmpY;
+@@ -3535,7 +3550,29 @@
+           const manualSwing = armParam * 0.25 * (isLeftArm ? -1 : 1);
+           const armV = Math.max(0, Math.min(1, (by0 - armTopY) / armH));
+           const cuffWeight = Math.pow(armV, 1.65);
+-          x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          if (hg) {
++            // Rest-space coordinates keep the sleeve and hand on the same curve.
++            const dir = isLeftArm ? -1 : 1;
++            const elbowX = 504 - dir * 174;
++            const wristX = 504 - dir * 255.79;
++            const bend = Math.max(0, Math.min(1, (by0 - 485) / 98));
++            const wrist = Math.max(0, Math.min(1, (by0 - 701) / 53));
++            const flex = -dir * (0.105 * Math.max(0, armParam) + 0.072 * Math.max(0, -armParam))
++              - 0.038 * p.ParamRibbonSway;
++            if (wrist > 0) {
++              this.rotate2DInPlace(x, y, wristX, 725.19,
++                (dir * armParam * 0.052 - p.ParamSkirtSway * 0.044) * wrist * wrist * (3 - 2 * wrist));
++              x = this.tmpX;
++              y = this.tmpY;
++            }
++            if (bend > 0) {
++              this.rotate2DInPlace(x, y, elbowX, 534, flex * bend * bend * (3 - 2 * bend));
++              x = this.tmpX + p.ParamRibbonSway * 2.8 * cuffWeight;
++              y = this.tmpY;
++            }
++          } else {
++            x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          }
+ 
+           this.rotate2DInPlace(x, y, armShX, armShY, breathSwing + physicsSwing + manualSwing);
+           const armLocalX = this.tmpX - armShX;

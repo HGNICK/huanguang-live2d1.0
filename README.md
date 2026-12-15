@@ -12,7 +12,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.6.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.7.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -26,6 +26,17 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.7.0 · 标准版与源码补丁对比 / Standard vs. patched motion
+
+[左右对比视频 / Side-by-side video](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/arms.mp4) · [源码补丁与署名 / Source patch and credits](studio-patch/README.md)
+
+- 左侧 01 · 标准版调整肩部旋转中心、袖口网格、外套固定点和抽绳摆幅。  
+  Left 01 · The standard rig revises shoulder pivots, sleeve meshes, jacket anchors and drawstring motion.
+- 右侧 02 · 可选补丁增加肘部弯曲、手腕跟随和随抬臂变化的衣摆。需在所提供源码上应用补丁并重新构建。  
+  Right 02 · The optional patch adds elbow flex, wrist follow-through and arm-driven hem lift. It requires rebuilding the supplied Studio source.
+- 40 个补丁版测试姿势中，肩腕锚点无可测偏移，抽样接缝偏差均小于 0.13 个模型像素。  
+  Across 40 patched poses, shoulder and wrist anchors showed no measurable drift. Sampled seam offsets stayed below 0.13 model pixels.
 
 ### 1.6.0 · 发束运动 / Hair motion
 
@@ -50,12 +61,12 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 ### 预览与验证 / Preview and checks
 
-在 Studio 中导入 `HGNICK/huanguang-live2d1.0`，开启物理与九轴头部运动。预览暂时隐藏耳机，便于观察鬓发。默认模型佩戴耳机。手臂仍以肩部为轴，没有独立肘关节。  
-Import `HGNICK/huanguang-live2d1.0` with physics and nine-axis head motion enabled. The preview hides the headset to show the temple locks. The model wears it by default. Arm motion still uses shoulder pivots without independent elbows.
+在 Studio 中导入 `HGNICK/huanguang-live2d1.0`，开启物理与九轴头部运动。预览暂时隐藏耳机，便于观察鬓发。默认模型佩戴耳机。标准版手臂仍以肩部为轴，没有独立肘关节。  
+Import `HGNICK/huanguang-live2d1.0` with physics and nine-axis head motion enabled. The preview hides the headset to show the temple locks. The model wears it by default. Standard arm motion still uses shoulder pivots without independent elbows.
 
-本地使用所提供的源码渲染 200 帧脚本动作，包括转向、反向和停顿。此仓库为角色包，不含 Cubism 模型或 SDK。  
-The supplied Studio source rendered 200 scripted frames locally, including turns, reversals and a pause. This character package contains no Cubism model or SDK.
+1.6.0 发束预览使用所提供的源码渲染 200 帧脚本动作，包括转向、反向和停顿。此仓库为角色包，不含 Cubism 模型或 SDK。  
+For the 1.6.0 hair preview, the supplied Studio source rendered 200 scripted frames locally, including turns, reversals and a pause. This character package contains no Cubism model or SDK.
 
 [原画 / Artwork](characters/huanguang/parts/) · [运行时贴图 / Textures](characters/huanguang/parts/runtime/) · [清单 / Manifest](langcore.json) · [角色配置 / Pack](characters/huanguang/pack.json)
 
-<!-- 后续更新保留首行双语对比及来源链接，更新记录仅收录幻光自己的迭代。 Keep the bilingual comparison and both source links first. Release notes cover Huanguang changes only. -->
+<!-- Future personal changes must build on the supplied langcore-source_2.zip source and preserve every reference.  后续更新保留首行双语对比及来源链接，更新记录仅收录幻光自己的迭代。 Keep the bilingual comparison and both source links first. Release notes cover Huanguang changes only. -->

@@ -7,7 +7,7 @@
     "amount": 0.17
   },
   "modelName": "Huanguang",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [503,266],
@@ -21,9 +21,9 @@
       "name": "Right upper arm and jacket sleeve",
       "nameZh": "右上臂与短袖",
       "group": "body",
-      "pivot": [373,353],
-      "meshCols": 20,
-      "meshRows": 32,
+      "pivot": [381,339],
+      "meshCols": 24,
+      "meshRows": 46,
       "src": "parts/runtime/arm_R.png",
       "bounds": {
         "x": 180,
@@ -36,7 +36,7 @@
       "zIndex": 0,
       "grip": {
         "part": "body_inner",
-        "at": [394,315]
+        "at": [396,310]
       }
     },
     {
@@ -44,9 +44,9 @@
       "name": "Left upper arm and jacket sleeve",
       "nameZh": "左上臂与短袖",
       "group": "body",
-      "pivot": [635,353],
-      "meshCols": 20,
-      "meshRows": 32,
+      "pivot": [627,339],
+      "meshCols": 24,
+      "meshRows": 46,
       "src": "parts/runtime/arm_L.png",
       "bounds": {
         "x": 598.9473684210527,
@@ -59,7 +59,7 @@
       "zIndex": 1,
       "grip": {
         "part": "body_inner",
-        "at": [614,315]
+        "at": [612,310]
       }
     },
     {
@@ -170,9 +170,9 @@
       "name": "Right jacket panel",
       "nameZh": "右侧外套",
       "group": "body",
-      "pivot": [371.1578947368421,631.741645244216],
+      "pivot": [356,681],
       "meshCols": 20,
-      "meshRows": 32,
+      "meshRows": 28,
       "src": "parts/runtime/jacket_torso_R.png",
       "bounds": {
         "x": 276.8421052631579,
@@ -185,7 +185,7 @@
       "zIndex": 7,
       "grip": {
         "part": "body_inner",
-        "at": [385.47368421052636,449.8907455012853]
+        "at": [383,433]
       }
     },
     {
@@ -193,9 +193,9 @@
       "name": "Left jacket panel",
       "nameZh": "左侧外套",
       "group": "body",
-      "pivot": [633.0526315789473,631.741645244216],
+      "pivot": [644,694],
       "meshCols": 20,
-      "meshRows": 32,
+      "meshRows": 28,
       "src": "parts/runtime/jacket_torso_L.png",
       "bounds": {
         "x": 574.9473684210526,
@@ -208,7 +208,7 @@
       "zIndex": 8,
       "grip": {
         "part": "body_inner",
-        "at": [606.9473684210527,449.8907455012853]
+        "at": [616,433]
       }
     },
     {
@@ -216,7 +216,7 @@
       "name": "Right drawstring",
       "nameZh": "右抽绳",
       "group": "body",
-      "pivot": [470.5263157894737,654.4730077120823],
+      "pivot": [462,689],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/ribbon_drawstring_R.png",
@@ -228,7 +228,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "physicsScale": 0.34,
+      "physicsScale": 0.28,
       "zIndex": 9,
       "grip": {
         "part": "body_inner",
@@ -240,7 +240,7 @@
       "name": "Left drawstring",
       "nameZh": "左抽绳",
       "group": "body",
-      "pivot": [477.2631578947368,654.4730077120823],
+      "pivot": [486,689],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/ribbon_drawstring_L.png",
@@ -252,7 +252,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "physicsScale": 0.28,
+      "physicsScale": 0.245,
       "zIndex": 10,
       "grip": {
         "part": "body_inner",
@@ -264,7 +264,7 @@
       "name": "Waist bow",
       "nameZh": "腰部蝴蝶结",
       "group": "body",
-      "pivot": [473.89473684210526,658.6825192802057],
+      "pivot": [474,672],
       "meshCols": 20,
       "meshRows": 32,
       "src": "parts/runtime/ribbon_waist_bow.png",
@@ -276,7 +276,7 @@
       },
       "opacity": 1,
       "visible": true,
-      "physicsScale": 0.09,
+      "physicsScale": 0.045,
       "zIndex": 11,
       "grip": {
         "part": "body_inner",
@@ -288,8 +288,8 @@
       "name": "Right hand and glove",
       "nameZh": "右手与手套",
       "group": "body",
-      "pivot": [373,353],
-      "meshCols": 20,
+      "pivot": [381,339],
+      "meshCols": 24,
       "meshRows": 32,
       "src": "parts/runtime/hand_R.png",
       "bounds": {
@@ -311,8 +311,8 @@
       "name": "Right arm warmer",
       "nameZh": "右袖套",
       "group": "body",
-      "pivot": [373,353],
-      "meshCols": 20,
+      "pivot": [381,339],
+      "meshCols": 24,
       "meshRows": 32,
       "src": "parts/runtime/sleeve_R.png",
       "bounds": {
@@ -330,8 +330,8 @@
       "name": "Left hand and glove",
       "nameZh": "左手与手套",
       "group": "body",
-      "pivot": [635,353],
-      "meshCols": 20,
+      "pivot": [627,339],
+      "meshCols": 24,
       "meshRows": 32,
       "src": "parts/runtime/hand_L.png",
       "bounds": {
@@ -353,8 +353,8 @@
       "name": "Left arm warmer",
       "nameZh": "左袖套",
       "group": "body",
-      "pivot": [635,353],
-      "meshCols": 20,
+      "pivot": [627,339],
+      "meshCols": 24,
       "meshRows": 32,
       "src": "parts/runtime/sleeve_L.png",
       "bounds": {
