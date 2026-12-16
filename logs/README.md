@@ -8,6 +8,30 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.17.0 · 头顶、眼睑与腮红对比 / Crown, lids and blush
+
+[在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [相机预设 / Presets](../plugins/camera.json) · [源码补丁 / Patch](../studio-patch/huanguang-1.17.patch)
+
+![上排 1.16，下排 1.17 / 1.16 above and 1.17 below](face-1.17.jpg)
+
+**耳机保持隐藏 / Headset stays off**  
+将头顶和发根向肩膀中线移动，保留眼睛的水平基准。进一步扩大眼睑开口，减轻眼睛向内聚拢的感觉，降低腮红峰值。  
+Shifted the crown and hair roots toward the shoulder centerline while retaining the level eye line. Increased the eyelid opening, moved the irises slightly apart and softened the strongest blush.
+
+**在线面捕 / Hosted tracking**  
+开启摄像头并校准，在「自定义配件 → GitHub 仓库 → 幻光面捕」中选择模式。预设默认关闭，再次点击可停止。  
+Enable the camera, look forward and press **Zero**. In **Custom Accessories → GitHub Repo → Huanguang camera**, select one mode. Presets start off. Click the selected mode again to stop.
+
+| 模式 / Mode | 效果 / Behavior |
+| --- | --- |
+| 居中自动眨眼 / Centered auto-blink | 固定头部，定时双眼同步眨动，保留视线和口型。 / Holds the head still and pairs timed blinks. Gaze and speech stay live. |
+| 头部居中 / Centered head | 固定头部，保留摄像头眨眼。 / Keeps the head centered and preserves camera blinks. |
+| 稳定面捕 / Level camera | 允许转头和点头。 / Allows yaw and pitch. |
+
+**2026-12-16 · 合成姿势检查 / Synthetic pose review**  
+原版渲染器在 600 × 600、缩放 3.65 下测试。第 89 行的头顶轮廓中点由 x=328 移至 306，眼睛中点约为 305。半睁测试中，两侧可见蓝色虹膜估算面积分别为 387 和 386 像素。  
+At maximum blush, the difference between the two red-minus-green cheek samples was 1.2 levels. The optional 22-second blink preset passed 2,640 timeline samples, including six paired closures. The source suite passed 454 tests and skipped three. Automatic matching of camera-driven lids requires the patch. The published images use synthetic poses. The user recording was kept private.
+
 ### 1.16.0 · 眼睛、腮红与头部居中对比 / Eyes, blush and head alignment
 
 [在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [面捕预设 / Camera presets](../plugins/camera.json) · [源码补丁 / Source patch](../studio-patch/huanguang-1.16.patch)

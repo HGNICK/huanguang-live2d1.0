@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.16.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.17.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 49 |
@@ -28,6 +28,26 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.17.0 · 头顶、眼睑与腮红对比 / Crown, lids and blush
+
+[在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [相机预设 / Presets](plugins/camera.json) · [源码补丁 / Patch](studio-patch/huanguang-1.17.patch)
+
+![上排 1.16，下排 1.17 / 1.16 above and 1.17 below](logs/face-1.17.jpg)
+
+**耳机保持隐藏 / Headset stays off**  
+将头顶和发根向肩膀中线移动，保留眼睛的水平基准。进一步扩大眼睑开口，减轻眼睛向内聚拢的感觉，降低腮红峰值。  
+Shifted the crown and hair roots toward the shoulder centerline while retaining the level eye line. Increased the eyelid opening, moved the irises slightly apart and softened the strongest blush.
+
+**在线面捕 / Hosted tracking**  
+开启摄像头并校准，在「自定义配件 → GitHub 仓库 → 幻光面捕」中选择模式。预设默认关闭，再次点击可停止。  
+Enable the camera, look forward and press **Zero**. In **Custom Accessories → GitHub Repo → Huanguang camera**, select one mode. Presets start off. Click the selected mode again to stop.
+
+| 模式 / Mode | 效果 / Behavior |
+| --- | --- |
+| 居中自动眨眼 / Centered auto-blink | 固定头部，定时双眼同步眨动，保留视线和口型。 / Holds the head still and pairs timed blinks. Gaze and speech stay live. |
+| 头部居中 / Centered head | 固定头部，保留摄像头眨眼。 / Keeps the head centered and preserves camera blinks. |
+| 稳定面捕 / Level camera | 允许转头和点头。 / Allows yaw and pitch. |
 
 ### 1.16.0 · 眼睛、腮红与头部居中对比 / Eyes, blush and head alignment
 

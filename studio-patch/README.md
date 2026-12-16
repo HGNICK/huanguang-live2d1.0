@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.17 与 1.16 对比 / Comparing 1.17 and 1.16
+
+2026-12-16 · [完整源码差异 / Full patch](huanguang-1.17.patch) · [测试记录 / Checks](../logs/README.md)
+
+在原始源码包解压目录单独应用 1.17。面捕时减轻半睁眼，保留闭眼和单眼眨动。耳机继续隐藏。  
+Use only the cumulative 1.17 patch with Huanguang 1.17.0 and a fresh extraction of the supplied langcore-source_2.zip. The camera correction opens relaxed lids slightly while preserving closure and deliberate winks. Keep the headset hidden.
+
+```sh
+git apply --check /path/to/huanguang-1.17.patch
+git apply /path/to/huanguang-1.17.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 1.16 与 1.15 对比 / Comparing 1.16 and 1.15
 
 2026-12-16 · [完整源码差异 / Full patch](huanguang-1.16.patch) · [检查记录 / Checks](../logs/README.md)
