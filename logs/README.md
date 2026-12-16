@@ -8,6 +8,24 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.16.0 · 眼睛、腮红与头部居中对比 / Eyes, blush and head alignment
+
+[在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [面捕预设 / Camera presets](../plugins/camera.json) · [源码补丁 / Source patch](../studio-patch/huanguang-1.16.patch)
+
+![上排 1.15，下排 1.16，均隐藏耳机 / Headset off in both rows, 1.15 above and 1.16 below](face-1.16.jpg)
+
+**耳机暂停使用 / Headset paused**  
+保留原贴图、绑定和引用，收到明确恢复请求前保持隐藏。调整眼白、虹膜、睫毛、闭眼层和眉毛。两侧腮红分别定位，补偿原画的深浅差异。正面时双眼中点对齐肩膀中线。  
+Keep the headset hidden until the owner requests its return. Its original artwork and bindings are preserved. The larger eyes have matching iris masks and blink layers. Individually weighted cheek layers replace the generic blush effect. In neutral, the midpoint between the irises aligns with the shoulder centerline.
+
+**面捕 / Camera**  
+开启摄像头，正视前方点击「校准」。在自定义配件的 GitHub 仓库页找到「幻光面捕 → 头部居中」。再次点击可停止。想保留转头与点头时使用「稳定面捕」。  
+Enable the camera and press **Zero** while looking forward. Open **Custom Accessories → GitHub Repo → Huanguang camera → Centered head**. It holds the head and torso still while retaining gaze, blinks, brows and speech. Click again to stop. Choose **Level camera** to keep yaw and pitch. Hosted presets start off. Automatic handling of small tracking offsets and uneven lids requires the source patch.
+
+**2026-12-16 · 原版渲染器检查 / Stock renderer checks**  
+600 × 600 渲染，缩放 3.65。左右虹膜中点横坐标 504.002，肩膀中线 504。九个姿势中，左右虹膜锚点的最大高度差为 0.329 个模型像素以内。闭眼时未检测到蓝色虹膜。  
+At 600 × 600 and 3.65 zoom, the estimated blue iris areas in the open-eye sample changed from 373 and 355 pixels to 464 and 449. The absolute difference in mean red minus green across paired 26 × 18 cheek samples fell from 5.8 to 1.8 at rest and from 13.2 to 1.5 at full blush. These are sample measurements from synthetic poses. The original recording stays private. All four presets passed 120 timeline samples each. Source tests passed 453 with three skipped.
+
 ### 1.15.0 · 原始面捕与稳定面捕对比 / Raw and stabilized camera input
 
 [打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=0.96) · [面捕预设 / Camera presets](../plugins/camera.json) · [源码补丁 / Source patch](../studio-patch/huanguang-1.15.patch)
@@ -63,7 +81,7 @@ The supplied stock renderer ran the demo equations at 60 simulation steps per se
 
 **本地检查 / Local checks**  
 安装 Pillow 后运行 `python preflight.py` 检查绑定。另行导出 Cubism 模型后运行 `python preflight.py "path/to/export"`。当前角色包不能直接在 VTS 中加载。  
-With Pillow installed, run `python preflight.py` for the LangCore rig. The 47 parts use 45 textures because each temple shares its side lock texture. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
+With Pillow installed, run `python preflight.py` for the LangCore rig. The 49 parts use 46 textures. Each temple shares a side lock texture and both cheeks use one falloff map. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
 
 ### 1.13.0 · 单手伸展与双手间距 / Single-hand reach and two-hand clearance
 

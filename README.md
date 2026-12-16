@@ -14,10 +14,10 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.15.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.16.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
-| 总部件 / Parts | 47 | 47 |
+| 总部件 / Parts | 47 | 49 |
 | 头发 / Hair sections | 5 | 12 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 内外四束 / Four inner and outer locks |
 | 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 两片刘海、六片侧发 / Two fringe sections and six side locks |
@@ -28,6 +28,20 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.16.0 · 眼睛、腮红与头部居中对比 / Eyes, blush and head alignment
+
+[在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [面捕预设 / Camera presets](plugins/camera.json) · [源码补丁 / Source patch](studio-patch/huanguang-1.16.patch)
+
+![上排 1.15，下排 1.16，均隐藏耳机 / Headset off in both rows, 1.15 above and 1.16 below](logs/face-1.16.jpg)
+
+**耳机暂停使用 / Headset paused**  
+保留原贴图、绑定和引用，收到明确恢复请求前保持隐藏。调整眼白、虹膜、睫毛、闭眼层和眉毛。两侧腮红分别定位，补偿原画的深浅差异。正面时双眼中点对齐肩膀中线。  
+Keep the headset hidden until the owner requests its return. Its original artwork and bindings are preserved. The larger eyes have matching iris masks and blink layers. Individually weighted cheek layers replace the generic blush effect. In neutral, the midpoint between the irises aligns with the shoulder centerline.
+
+**面捕 / Camera**  
+开启摄像头，正视前方点击「校准」。在自定义配件的 GitHub 仓库页找到「幻光面捕 → 头部居中」。再次点击可停止。想保留转头与点头时使用「稳定面捕」。  
+Enable the camera and press **Zero** while looking forward. Open **Custom Accessories → GitHub Repo → Huanguang camera → Centered head**. It holds the head and torso still while retaining gaze, blinks, brows and speech. Click again to stop. Choose **Level camera** to keep yaw and pitch. Hosted presets start off. Automatic handling of small tracking offsets and uneven lids requires the source patch.
 
 ### 1.15.0 · 原始面捕与稳定面捕对比 / Raw and stabilized camera input
 
@@ -78,6 +92,6 @@ The supplied stock renderer ran the demo equations at 60 simulation steps per se
 
 **本地检查 / Local checks**  
 安装 Pillow 后运行 `python preflight.py` 检查绑定。另行导出 Cubism 模型后运行 `python preflight.py "path/to/export"`。当前角色包不能直接在 VTS 中加载。  
-With Pillow installed, run `python preflight.py` for the LangCore rig. The 47 parts use 45 textures because each temple shares its side lock texture. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
+With Pillow installed, run `python preflight.py` for the LangCore rig. The 49 parts use 46 textures. Each temple shares a side lock texture and both cheeks use one falloff map. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
 
 <!-- Future personal changes must build on the supplied langcore-source_2.zip source and preserve every reference.  后续更新保留首行双语对比及来源链接，更新记录仅收录幻光自己的迭代。 Keep the bilingual comparison and both source links first. Release notes cover Huanguang changes only. -->

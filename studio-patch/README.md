@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.16 与 1.15 对比 / Comparing 1.16 and 1.15
+
+2026-12-16 · [完整源码差异 / Full patch](huanguang-1.16.patch) · [检查记录 / Checks](../logs/README.md)
+
+从提供的源码包解压目录单独应用 1.16 补丁。头部回中时滤除小幅偏差，保留主动转头、点头和单眼眨动。耳机继续隐藏。  
+Apply only the cumulative 1.16 patch to a clean copy of the supplied langcore-source_2.zip. Use Huanguang 1.16.0. Small camera offsets settle to neutral. Paired lids follow relaxed blinks together while a pronounced wink remains independent. All nine pitch and yaw endpoints remain available. The headset stays hidden.
+
+```sh
+git apply --check /path/to/huanguang-1.16.patch
+git apply /path/to/huanguang-1.16.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 1.15 与 1.14 对比 / Comparing 1.15 and 1.14
 
 2026-12-16 · [完整源码差异 / Full patch](huanguang-1.15.patch) · [验证记录 / Checks](../logs/README.md)

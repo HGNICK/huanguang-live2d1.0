@@ -135,6 +135,49 @@
           }
         }
       ]
+    },
+    {
+      "id": "centered-head",
+      "label": {
+        "en": "Centered head",
+        "zh-CN": "头部居中",
+        "zh-TW": "頭部置中"
+      },
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0
+          }
+        },
+        {
+          "t": 1,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0
+          }
+        }
+      ]
     }
   ]
 }

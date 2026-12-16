@@ -24,8 +24,21 @@ def inspect_pack(root):
     rig = read(asset(pack.parent, read(pack)['rig']))
     parts = rig['parts']
     ids = {p['id'] for p in parts}
-    require(len(ids)==len(parts)==47, 'Unexpected part count or duplicate ID')
+    require(len(ids)==len(parts)==49, 'Unexpected part count or duplicate ID')
     require(len({p['zIndex'] for p in parts})==len(parts), 'Ambiguous draw order')
+    by_id = {p['id']:p for p in parts}
+    require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
+    require(rig['headPivot'][0] == rig['neckPivot'][0], 'Head and neck centerlines differ')
+    for side in ('R','L'):
+        eye = 'eye_'+side
+        for key in ('_iris','_starry'):
+            layer = by_id[eye+key]
+            require(layer['pivot'] == rig['eye'+side+'Center'], eye+' pivot mismatch')
+            require(layer['clipBy'] == eye+'_sclera', eye+' missing iris mask')
+        cheek = by_id['blush_'+side]
+        require(cheek['clipBy']=='face_base' and
+                by_id['face_base']['zIndex'] < cheek['zIndex'] < by_id[eye+'_sclera']['zIndex'],
+                'Cheeks must sit between skin and eyes')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
