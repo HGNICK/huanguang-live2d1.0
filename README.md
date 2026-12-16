@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.17.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.18.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 49 |
@@ -28,6 +28,21 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.18.0 · 正视镜头与自由面捕对比 / Direct gaze vs. free tracking
+
+[在线正面近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [预设 / Presets](plugins/camera.json) · [源码补丁 / Source patch](studio-patch/huanguang-1.18.patch)
+
+**云端每次打开后选择「自定义配件 → GitHub 仓库 → 幻光面捕 → 正视镜头 · 同步眨眼」。**  
+**After each load, select Custom Accessories → GitHub Repo → Huanguang camera → Face forward · paired blink.**
+
+启动面捕后，这个预设将头、躯干和视线保持在正面，双眼定时同步眨动，保留口型和眉毛跟踪。若要自己控制眨眼，请选「正面面捕」。若要自由转头，请选「稳定面捕」。  
+The new preset centers the head, body and gaze, pairs timed blinks and keeps speech and brows live. Choose **Front portrait** for camera blinks or **Level camera** to turn and nod. Only one preset runs at a time.
+
+![1.17 自由面捕与 1.18 正视镜头模拟对比 / 1.17 free input above and 1.18 direct preset below](logs/face-1.18.jpg)
+
+上排为 1.17 未启用预设，下排为 1.18 启用正视预设。两排均以相同的三组角度模拟。调整九个头部姿势下的脸部网格，校正鼻尖与下巴，并微调刘海和侧发。耳机保持关闭。  
+The two rows use the same three synthetic inputs. The face mesh now aligns the nose and chin more closely with the eyes across the nine key poses. The fringe and side locks were repositioned. Headset visibility stays off.
 
 ### 1.17.0 · 头顶、眼睑与腮红对比 / Crown, lids and blush
 

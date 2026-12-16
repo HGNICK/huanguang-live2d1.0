@@ -29,6 +29,25 @@ def inspect_pack(root):
     by_id = {p['id']:p for p in parts}
     require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
     require(rig['headPivot'][0] == rig['neckPivot'][0], 'Head and neck centerlines differ')
+    poses = rig['head9Axis']['parts']['face_base']
+    require(set(poses) == {'center','up','down','left','right','upLeft','upRight','downLeft','downRight'},
+            'Missing face pose')
+    for pose in poses.values():
+        require(len(pose['dx']) == len(pose['dy']) == 16, 'Invalid face grid')
+    camera = read(asset(root, 'plugins/camera.json'))
+    direct = next(m for m in camera['motions'] if m['id'] == 'direct')
+    require(direct['loop'], 'Front view must loop')
+    frames = direct['keyframes']
+    for frame in frames:
+        params = frame['params']
+        require(params['ParamEyeLOpen'] == params['ParamEyeROpen'], 'Unpaired blink')
+        require(not {'ParamMouthOpenY','ParamMouthForm'} & params.keys(), 'Speech locked')
+        for name in ('AngleX','AngleY','AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ',
+                     'BodyPosX','BodyPosY','BodyPosZ','EyeBallX','EyeBallY','EyeBallDiffX','EyeBallDiffY','MouthX'):
+            key = 'Param'+name
+            require(params.get(key, 0) == 0, key+' off center')
+            require(key in frames[0]['params'] and key in frames[-1]['params'], key+' missing')
+    require(frames[0]['params'] == frames[-1]['params'], 'Front view discontinuity')
     for side in ('R','L'):
         eye = 'eye_'+side
         for key in ('_iris','_starry'):

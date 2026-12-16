@@ -8,6 +8,35 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.18.0 · 正视镜头与自由面捕对比 / Direct gaze vs. free tracking
+
+[在线正面近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [预设 / Presets](../plugins/camera.json) · [源码补丁 / Source patch](../studio-patch/huanguang-1.18.patch)
+
+**云端每次打开后选择「自定义配件 → GitHub 仓库 → 幻光面捕 → 正视镜头 · 同步眨眼」。**  
+**After each load, select Custom Accessories → GitHub Repo → Huanguang camera → Face forward · paired blink.**
+
+启动面捕后，这个预设将头、躯干和视线保持在正面，双眼定时同步眨动，保留口型和眉毛跟踪。若要自己控制眨眼，请选「正面面捕」。若要自由转头，请选「稳定面捕」。  
+The new preset centers the head, body and gaze, pairs timed blinks and keeps speech and brows live. Choose **Front portrait** for camera blinks or **Level camera** to turn and nod. Only one preset runs at a time.
+
+![1.17 自由面捕与 1.18 正视镜头模拟对比 / 1.17 free input above and 1.18 direct preset below](face-1.18.jpg)
+
+上排为 1.17 未启用预设，下排为 1.18 启用正视预设。两排均以相同的三组角度模拟。调整九个头部姿势下的脸部网格，校正鼻尖与下巴，并微调刘海和侧发。耳机保持关闭。  
+The two rows use the same three synthetic inputs. The face mesh now aligns the nose and chin more closely with the eyes across the nine key poses. The fringe and side locks were repositioned. Headset visibility stays off.
+
+**2026-12-16 · 角度复现 / Angle replay**
+
+| 测试时间 / Sample | 偏航 / Yaw | 俯仰 / Pitch | 侧倾 / Roll | 双眼中线横坐标 / Iris midpoint X, 1.17 → 1.18 |
+| --- | --- | --- | --- | --- |
+| 2.91 s | 17.1° | 0.9° | −30° | 359.39 → 504.00 |
+| 14.26 s | 17.6° | −0.7° | −12.3° | 452.39 → 504.00 |
+| 25.74 s | 16.5° | 14.4° | −3.4° | 500.81 → 504.00 |
+
+截图只使用模型渲染。头部角度取自录屏读数，其余通道为模拟输入。坐标为模型单位，颈部中线为 x=504。  
+The supplied stock renderer ran locally with the recorded angles and simulated eyelids, gaze and speech. Iris centers came from the deformed mesh, in model units. The neck axis is x=504. The sampled resting nose moved from x=499.31 to x=503.64. The test does not measure the user's live camera accuracy.
+
+通过原版时间轴检查了 2,640 个采样点。源码测试通过 458 项，跳过 3 项。  
+The stock timeline passed 2,640 samples. The patched suite passed 458 tests with three skipped, including direct camera checks at 30, 60 and 120 Hz among the passing tests.
+
 ### 1.17.0 · 头顶、眼睑与腮红对比 / Crown, lids and blush
 
 [在线近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [相机预设 / Presets](../plugins/camera.json) · [源码补丁 / Patch](../studio-patch/huanguang-1.17.patch)

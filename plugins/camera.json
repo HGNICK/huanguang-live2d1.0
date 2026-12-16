@@ -5,8 +5,235 @@
     "zh-CN": "幻光面捕",
     "zh-TW": "幻光面捕"
   },
-  "description": "Use Centered head for live blinking or Centered auto-blink for paired timed eyelids. Gaze and speech stay live in both.",
+  "description": "Face forward keeps the head, body and gaze centered with timed blinks. Front portrait keeps live blinks. Select one after loading.",
   "motions": [
+    {
+      "id": "direct",
+      "label": {
+        "en": "Face forward · paired blink",
+        "zh-CN": "正视镜头 · 同步眨眼",
+        "zh-TW": "正視鏡頭 · 同步眨眼"
+      },
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamEyeLSmile": 0,
+            "ParamEyeRSmile": 0,
+            "ParamCheek": 0.2,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0,
+            "ParamMouthX": 0
+          }
+        },
+        {
+          "t": 2.57,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 2.653,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 2.681,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 2.816,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 6.65,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 6.733,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 6.761,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 6.896,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 6.99,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 7.073,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 7.101,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 7.236,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 11.1,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 11.183,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 11.211,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 11.346,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 14.32,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 14.403,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 14.431,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 14.566,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 19.41,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 19.493,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 19.521,
+          "params": {
+            "ParamEyeLOpen": 0,
+            "ParamEyeROpen": 0
+          }
+        },
+        {
+          "t": 19.656,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1
+          }
+        },
+        {
+          "t": 22,
+          "params": {
+            "ParamEyeLOpen": 1,
+            "ParamEyeROpen": 1,
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0,
+            "ParamEyeLSmile": 0,
+            "ParamEyeRSmile": 0,
+            "ParamCheek": 0.2,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0,
+            "ParamMouthX": 0
+          }
+        }
+      ]
+    },
     {
       "id": "level",
       "label": {

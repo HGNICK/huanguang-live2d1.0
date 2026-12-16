@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.18 与 1.17 对比 / Comparing 1.18 and 1.17
+
+2026-12-16 · [累计补丁 / Cumulative patch](huanguang-1.18.patch) · [测试记录 / Checks](../logs/README.md)
+
+在提供的源码包全新副本中单独应用 1.18 补丁。幻光 1.18 的摄像头模式默认正视，保留真人眨眼、单眼眨动和口型。手动模式仍能调整九向姿势。公开网站需另选面捕预设。  
+Apply only the 1.18 patch to a clean extraction of the supplied langcore-source_2.zip. With the Huanguang 1.18 rig, webcam mode centers head, torso and gaze before physics, retaining live blinks, winks and speech. Manual mode retains nine-way posing. The public host runs its own code and requires a separate preset selection.
+
+```sh
+git apply --check /path/to/huanguang-1.18.patch
+git apply /path/to/huanguang-1.18.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 1.17 与 1.16 对比 / Comparing 1.17 and 1.16
 
 2026-12-16 · [完整源码差异 / Full patch](huanguang-1.17.patch) · [测试记录 / Checks](../logs/README.md)
