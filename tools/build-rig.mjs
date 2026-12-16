@@ -1,8 +1,9 @@
-// Huanguang 1.19 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.20 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
 import sharp from 'sharp'
+import {align} from './align.mjs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../characters/huanguang/',import.meta.url)))
@@ -135,7 +136,8 @@ for(const p of rig.parts){
  else append(p)
 }
 rig.parts=parts
-rig.version='1.19.0'
+await align(rig)
+rig.version='1.20.0'
 rig.expressionAxes={openMouth:0,closedMouth:0}
 write('motion.rig.json',rig)
 rig.faceTurn={chinHeight:1.01}

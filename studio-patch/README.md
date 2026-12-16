@@ -2,6 +2,13 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.20 与 1.19 对比 / Comparing 1.20 and 1.19
+
+[累计补丁 / Cumulative patch](huanguang-1.20.patch) · [静止姿势对比 / Rest pose comparison](../logs/neck-1.20.jpg)
+
+用提供的原始源码包单独应用 1.20 补丁。补丁的版本匹配已更新，基础校正位于幻光模型中。  
+Apply only the 1.20 patch to a clean copy of the supplied langcore-source_2.zip using the commands below with 1.20 in the patch filename. The patch updates version checks. The alignment changes are in the character package.
+
 ## 1.19 与 1.18 对比 / Comparing 1.19 and 1.18
 
 [累计补丁 / Cumulative patch](huanguang-1.19.patch) · [图层检查 / Layer checks](../logs/README.md)

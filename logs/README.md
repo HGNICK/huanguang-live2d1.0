@@ -8,6 +8,21 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.20.0 · 九轴开关前后的正面比较 / Front view with nine-axis deformation off and on
+
+[正视近景 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [正视检查 / Front audit](layers-1.20-front.csv) · [转头检查 / Motion audit](layers-1.20-turn.csv) · [源码补丁 / Source patch](../studio-patch/huanguang-1.20.patch)
+
+幻光的双眼、眉毛、腮红和嘴部以颈部中线为基准。调整颈部和衣领的初始位置，让袖子上缘延伸至兜帽下方。保留原始贴图，耳机继续关闭。  
+Huanguang aligns the eyes, brows, blush and mouth to the neck axis. The neck and collar now meet under the jaw. The sleeve tops extend beneath the hood. The source textures remain intact and the headset stays hidden.
+
+在提供的 Studio 原版渲染器中，关闭九轴后，静止时双眼中心的高度差从 3.46 个模型单位降至 0。打开九轴后高度差也为 0。左右列分别为 1.19 和 1.20，上排关闭九轴，下排打开九轴。  
+In the supplied Studio renderer at rest, the difference in eye height with nine-axis deformation disabled fell from 3.46 model units to zero. Both eyes also stayed level with it enabled. Left column 1.19, right column 1.20. Top row off, bottom row on.
+
+![幻光正视对比 / Huanguang neutral pose comparison](neck-1.20.jpg)
+
+网站面捕会传入侧倾。要保持正视并跟随真人眨眼，每次载入后选择「自定义配件 → GitHub 仓库 → 幻光面捕 → 正面面捕」。  
+The hosted site can still apply camera roll. For a level head with live blinks, select Custom Accessories → GitHub Repo → Huanguang camera → Front portrait after each load.
+
 ### 1.19.0 · 正视与转头对比 / Front vs. Motion
 
 [正视近景 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [转头 / Motion](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-motion&mode=manual&zoom=1.85&panY=-0.85) · [正视绑定 / Rig](../characters/huanguang/rig.json) · [正视检查表 / Front audit](layers-1.19-front.csv) · [转头检查表 / Motion audit](layers-1.19-turn.csv) · [源码补丁 / Source patch](../studio-patch/huanguang-1.19.patch)

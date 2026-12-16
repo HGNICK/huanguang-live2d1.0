@@ -29,6 +29,12 @@ def inspect_pack(root, character):
     by_id = {p['id']:p for p in parts}
     require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
     require(rig['headPivot'][0] == rig['neckPivot'][0], 'Head and neck centerlines differ')
+    axis = rig['neckPivot'][0]
+    require(rig['mouthCenter'][0] == axis, 'Mouth off the neck axis')
+    for name in ('eye_R_sclera','eye_R_iris','eye_R_closed','eye_R_lashes_upper','eye_R_lashes_lower','brow_R','blush_R'):
+        a, b = by_id[name], by_id[name.replace('_R','_L')]
+        require(a['pivot'][1] == b['pivot'][1] and abs(sum(t['pivot'][0] for t in (a,b))/2-axis)<.001, name+' asymmetry')
+        require(all(a['bounds'][k]==b['bounds'][k] for k in ('w','h')), name+' size mismatch')
     poses = rig['head9Axis']['parts']['face_base']
     require(set(poses) == {'center','up','down','left','right','upLeft','upRight','downLeft','downRight'},
             'Missing face pose')

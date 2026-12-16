@@ -45,7 +45,7 @@ try{
    tested++
   }
   assert.ok(tested>=100)
-  fs.writeFileSync(path.join(root,'logs','layers-1.19-'+variant+'.csv'),rows.join('\n')+'\n')
+  fs.writeFileSync(path.join(root,'logs','layers-1.20-'+variant+'.csv'),rows.join('\n')+'\n')
   console.log(variant,tested,frames[8],frames[9])
  }
 }finally{await browser.close()}

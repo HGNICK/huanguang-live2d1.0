@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.19.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.20.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -61,6 +61,17 @@ window.draw=(i)=>{
    deltas[id]=n
   }
   return {deltas,image:null}
+ }
+ if(i===0){
+  // Level bind pose must survive toggling the optional nine-axis grid.
+  for(const enabled of [false,true]){
+   r.render(p,{...opts,head9AxisEnabled:enabled})
+   const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
+   const mid=(a[0]+b[0])/2
+   if(Math.abs(a[1]-b[1])>.02 || Math.abs(mid-r.fLiveNeckBaseX)>.02)
+    throw Error('Eye line or neck center changed '+enabled)
+   if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error')
+  }
  }
  r.render(p,opts)
  for(const m of r.parts){
