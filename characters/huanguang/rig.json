@@ -7,7 +7,7 @@
     "amount": 0.155
   },
   "modelName": "Huanguang",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "canvasWidth": 1000,
   "canvasHeight": 1530,
   "headPivot": [503,266],
@@ -817,22 +817,22 @@
       "name": "Temple underlock R",
       "nameZh": "右鬓发",
       "zIndex": 38,
-      "pivot": [440,274],
+      "pivot": [432.5,274],
       "meshCols": 20,
       "meshRows": 22,
       "src": "parts/runtime/hair_side_R.png",
       "bounds": {
-        "x": 417.459,
+        "x": 409.959,
         "y": 42.650000000000006,
         "w": 217,
         "h": 256
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.18,
+      "physicsScale": 0.12,
       "grip": {
         "part": "face_base",
-        "at": [440,193]
+        "at": [432.5,193]
       }
     },
     {
@@ -853,7 +853,7 @@
       },
       "visible": true,
       "opacity": 1,
-      "physicsScale": 0.18,
+      "physicsScale": 0.12,
       "grip": {
         "part": "face_base",
         "at": [601,193]
@@ -1660,5 +1660,9 @@
         }
       }
     }
+  },
+  "expressionAxes": {
+    "openMouth": 4.9,
+    "closedMouth": 3.5
   }
 }

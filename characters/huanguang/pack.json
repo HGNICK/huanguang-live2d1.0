@@ -53,20 +53,20 @@
     "lashBend": true,
     "mouthLine": true,
     "bangsShadow": {
-      "alpha": 0.035,
+      "alpha": 0,
       "offsetY": 1
     },
     "eyeGaze": {
-      "irisX": 5,
-      "irisUpY": 3,
-      "irisDownY": 3,
-      "pupilX": 5,
-      "pupilUpY": 3,
-      "pupilDownY": 3,
-      "highlightMainX": 5,
-      "highlightMainY": 3,
-      "highlightSubX": 5,
-      "highlightSubY": 3
+      "irisX": 4,
+      "irisUpY": 2.5,
+      "irisDownY": 2.5,
+      "pupilX": 4,
+      "pupilUpY": 2.5,
+      "pupilDownY": 2.5,
+      "highlightMainX": 4,
+      "highlightMainY": 2.5,
+      "highlightSubX": 4,
+      "highlightSubY": 2.5
     }
   }
 }

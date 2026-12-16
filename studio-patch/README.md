@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.15 与 1.14 对比 / Comparing 1.15 and 1.14
+
+2026-12-16 · [完整源码差异 / Full patch](huanguang-1.15.patch) · [验证记录 / Checks](../logs/README.md)
+
+在用户提供的原始源码目录单独应用 1.15 补丁，加载幻光 1.15.0。面向正前方、睁眼点击校准。  
+Apply only this cumulative patch to a clean copy of the supplied langcore-source_2.zip. Load Huanguang 1.15.0, enable webcam tracking and press **Zero** with both eyes open. The updated webcam path uses gaze and blink calibration, synchronizes small lid differences, preserves winks and suppresses roll and translation before physics. Hosted JSON presets work independently.
+
+```sh
+git apply --check /path/to/huanguang-1.15.patch
+git apply /path/to/huanguang-1.15.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 1.14 与 1.13 对比 / Comparing 1.14 and 1.13
 
 2026-12-16 · [完整源码差异 / Full patch](huanguang-1.14.patch) · [检查记录 / Checks](../logs/README.md)

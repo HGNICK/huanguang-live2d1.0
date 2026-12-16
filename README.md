@@ -14,7 +14,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.14.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.15.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -28,6 +28,24 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.15.0 · 原始面捕与稳定面捕对比 / Raw and stabilized camera input
+
+[打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=0.96) · [面捕预设 / Camera presets](plugins/camera.json) · [源码补丁 / Source patch](studio-patch/huanguang-1.15.patch)
+
+![同一组模拟输入，上行 1.14，下行 1.15 稳定面捕 / Same simulated input, 1.14 above and 1.15 with Level camera below](logs/camera-1.15.jpg)
+
+开启摄像头，面向正前方点击「校准」。在「扩展 → GitHub 仓库 → 扩展小插件 → 幻光面捕」选择一种模式，再点一次停止。  
+Enable the camera and press **Zero** while looking straight ahead. Under **Extensions → GitHub Repo → Plugins & Add-ons → Huanguang camera**, select one preset. Press it again to stop. These JSON presets share Studio’s motion slot and remain off until selected.
+
+| 预设 / Preset | 保留的动作 / Live motion |
+| --- | --- |
+| 稳定面捕 / Level camera | 转头、点头、视线和表情 / Yaw, pitch, gaze and expressions |
+| 视线回中 / Center gaze | 转头、点头和表情 / Yaw, pitch and expressions |
+| 正面面捕 / Front portrait | 眨眼、眉毛和说话 / Blinks, brows and speech |
+
+三个预设均限制侧倾与身体位移。调整右鬓发避免遮眼，减小视线幅度，校正嘴形轴线，停用额外刘海阴影。自动同步眼睑与校准补偿需要源码补丁。  
+All three presets suppress head roll, body rotation and translation. The rig moves the right temple lock away from the eye, reduces gaze travel, aligns mouth axes and disables the extra bangs shadow. Automatic lid matching and calibrated eye compensation require the patch.
 
 ### 1.14.0 · 正面与九轴对比 / Front view and nine head poses
 

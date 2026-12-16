@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "name": {
+    "en": "Huanguang camera",
+    "zh-CN": "幻光面捕",
+    "zh-TW": "幻光面捕"
+  },
+  "description": "Toggle one pose constraint during camera tracking. Blinks and mouth movement stay live.",
+  "motions": [
+    {
+      "id": "level",
+      "label": {
+        "en": "Level camera",
+        "zh-CN": "稳定面捕",
+        "zh-TW": "稳定面捕"
+      },
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0
+          }
+        },
+        {
+          "t": 1,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaze",
+      "label": {
+        "en": "Center gaze",
+        "zh-CN": "视线回中",
+        "zh-TW": "视线回中"
+      },
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0
+          }
+        },
+        {
+          "t": 1,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front portrait",
+        "zh-CN": "正面面捕",
+        "zh-TW": "正面面捕"
+      },
+      "loop": true,
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0
+          }
+        },
+        {
+          "t": 1,
+          "params": {
+            "ParamAngleZ": 0,
+            "ParamBodyAngleX": 0,
+            "ParamBodyAngleY": 0,
+            "ParamBodyAngleZ": 0,
+            "ParamBodyPosX": 0,
+            "ParamBodyPosY": 0,
+            "ParamBodyPosZ": 0,
+            "ParamEyeBallDiffX": 0,
+            "ParamEyeBallDiffY": 0,
+            "ParamEyeBallX": 0,
+            "ParamEyeBallY": 0,
+            "ParamAngleX": 0,
+            "ParamAngleY": 0
+          }
+        }
+      ]
+    }
+  ]
+}

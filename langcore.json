@@ -14,5 +14,17 @@
       "id": "huanguang",
       "pack": "characters/huanguang/pack.json"
     }
+  ],
+  "plugins": [
+    {
+      "id": "huanguang-camera",
+      "kind": "declarative",
+      "entry": "plugins/camera.json",
+      "name": {
+        "en": "Huanguang camera",
+        "zh-CN": "幻光面捕",
+        "zh-TW": "幻光面捕"
+      }
+    }
   ]
 }

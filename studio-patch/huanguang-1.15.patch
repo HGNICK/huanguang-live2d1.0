@@ -1,0 +1,695 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 8ef9f62..fb18af9 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -75,6 +75,7 @@ import {
+ } from './bridge/miniStagePip';
+ import { Live2DPhysicsEngine } from './engine/physics';
+ import { Live2DWebGLRenderer } from './engine/webglRenderer';
++import { stabilizeHuanguangCamera } from './engine/huanguangCamera';
+ import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
+ import { DeviceGyroTracker } from './engine/gyroTracker';
+ import { IPhoneVtsTracker } from './engine/iphoneTracker';
+@@ -2235,7 +2236,9 @@ export function App() {
+       } else if (mode === 'webcam' && trackerRef.current.isRunning()) {
+         const { params: tracked, telemetry: tel } = trackerRef.current.step(
+           trackingConfigRef.current,
+-          miniStageOpenRef.current ? { petEyeCompensation: true } : undefined
++          manifestRef.current?.capabilities.hgJoints
++            ? { huanguangCamera: true }
++            : miniStageOpenRef.current ? { petEyeCompensation: true } : undefined
+         );
+         latestTelemetry = tel;
+         if (tracked && tel.faceDetected) {
+@@ -2248,6 +2251,10 @@ export function App() {
+         );
+       }
+ 
++      if (mode === 'webcam' && manifestRef.current?.capabilities.hgJoints && latestTelemetry?.faceDetected) {
++        stabilizeHuanguangCamera(working);
++      }
++
+       if (audioActiveRef.current) {
+         const lip = audioRef.current.getMouthOpen();
+         if (lip > 0.03) {
+diff --git a/src/characters/parseRig.ts b/src/characters/parseRig.ts
+index 9b6421e..0eb26b0 100644
+--- a/src/characters/parseRig.ts
++++ b/src/characters/parseRig.ts
+@@ -917,6 +917,10 @@ export function parseRigManifest(
+     parts,
+     bust,
+     head9Axis,
+-    capabilities: deriveRigCapabilities(parts, bust, head9Axis),
++    capabilities: {
++      ...deriveRigCapabilities(parts, bust, head9Axis),
++      ...(modelName === 'Huanguang' && version === '1.15.0' && canvasWidth === 1000 && canvasHeight === 1530
++        ? { hgJoints: true } : {}),
++    },
+   };
+ }
+diff --git a/src/characters/types.ts b/src/characters/types.ts
+index 83a1c58..b803a67 100644
+--- a/src/characters/types.ts
++++ b/src/characters/types.ts
+@@ -137,6 +137,7 @@ export interface CharacterPack {
+ 
+ /** Capabilities derived purely from a loaded rig's parts — never hardcoded per character. */
+ export interface RigCapabilities {
++  readonly hgJoints?: boolean;
+   readonly ledGlow: boolean;
+   readonly tail: boolean;
+   readonly headFins: boolean;
+diff --git a/src/components/studioPanelModel.ts b/src/components/studioPanelModel.ts
+index c81d60f..e609c2f 100644
+--- a/src/components/studioPanelModel.ts
++++ b/src/components/studioPanelModel.ts
+@@ -57,6 +57,7 @@ export function filterParamDefinitionsForCapabilities(
+   capabilities: RigCapabilities
+ ): ParamDefinition[] {
+   return PARAM_DEFINITIONS.filter((def) => {
++    if (!capabilities.hgJoints && def.id.startsWith('ParamHG')) return false;
+     if (groupId !== null && def.group !== groupId) return false;
+     if (!capabilities.ledGlow && def.id === 'ParamCatEarGlow') return false;
+     if (!capabilities.tail && def.id === 'ParamTailSway') return false;
+diff --git a/src/engine/faceTracker.ts b/src/engine/faceTracker.ts
+index 1dad3ed..3c81d82 100644
+--- a/src/engine/faceTracker.ts
++++ b/src/engine/faceTracker.ts
+@@ -355,7 +355,7 @@ export class WebcamFaceTracker {
+ 
+   public step(
+     config: FaceTrackingConfig,
+-    options?: { petEyeCompensation?: boolean }
++    options?: { petEyeCompensation?: boolean; huanguangCamera?: boolean }
+   ): { params: Partial<ParamValues> | null; telemetry: TrackingTelemetry } {
+     if (!this.running || !this.video || !this.landmarker || this.video.readyState < 2) {
+       return {
+@@ -511,9 +511,10 @@ export class WebcamFaceTracker {
+       lookDownR,
+       eyeSensitivity: eyeSens,
+       mirror: config.mirror,
+-      petMode: Boolean(options?.petEyeCompensation),
++      petMode: Boolean(options?.petEyeCompensation || options?.huanguangCamera),
+       calibrationGazeX: this.calibration.gazeX,
+-      calibrationGazeY: this.calibration.gazeY,
++      // Use recorded neutral gaze without the mini-stage downward offset.
++      calibrationGazeY: this.calibration.gazeY ?? (options?.huanguangCamera ? 0 : undefined),
+       calibrationBlinkL: this.calibration.blinkL,
+       calibrationBlinkR: this.calibration.blinkR,
+     });
+diff --git a/src/engine/huanguangCamera.ts b/src/engine/huanguangCamera.ts
+new file mode 100644
+index 0000000..deca7be
+--- /dev/null
++++ b/src/engine/huanguangCamera.ts
+@@ -0,0 +1,21 @@
++// Huanguang 1.15 for the supplied Misakago LangCore Studio source. AGPL-3.0-only.
++import type { ParamValues } from '../types/live2d.ts';
++
++// Keep unattended camera roll and translation out of the physics drivers.
++// Apply after tracking filters, before user timeline overrides.
++export function stabilizeHuanguangCamera(p: ParamValues): void {
++  p.ParamAngleZ = p.ParamBodyAngleX = p.ParamBodyAngleY = p.ParamBodyAngleZ = 0;
++  p.ParamBodyPosX = p.ParamBodyPosY = p.ParamBodyPosZ = 0;
++  p.ParamEyeBallDiffX = p.ParamEyeBallDiffY = 0;
++  const left = Number.isFinite(p.ParamEyeLOpen) ? p.ParamEyeLOpen : 1;
++  const right = Number.isFinite(p.ParamEyeROpen) ? p.ParamEyeROpen : 1;
++  // Both eyes follow ordinary blinks together. Fade out coupling for a wink.
++  const t = Math.max(0, Math.min(1, (Math.abs(left - right) - 0.18) / 0.28));
++  const link = 1 - t * t * (3 - 2 * t);
++  const shared = (left + right) / 2;
++  p.ParamEyeLOpen = left + link * (shared - left);
++  p.ParamEyeROpen = right + link * (shared - right);
++  const smile = (p.ParamEyeLSmile + p.ParamEyeRSmile) / 2;
++  p.ParamEyeLSmile += (smile - p.ParamEyeLSmile) * link;
++  p.ParamEyeRSmile += (smile - p.ParamEyeRSmile) * link;
++}
+diff --git a/src/engine/physics.ts b/src/engine/physics.ts
+index 1698b0a..5e1f0bd 100644
+--- a/src/engine/physics.ts
++++ b/src/engine/physics.ts
+@@ -23,7 +23,24 @@ import { MultiPendulumChain } from './bezierWarp.ts';
+  * - Smooth shoulder/sleeve arm follow-through
+  * - 2D under-damped bust spring (drives the renderer's local chest mesh-deform field)
+  */
++export const hgDelays = new WeakMap<ParamValues, Float64Array>();
+ export class Live2DPhysicsEngine {
++  // Huanguang 1.8, 2026-12-15. Two cascaded responses per arm, in seconds.
++  private readonly hgState = new Float64Array(4);
++  private readonly hgOffsets = new Float64Array(20);
++  private readonly hgShoulderVelocity = new Float64Array(2);
++  private readonly hgSecondary = ['ParamBreath','ParamBustX','ParamBustY','ParamHairFront',
++    'ParamHairSide1','ParamHairSide2','ParamHairBack1','ParamHairBack2'] as const;
++  // Huanguang 1.14. Rates in rad/s, ordered from the root to trailing tips.
++  private readonly hgRates = [29,24,28,43,35,25,31,22,44,44,26,26,29,22];
++  private readonly hgVelocity = new Float64Array(this.hgRates.length);
++  private readonly hgPose = ['ParamEyeBallX','ParamEyeBallY','ParamAngleX',
++    'ParamAngleY','ParamSkirtSway','ParamRibbonSway'] as const;
++  private hgReady = false;
++  private readonly hgControl = new Float64Array(5);
++  private readonly hgInput = ['ParamHGElbowL', 'ParamHGElbowR', 'ParamHGWristL',
++    'ParamHGWristR', 'ParamHGHairMotion'] as const;
++
+   private hairFrontChain = new MultiPendulumChain([
+     { length: 0.8, reaction: 0.95, damping: 6.4, stiffness: 52, scale: 1.0 },
+   ]);
+@@ -101,6 +118,7 @@ export class Live2DPhysicsEngine {
+   private outParams: ParamValues = createDefaultParams();
+ 
+   public reset(): void {
++    this.hgReady = false;
+     this.hairFrontChain.reset();
+     this.hairSideChain.reset();
+     this.hairBackChain.reset();
+@@ -382,6 +400,69 @@ export class Live2DPhysicsEngine {
+     this.prevGazeY = out.ParamEyeBallY;
+     this.prevEyeOpen = (out.ParamEyeLOpen + out.ParamEyeROpen) * 0.5;
+ 
++    for (let k = 0; k < 4; k += 2) {
++      const arm = k === 0 ? out.ParamArmL : out.ParamArmR;
++      const inputAngle = Number.isFinite(arm) ? Math.min(1, Math.max(-1, arm)) : 0;
++      // Huanguang 1.12: exact critically damped shoulder step, per side.
++      const side = k / 2;
++      if (!this.hgReady || !config.enabled) {
++        this.hgOffsets[12 + side] = inputAngle;
++        this.hgShoulderVelocity[side] = 0;
++      }
++      const omega = 23;
++      const error = this.hgOffsets[12 + side] - inputAngle;
++      const velocity = this.hgShoulderVelocity[side];
++      const e = Math.exp(-omega * dt);
++      const advance = (velocity + omega * error) * dt;
++      const shoulder = inputAngle + (error + advance) * e;
++      this.hgShoulderVelocity[side] = (velocity - omega * advance) * e;
++      this.hgOffsets[12 + side] = shoulder;
++      const state = this.hgState;
++      if (!this.hgReady || !config.enabled) state[k] = state[k + 1] = inputAngle;
++      state[k] += (shoulder - state[k]) * -Math.expm1(-dt / 0.075);
++      state[k+1] += (state[k] - state[k+1]) * -Math.expm1(-dt / 0.105);
++      this.hgOffsets[k] = Math.tanh(state[k] - shoulder);
++      this.hgOffsets[k+1] = Math.tanh(state[k+1] - shoulder);
++    }
++    // Huanguang 1.9: time-based easing on manual input. Preserve the targets in the UI.
++    for (let i = 0; i < this.hgInput.length; i++) {
++      const key = this.hgInput[i];
++      const target = Number.isFinite(input[key]) ? input[key] : (i === 4 ? 1 : 0);
++      const tau = i === 4 ? 0.09 : i < 2 ? 0.085 : 0.09;
++      if (!this.hgReady || !config.enabled) this.hgControl[i] = target;
++      this.hgControl[i] += (target - this.hgControl[i]) * -Math.expm1(-dt / tau);
++      out[key] = this.hgControl[i];
++    }
++    // Analytic critical damping. The two shoulder channels occupy slots 12 and 13.
++    // Keep these values separate from the source parameters used by other models.
++    for (let j = 0; j < this.hgRates.length; j++) {
++      const slot = j < 8 ? 4 + j : 6 + j;
++      const key = j < 8 ? this.hgSecondary[j] : this.hgPose[j - 8];
++      const raw = out[key];
++      let target = Number.isFinite(raw) ? raw : (j === 0 ? 0.5 : 0);
++      if (j === 8 || j === 9) {
++        const mag = Math.min(1, Math.abs(target));
++        target = mag <= 0.035 ? 0 : Math.sign(target) * (mag - 0.035) / 0.965;
++      } else if (j === 10 || j === 11) {
++        target = Math.max(-30, Math.min(30, target));
++      }
++      if (!this.hgReady || !config.enabled) {
++        this.hgOffsets[slot] = target;
++        this.hgVelocity[j] = 0;
++        continue;
++      }
++      const rate = this.hgRates[j];
++      const decay = Math.exp(-rate * dt);
++      const error = this.hgOffsets[slot] - target;
++      const advance = (this.hgVelocity[j] + rate * error) * dt;
++      const next = target + (error + advance) * decay;
++      const speed = (this.hgVelocity[j] - rate * advance) * decay;
++      const resting = target === 0 && Math.abs(next) < 1e-5 && Math.abs(speed) < 1e-3;
++      this.hgVelocity[j] = resting ? 0 : speed;
++      this.hgOffsets[slot] = resting ? 0 : next;
++    }
++    this.hgReady = config.enabled;
++    hgDelays.set(out, this.hgOffsets);
+     return out;
+   }
+ 
+diff --git a/src/engine/webglRenderer.ts b/src/engine/webglRenderer.ts
+index b141906..994a01b 100644
+--- a/src/engine/webglRenderer.ts
++++ b/src/engine/webglRenderer.ts
+@@ -1,3 +1,4 @@
++import { hgDelays } from './physics.ts';
+ import {
+   PARAM_DEFINITIONS,
+   type CharacterRenderConfig,
+@@ -1430,6 +1431,7 @@ export class Live2DWebGLRenderer {
+   private tmpY = 0;
+   private lastParams = new Float32Array(PARAM_KEYS.length);
+   private lastParamsValid = false;
++  private hgSettling = false;
+   private lastHead9AxisActive = false;
+   private drawOrderAngleX = NaN;
+   private hitPixel = new Uint8Array(4);
+@@ -3040,6 +3042,51 @@ export class Live2DWebGLRenderer {
+     }
+   }
+ 
++  // Huanguang 1.13. Sparse silhouette samples from the mirrored hand textures.
++  private readonly hgOutline = new Float32Array([223.37,712.14,228.42,712.14,225.05,716.35,236,716.35,222.53,720.56,243.58,720.56,220,724.77,251.16,724.77,216.63,728.98,258.74,728.98,214.11,733.19,266.32,733.19,209.89,737.4,273.05,737.4,207.37,741.61,266.32,741.61,204,745.82,263.79,745.82,200.63,750.03,262.95,750.03,197.26,754.24,260.42,754.24,196.42,758.45,257.05,758.45,196.42,762.66,253.68,762.66,196.42,766.87,250.32,766.87,196.42,771.08,246.11,771.08,196.42,775.29,243.58,775.29,195.58,779.5,242.74,779.5,193.89,783.71,252,783.71,193.89,787.91,255.37,787.91,196.42,792.12,252,792.12,198.95,796.33,251.16,796.33,201.47,800.54,237.68,800.54,204,804.75,240.21,804.75,207.37,808.96,240.21,808.96,209.89,813.17,238.53,813.17,213.26,817.38,215.79,817.38,223.37,709.62,224.21,709.62,213.26,817.38,215.79,817.38]);
++  private readonly hgPoint = new Float32Array(2);
++
++  private hgClearance(): void {
++    const left = this.partMap.get('hand_L'), right = this.partMap.get('hand_R');
++    const sl = this.partMap.get('sleeve_L'), sr = this.partMap.get('sleeve_R');
++    if (!left?.meta.visible || !right?.meta.visible || !sl || !sr) return;
++    let l = Infinity, r = -Infinity, lt = Infinity, rt = Infinity, lb = -Infinity, rb = -Infinity;
++    const pt = this.hgPoint;
++    for (let i=0; i<this.hgOutline.length; i+=2) {
++      const x = this.hgOutline[i], y = this.hgOutline[i+1];
++      sampleGridInto(right.grid, x, y, pt);
++      r = Math.max(r, pt[0]); rt = Math.min(rt, pt[1]); rb = Math.max(rb, pt[1]);
++      sampleGridInto(left.grid, 1008-x, y, pt);
++      l = Math.min(l, pt[0]); lt = Math.min(lt, pt[1]); lb = Math.max(lb, pt[1]);
++    }
++    const overlap = Math.min(lb,rb) - Math.max(lt,rt);
++    const need = 18 - (l-r);
++    if (need <= 0 || overlap <= 0) return;
++    // Blend over the last 12 model units of travel, without coupling distant hands.
++    const correction = (need < 12 ? need*need/24 : need-6) * Math.min(1,overlap/16) * 0.5;
++    this.hgOpenArm(sr,right,-correction);
++    this.hgOpenArm(sl,left,correction);
++  }
++
++  private hgOpenArm(sleeve: LoadedPart, hand: LoadedPart, dx: number): void {
++    const pt = this.hgPoint;
++    const sign = Math.sign(dx);
++    sampleGridInto(sleeve.grid,504 + sign*174,534,pt);
++    const ex=pt[0], ey=pt[1];
++    sampleGridInto(hand.grid,504 + sign*285,794,pt);
++    const angle = -Math.atan2(dx,Math.max(125,pt[1]-ey));
++    for (const part of [sleeve,hand]) {
++      const dst=part.deformedPositions;
++      for (let i=0;i<dst.length;i+=2) {
++        const w=Math.min(1,Math.max(0,(part.basePositions[i+1]-510)/80));
++        if (w===0) continue;
++        this.rotate2DInPlace(dst[i],dst[i+1],ex,ey,angle*w*w*(3-2*w));
++        dst[i]=this.tmpX; dst[i+1]=this.tmpY;
++      }
++      part.bufferDirty=true;
++    }
++  }
++
+   private deformPart(part: LoadedPart, p: ParamValues, anchors: UnifiedRigAnchors): void {
+     const role = part.role;
+     const base = part.basePositions;
+@@ -3208,11 +3255,27 @@ export class Live2DWebGLRenderer {
+     const boxCx = b.x + b.w * 0.5;
+     const boxCy = b.y + b.h * 0.5;
+     const strandLag = part.hashPhase * 0.14;
+-    const pScale = part.meta.physicsScale ?? 1;
++    let pScale = part.meta.physicsScale ?? 1;
+     const tailSpine = anchors.tailSpine;
+ 
+     // Precompute unified shoulder/fin/headdress/hair parent anchors for zero-seam sub-parts
++    // Huanguang changes, 2026-12-15. Preserve the upstream path for every other rig.
++    const hg = this.manifest?.modelName === 'Huanguang' &&
++      this.manifest.version === '1.15.0' && this.manifest.canvasWidth === 1000 &&
++      this.manifest.canvasHeight === 1530;
++    if (hg && part.meta.group === 'hair') {
++      const gain = Number.isFinite(p.ParamHGHairMotion) ? Math.min(1.5, Math.max(0, p.ParamHGHairMotion)) : 1;
++      pScale *= gain;
++    }
++    const delay = hg ? hgDelays.get(p) : undefined;
+     const isLeftArm = part.sideSign >= 0;
++    const elbowInput = isLeftArm ? p.ParamHGElbowL : p.ParamHGElbowR;
++    const wristInput = isLeftArm ? p.ParamHGWristL : p.ParamHGWristR;
++    const elbowRad = Number.isFinite(elbowInput) ? Math.max(-16, Math.min(32, elbowInput)) * Math.PI / 180 : 0;
++    const wristRad = Number.isFinite(wristInput) ? Math.max(-20, Math.min(20, wristInput)) * Math.PI / 180 : 0;
++    const armIndex = isLeftArm ? 0 : 2;
++    const elbowLag = delay?.[armIndex] ?? 0;
++    const wristLag = delay?.[armIndex + 1] ?? 0;
+     const armShX = isLeftArm
+       ? anchors.hasArmL ? anchors.armLRootX : rootX
+       : anchors.hasArmR ? anchors.armRRootX : rootX;
+@@ -3383,7 +3446,19 @@ export class Live2DWebGLRenderer {
+           const lapelSpread =
+             (u - 0.5) * (breath * 7.8 + Math.abs(bx) * 3.5) * (0.35 + v * 0.65);
+           const hemFloat = p.ParamSkirtSway * 7.0 * v * Math.sqrt(v);
+-          x += lapelSpread + hemFloat;
++          if (hg) {
++            // The edge next to the arm opens with the sleeve. The free hem follows cloth inertia.
++            const side = part.meta.id.endsWith('_L') ? 1 : -1;
++            const lift = (side > 0 ? p.ParamArmL : p.ParamArmR)
++              + 0.72 * (delay?.[side > 0 ? 1 : 3] ?? 0);
++            const outer = side > 0 ? u : 1 - u;
++            const free = v * v * (3 - 2 * v);
++            x += lapelSpread * 0.72 + hemFloat * (0.42 + 1.48 * free)
++              + side * outer * free * (Math.max(0, lift) * 9 + Math.min(0, lift) * 3);
++            y -= free * outer * (Math.max(0, lift) * 7 + Math.abs(hemFloat) * 0.33);
++          } else {
++            x += lapelSpread + hemFloat;
++          }
+           this.evalBodyPointInPlace(x, y, 1.1, true);
+           x = this.tmpX;
+           y = this.tmpY;
+@@ -3535,7 +3610,36 @@ export class Live2DWebGLRenderer {
+           const manualSwing = armParam * 0.25 * (isLeftArm ? -1 : 1);
+           const armV = Math.max(0, Math.min(1, (by0 - armTopY) / armH));
+           const cuffWeight = Math.pow(armV, 1.65);
+-          x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          if (hg) {
++            // Rest-space coordinates keep the sleeve and hand on the same curve.
++            const dir = isLeftArm ? -1 : 1;
++            const elbowX = 504 - dir * 174;
++            const wristX = 504 - dir * 255.79;
++            const bend = Math.max(0, Math.min(1, (by0 - 485) / 98));
++            const wrist = Math.max(0, Math.min(1, (by0 - 701) / 53));
++            const flex = -dir * (0.12 * Math.max(0, armParam) + 0.072 * Math.max(0, -armParam))
++              - 0.038 * p.ParamRibbonSway + dir * (0.23 * elbowLag - elbowRad);
++            // Shoulder elevation fades at the jacket seam. All three layers share rest space.
++            const lift = Math.max(0, armParam);
++            const reach = Math.min(1, Math.max(0, (by0 - 318) / 150));
++            y -= 6 * lift * reach * reach * (3 - 2 * reach);
++            x += dir * 3 * p.ParamSkirtSway * reach * (1 - reach);
++            const cloth = Math.sin(Math.PI * Math.max(0, Math.min(1, (by0 - 535) / 155)));
++            x += cloth * (0.9 * p.ParamRibbonSway + dir * wristLag * 8);
++            if (wrist > 0) {
++              this.rotate2DInPlace(x, y, wristX, 725.19,
++                (dir * (wristRad + armParam * 0.052 + 0.29 * (wristLag - elbowLag)) - p.ParamSkirtSway * 0.044) * wrist * wrist * (3 - 2 * wrist));
++              x = this.tmpX;
++              y = this.tmpY;
++            }
++            if (bend > 0) {
++              this.rotate2DInPlace(x, y, elbowX, 534, flex * bend * bend * (3 - 2 * bend));
++              x = this.tmpX + p.ParamRibbonSway * 2.8 * cuffWeight;
++              y = this.tmpY;
++            }
++          } else {
++            x += p.ParamRibbonSway * 9.5 * cuffWeight;
++          }
+ 
+           this.rotate2DInPlace(x, y, armShX, armShY, breathSwing + physicsSwing + manualSwing);
+           const armLocalX = this.tmpX - armShX;
+@@ -4323,6 +4427,15 @@ export class Live2DWebGLRenderer {
+         x = this.body6DofOut[0];
+         y = this.body6DofOut[1];
+       }
++      // Share a smooth rest correction across the waist, jacket and drawstrings.
++      // Taper to zero before the shoulder and leg attachment regions.
++      if (hg && (part.meta.id === 'body_inner' || part.meta.id.startsWith('ribbon_') ||
++          part.meta.id.startsWith('jacket_torso_'))) {
++        const t = Math.max(0, Math.min(1, (by0 - 325) / 240, (795 - by0) / 145));
++        const w = t * t * (3 - 2 * t);
++        x += w * 2.5;
++        y -= (bx0 - 503) * w * 0.022;
++      }
+       dst[i] = x;
+       dst[i + 1] = y;
+     }
+@@ -4521,6 +4634,46 @@ export class Live2DWebGLRenderer {
+     const anchors = this.anchors;
+     if (!manifest || !anchors || this.parts.length === 0) return;
+ 
++    // Huanguang 1.14: stable torso, shared gaze and independent yaw/pitch.
++    // Keep the caller's tracking data intact and forward the arm follow-through state.
++    const upright = manifest.capabilities.hgJoints && manifest.version === '1.15.0';
++    if (upright) {
++      const delays = hgDelays.get(params);
++      const gazeX = delays?.[14] ?? params.ParamEyeBallX;
++      const gazeY = delays?.[15] ?? params.ParamEyeBallY;
++      // Residual iris wobble must also settle when the gaze returns to center.
++      const jelly = 0.28 * Math.min(1, Math.hypot(gazeX, gazeY) / 0.18);
++      params = {
++        ...params,
++        ParamAngleX: delays?.[16] ?? params.ParamAngleX,
++        ParamAngleY: delays?.[17] ?? params.ParamAngleY,
++        ParamAngleZ: 0,
++        ParamBodyAngleX: 0, ParamBodyAngleY: 0, ParamBodyAngleZ: 0,
++        ParamBodyPosX: 0, ParamBodyPosY: 0, ParamBodyPosZ: 0,
++        ParamEyeBallX: gazeX,
++        ParamEyeBallY: gazeY,
++        ParamEyeBallDiffX: 0, ParamEyeBallDiffY: 0,
++        ParamEyeJellyX: params.ParamEyeJellyX * jelly,
++        ParamEyeJellyY: params.ParamEyeJellyY * jelly,
++      };
++      if (delays) {
++        // The upright pose should not inherit full tracker acceleration.
++        params.ParamSkirtSway = 0.62 * Math.tanh(delays[18]);
++        params.ParamRibbonSway = 0.78 * Math.tanh(delays[19]);
++        params.ParamArmL = delays[12];
++        params.ParamArmR = delays[13];
++        params.ParamBreath = 0.5 + (delays[4] - 0.5) * 0.83;
++        params.ParamBustX = 0.48 * Math.tanh(delays[5]);
++        params.ParamBustY = 0.72 * Math.tanh(delays[6]);
++        params.ParamHairFront = delays[7] * 0.82 + delays[8] * 0.18;
++        params.ParamHairSide1 = delays[8] * 0.86 + delays[10] * 0.14;
++        params.ParamHairSide2 = delays[9] * 0.84 + delays[11] * 0.16;
++        params.ParamHairBack1 = delays[10] * 0.88 + delays[8] * 0.12;
++        params.ParamHairBack2 = delays[11] * 0.88 + delays[9] * 0.12;
++        hgDelays.set(params, delays);
++      }
++    }
++
+     const dpr = Math.min(this.canvas.ownerDocument.defaultView?.devicePixelRatio || window.devicePixelRatio || 1, 2);
+     const displayW = Math.max(1, Math.floor(this.canvas.clientWidth * dpr));
+     const displayH = Math.max(1, Math.floor(this.canvas.clientHeight * dpr));
+@@ -4567,12 +4720,15 @@ export class Live2DWebGLRenderer {
+     this.setBlend(true, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+ 
+     const timeSec = performance.now() / 1000;
+-    const active9Axis = isHead9AxisActive(options.head9AxisEnabled, manifest.capabilities);
++    const active9Axis = isHead9AxisActive(upright ? true : options.head9AxisEnabled, manifest.capabilities);
+     const head9AxisChanged = active9Axis !== this.lastHead9AxisActive;
+     if (head9AxisChanged) {
+       this.lastHead9AxisActive = active9Axis;
+     }
+-    const frameChanged = this.shouldDeformFrame(params) || head9AxisChanged;
++    const delayed = manifest.modelName === 'Huanguang' && manifest.version === '1.15.0'
++      && hgDelays.get(params)?.some((value, i) => i < 4 && Math.abs(value) > 1e-6);
++    const frameChanged = this.shouldDeformFrame(params) || head9AxisChanged || !!delayed || this.hgSettling;
++    this.hgSettling = !!delayed;
+ 
+     let anyDirty = frameChanged;
+     if (!anyDirty) {
+@@ -4590,11 +4746,12 @@ export class Live2DWebGLRenderer {
+       for (let i = 0; i < this.parts.length; i++) {
+         const part = this.parts[i];
+         if (!part.meta.visible) continue;
+-        if (frameChanged || part.needsDeform || part.meta.grip) {
++        if (frameChanged || part.needsDeform || part.meta.grip || (upright && part.meta.id.startsWith('sleeve_'))) {
+           this.deformPart(part, params, anchors);
+         }
+       }
+       this.applyGripBindings();
++      if (upright) this.hgClearance();
+     }
+ 
+     let drawList = this.parts;
+diff --git a/src/i18n/translations.tsx b/src/i18n/translations.tsx
+index 5f15fcb..2800981 100644
+--- a/src/i18n/translations.tsx
++++ b/src/i18n/translations.tsx
+@@ -805,6 +805,11 @@ const ZH_CN: TranslationDict = {
+     ParamBodyPosZ: '身体前后探',
+     ParamBreath: '呼吸起伏',
+     ParamArmL: '左臂摆动',
++    ParamHGElbowL: '左肘 角度',
++    ParamHGElbowR: '右肘 角度',
++    ParamHGWristL: '左腕 角度',
++    ParamHGWristR: '右腕 角度',
++    ParamHGHairMotion: '头发整体摆幅',
+     ParamArmR: '右臂摆动',
+     ParamHairFront: '刘海摆动',
+     ParamHairSide1: '侧发中段',
+@@ -1227,6 +1232,11 @@ const ZH_TW: TranslationDict = {
+     ParamBodyPosZ: '身體前後探',
+     ParamBreath: '呼吸起伏',
+     ParamArmL: '左臂擺動',
++    ParamHGElbowL: '左肘 角度',
++    ParamHGElbowR: '右肘 角度',
++    ParamHGWristL: '左腕 角度',
++    ParamHGWristR: '右腕 角度',
++    ParamHGHairMotion: '頭髮整體擺幅',
+     ParamArmR: '右臂擺動',
+     ParamHairFront: '瀏海擺動',
+     ParamHairSide1: '側髮中段',
+@@ -1649,6 +1659,11 @@ const EN: TranslationDict = {
+     ParamBodyPosZ: 'Body Lean Z',
+     ParamBreath: 'Breathing',
+     ParamArmL: 'Left Arm',
++    ParamHGElbowL: 'Left elbow (°)',
++    ParamHGElbowR: 'Right elbow (°)',
++    ParamHGWristL: 'Left wrist (°)',
++    ParamHGWristR: 'Right wrist (°)',
++    ParamHGHairMotion: 'Hair motion',
+     ParamArmR: 'Right Arm',
+     ParamHairFront: 'Bangs Sway',
+     ParamHairSide1: 'Side Hair Mid',
+@@ -2071,6 +2086,11 @@ const JA: TranslationDict = {
+     ParamBodyPosZ: '体 前後 Z',
+     ParamBreath: '呼吸',
+     ParamArmL: '左腕',
++    ParamHGElbowL: '左ひじ (°)',
++    ParamHGElbowR: '右ひじ (°)',
++    ParamHGWristL: '左手首 (°)',
++    ParamHGWristR: '右手首 (°)',
++    ParamHGHairMotion: '髪の揺れ',
+     ParamArmR: '右腕',
+     ParamHairFront: '前髪揺れ',
+     ParamHairSide1: '横髪 中段',
+@@ -2493,6 +2513,11 @@ const KO: TranslationDict = {
+     ParamBodyPosZ: '몸 앞뒤 Z',
+     ParamBreath: '호흡',
+     ParamArmL: '왼팔 스윙',
++    ParamHGElbowL: '왼쪽 팔꿈치 (°)',
++    ParamHGElbowR: '오른쪽 팔꿈치 (°)',
++    ParamHGWristL: '왼쪽 손목 (°)',
++    ParamHGWristR: '오른쪽 손목 (°)',
++    ParamHGHairMotion: '머리카락 움직임',
+     ParamArmR: '오른팔 스윙',
+     ParamHairFront: '앞머리 흔들림',
+     ParamHairSide1: '옆머리 중단',
+diff --git a/src/stage/castCore.ts b/src/stage/castCore.ts
+index 4a5fac3..1aea6b7 100644
+--- a/src/stage/castCore.ts
++++ b/src/stage/castCore.ts
+@@ -472,6 +472,8 @@ const SWAP_ON_MIRROR: ReadonlyArray<readonly [ParamId, ParamId]> = [
+   ['ParamBrowLAngle', 'ParamBrowRAngle'],
+   ['ParamBrowLForm', 'ParamBrowRForm'],
+   ['ParamArmL', 'ParamArmR'],
++  ['ParamHGElbowL', 'ParamHGElbowR'],
++  ['ParamHGWristL', 'ParamHGWristR'],
+ ];
+ 
+ /** Copy `src` into `out` with left/right motion mirrored. `out` must not alias `src`. */
+diff --git a/src/types/live2d.ts b/src/types/live2d.ts
+index e1931fd..707e771 100644
+--- a/src/types/live2d.ts
++++ b/src/types/live2d.ts
+@@ -57,7 +57,12 @@ export type ParamId =
+   | 'ParamRibbonSway'
+   | 'ParamTailSway'
+   | 'ParamBustX'
+-  | 'ParamBustY';
++  | 'ParamBustY'
++  | 'ParamHGElbowL'
++  | 'ParamHGElbowR'
++  | 'ParamHGWristL'
++  | 'ParamHGWristR'
++  | 'ParamHGHairMotion';
+ 
+ export type ParamGroupId = 'head' | 'eyes' | 'brows' | 'mouth' | 'body' | 'physics';
+ 
+@@ -404,6 +409,11 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
+   { id: 'ParamTailSway', label: 'Tail Sway', labelZh: '尾摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+   { id: 'ParamBustX', label: 'Bust Sway', labelZh: '胸部左右摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+   { id: 'ParamBustY', label: 'Bust Bounce', labelZh: '胸部上下摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
++  { id: 'ParamHGElbowL', label: 'Left elbow (°)', labelZh: '左肘 角度', group: 'body', min: -16, max: 32, defaultValue: 0, step: 1 },
++  { id: 'ParamHGElbowR', label: 'Right elbow (°)', labelZh: '右肘 角度', group: 'body', min: -16, max: 32, defaultValue: 0, step: 1 },
++  { id: 'ParamHGWristL', label: 'Left wrist (°)', labelZh: '左腕 角度', group: 'body', min: -20, max: 20, defaultValue: 0, step: 1 },
++  { id: 'ParamHGWristR', label: 'Right wrist (°)', labelZh: '右腕 角度', group: 'body', min: -20, max: 20, defaultValue: 0, step: 1 },
++  { id: 'ParamHGHairMotion', label: 'Hair motion', labelZh: '头发整体摆幅', group: 'body', min: 0, max: 1.5, defaultValue: 1, step: 0.05 },
+ ];
+ 
+ export function createDefaultParams(): ParamValues {
+diff --git a/tests/huanguang.test.mjs b/tests/huanguang.test.mjs
+new file mode 100644
+index 0000000..433c795
+--- /dev/null
++++ b/tests/huanguang.test.mjs
+@@ -0,0 +1,96 @@
++// Huanguang 1.12, AGPL-3.0-only. Tests for the supplied Misakago LangCore Studio source.
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { Live2DPhysicsEngine, hgDelays } from '../src/engine/physics.ts'
++import { createDefaultParams } from '../src/types/live2d.ts'
++const config = {enabled:true,hairStiffness:1,hairDamping:.72,eyeJellyIntensity:1,clothIntensity:1,earBounce:1,bustIntensity:1,bustSoftness:1,breathEnabled:false,autoBlink:false,ledPulse:false}
++for (const hz of [30,60,120]) {
++  test('Huanguang independent shoulder step and reset at '+hz+' Hz', () => {
++    const engine = new Live2DPhysicsEngine()
++    const step = (left,enabled=true) => hgDelays.get(engine.update(1/hz,
++      {...createDefaultParams(),ParamArmL:left,ParamArmR:0},{...config,enabled},false))
++    step(0)
++    let last = 0
++    for (let i=0;i<hz;i++) {
++      const state=step(1)
++      assert.ok(state[12]>=last && state[12]<=1)
++      assert.equal(state[13],0)
++      if(i===0) assert.ok(state[12]<.2)
++      last=state[12]
++    }
++    assert.ok(last>.9999)
++    engine.reset()
++    assert.equal(step(-1)[12],-1)
++    assert.equal(step(.5,false)[12],.5)
++  })
++}
++
++// Huanguang 1.14. Test the actual return after reversing both axes.
++for (const hz of [30,60,120]) {
++  test('Huanguang gaze, head and secondary channels at '+hz+' Hz', () => {
++    const engine = new Live2DPhysicsEngine()
++    function step(x,enabled=true) {
++      const p = engine.update(1/hz,{...createDefaultParams(),ParamAngleX:x*30,
++        ParamAngleY:-x*30,ParamEyeBallX:x,ParamEyeBallY:-x,ParamBodyAngleZ:x*10},
++        {...config,enabled},false)
++      assert.equal(p.ParamEyeBallX,x)
++      const d = hgDelays.get(p)
++      assert.ok(d.every(Number.isFinite))
++      assert.ok(Math.abs(d[14]+d[15]) < 1e-9)
++      assert.ok(Math.abs(d[16]+d[17]) < 1e-9)
++      return d
++    }
++    step(0)
++    for (const direction of [1,-1]) {
++      for (let i=0;i<hz;i++) step(direction)
++      const held=step(direction)
++      assert.ok(Math.abs(held[16]-30*direction)<1e-6)
++      assert.ok(Math.abs(held[14]-direction)<1e-6)
++    }
++    let prev=1
++    for (let i=0;i<hz;i++) {
++      const d=step(0.02)
++      assert.ok(d[14]<=0 && Math.abs(d[14])<=prev)
++      prev=Math.abs(d[14])
++    }
++    assert.equal(prev,0)
++    for (let i=0;i<hz;i++) step(0)
++    assert.deepEqual(Array.from(step(0).slice(14,18)),[0,0,0,0])
++    assert.equal(step(1,false)[16],30)
++    engine.reset()
++    assert.equal(step(0)[14],0)
++  })
++}
++
++import { stabilizeHuanguangCamera } from '../src/engine/huanguangCamera.ts'
++import { computeEyeAndGazeParams } from '../src/engine/petFaceCompensation.ts'
++
++test('Huanguang camera suppresses roll and parallax without losing yaw, pitch or speech', () => {
++  const p={...createDefaultParams(),ParamAngleX:14,ParamAngleY:-8,ParamAngleZ:11,ParamBodyAngleZ:4,
++    ParamBodyPosX:0.9,ParamBodyPosZ:-0.6,ParamEyeLOpen:0.57,ParamEyeROpen:0.71,
++    ParamEyeLSmile:0.3,ParamEyeRSmile:0.62,ParamMouthOpenY:0.8}
++  stabilizeHuanguangCamera(p)
++  assert.deepEqual([p.ParamAngleZ,p.ParamBodyAngleZ,p.ParamBodyPosX,p.ParamBodyPosZ],[0,0,0,0])
++  assert.deepEqual([p.ParamAngleX,p.ParamAngleY,p.ParamMouthOpenY],[14,-8,0.8])
++  assert.equal(p.ParamEyeLOpen,p.ParamEyeROpen)
++  assert.equal(p.ParamEyeLSmile,p.ParamEyeRSmile)
++})
++
++test('Huanguang retains deliberate winks, full closure and reopening', () => {
++  for (const [l,r] of [[0,1],[1,0],[0,0],[1,1]]) {
++    const p={...createDefaultParams(),ParamEyeLOpen:l,ParamEyeROpen:r}
++    stabilizeHuanguangCamera(p)
++    assert.deepEqual([p.ParamEyeLOpen,p.ParamEyeROpen],[l,r])
++  }
++})
++
++test('Huanguang compensated eye path uses calibrated neutral in either mirror direction',()=>{
++  for(const mirror of [true,false]){
++    const raw={blinkL:.19,blinkR:.13,wideL:0,wideR:0,lookOutL:0,lookInL:.2,lookOutR:.18,lookInR:0,
++      lookUp:0,lookDown:.32,eyeSensitivity:1,mirror,petMode:true,calibrationBlinkL:.19,calibrationBlinkR:.13}
++    const baseline=computeEyeAndGazeParams(raw)
++    const p=computeEyeAndGazeParams({...raw,calibrationGazeX:baseline.rawGazeX,calibrationGazeY:baseline.rawGazeY})
++    assert.ok(p.gazeX===0 && p.gazeY===0)
++    assert.equal(p.eyeLOpen,p.eyeROpen)
++  }
++})
