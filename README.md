@@ -24,7 +24,7 @@ Huanguang keeps the original **Front** character, artwork, neck alignment and re
 1. 打开近景，开启九轴和物理。选择「自定义配件 → GitHub 仓库 → 幻光面捕 → 正视跟随」。重新加载后需再次选择。  
    Open the close-up, enable nine-axis motion and physics, then choose **Custom Accessories → GitHub Repo → Huanguang camera → Front camera follow** after each load.
 2. 开启面捕，正对镜头按「校准」。试着轻轻转头、点头、眨眼和说话，再回到正面。  
-   Start tracking, face the camera and press **Calibrate**. Turn slightly, nod, blink, speak and return to center.
+   Start tracking, face the camera and press **Zero**. Turn slightly, nod, blink, speak and return to center.
 
 网页载入绑定与面捕预设。自动校准和丢失追踪后的平滑回中需要[源码补丁](studio-patch/README.md)。  
 The site loads the rig and preset. Automatic calibration and the custom return on signal loss require the [patched Studio build](studio-patch/README.md).

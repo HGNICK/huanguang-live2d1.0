@@ -29,6 +29,11 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 在本地使用提供的源码测试。九轴输入为 −30、0、+30 的组合，眼中心最大横移约 3.43，纵移约 3.16 个模型单位。此处数值不含额外视线偏移。实际摄像头与本地 VTS 仍需实测。  
 Local tests used the supplied source. At all combinations of −30, 0 and +30, the midpoint of the eyes moved at most 3.43 model units horizontally and 3.16 vertically with gaze centered. Live camera and local VTS playback remain unverified.
 
+**云端导入 / Hosted import** · [1.21 测试链接 / Pinned 1.21 preview](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@5e26152c6e078f373e64656eb9c77178aa86b659&char=huanguang&mode=manual&zoom=1.85&panY=-0.85)
+
+网页识别到一个幻光角色，并已验证「正视跟随」可开启。测试用云浏览器无法启动 WebGL 2，界面显示三轴回退，无法验证在线画面与实机面捕。上方九轴数据和演示均来自本地渲染。  
+The hosted package showed one Huanguang character and accepted the Front camera follow toggle. The test browser could not start WebGL 2 and showed the three-axis fallback. The nine-pose measurements and preview above came from local rendering. Live hosted tracking remains unverified.
+
 ## 当前版本与历史记录 / Current and archived versions
 
 - [1.6–1.20 及早期记录 / Character changes and earlier notes](history-through-1.20.md)

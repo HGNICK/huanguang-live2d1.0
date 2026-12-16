@@ -22,7 +22,7 @@ npm run dev
 ```
 
 打开后导入 `HGNICK/huanguang-live2d1.0`。面捕开始时正视镜头约半秒。更换坐姿时可使用手动校准。  
-Import `HGNICK/huanguang-live2d1.0` into the running app. Face forward for about half a second when tracking starts. Use Calibrate after changing your seating position.
+Import `HGNICK/huanguang-live2d1.0` into the running app. Face forward for about half a second when tracking starts. Use **Zero** to recalibrate after changing your seating position.
 
 **复查角色包 / Verify the package**
 
