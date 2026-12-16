@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "huanguang-motion",
+  "order": 101,
+  "accent": "#ed819c",
+  "assetBase": ".",
+  "rig": "motion.rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "icon"
+  },
+  "i18n": {
+    "en": {
+      "name": "Huanguang Motion",
+      "studioTitle": "Huanguang Motion Live2D",
+      "tagline": "118-part character rig",
+      "featureHint": "Try Wink, Starry, A and O.",
+      "keywords": "huanguang 幻光"
+    },
+    "zh-CN": {
+      "name": "幻光 · 转头",
+      "studioTitle": "幻光 · 转头 Live2D",
+      "tagline": "118 部件角色",
+      "featureHint": "试试眨眼、星星眼和 A、O 口型。",
+      "keywords": "huanguang 幻光"
+    },
+    "zh-TW": {
+      "name": "幻光 · 轉頭",
+      "studioTitle": "幻光 · 轉頭 Live2D",
+      "tagline": "118 部件角色",
+      "featureHint": "試試眨眼、星星眼與 A、O 嘴型。",
+      "keywords": "huanguang 幻光"
+    },
+    "ja": {
+      "name": "幻光 · 回転",
+      "studioTitle": "幻光 · 回転 Live2D",
+      "tagline": "118パーツのキャラクター",
+      "featureHint": "ウィンク、星の瞳、A・O の口形を試せます。",
+      "keywords": "huanguang 幻光"
+    },
+    "ko": {
+      "name": "환광 · 회전",
+      "studioTitle": "환광 · 회전 Live2D",
+      "tagline": "118개 파츠 캐릭터",
+      "featureHint": "윙크, 별눈, A와 O 입 모양을 사용해 보세요.",
+      "keywords": "huanguang 幻光"
+    }
+  },
+  "render": {
+    "lashBend": true,
+    "mouthLine": true,
+    "bangsShadow": {
+      "alpha": 0,
+      "offsetY": 1
+    },
+    "eyeGaze": {
+      "irisX": 4,
+      "irisUpY": 2.5,
+      "irisDownY": 2.5,
+      "pupilX": 4,
+      "pupilUpY": 2.5,
+      "pupilDownY": 2.5,
+      "highlightMainX": 4,
+      "highlightMainY": 2.5,
+      "highlightSubX": 4,
+      "highlightSubY": 2.5
+    }
+  }
+}

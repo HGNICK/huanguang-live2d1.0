@@ -5,12 +5,12 @@
     "zh-CN": "幻光面捕",
     "zh-TW": "幻光面捕"
   },
-  "description": "Face forward keeps the head, body and gaze centered with timed blinks. Front portrait keeps live blinks. Select one after loading.",
+  "description": "Front portrait levels the head with live blinks. Front · paired blink also pairs both lids on a timer.",
   "motions": [
     {
       "id": "direct",
       "label": {
-        "en": "Face forward · paired blink",
+        "en": "Front · paired blink",
         "zh-CN": "正视镜头 · 同步眨眼",
         "zh-TW": "正視鏡頭 · 同步眨眼"
       },

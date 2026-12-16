@@ -1,0 +1,3370 @@
+{
+  "schema": 2,
+  "bust": {
+    "left": [555.5,410],
+    "right": [461.5,410],
+    "radius": [74,76],
+    "amount": 0.155
+  },
+  "modelName": "Huanguang",
+  "version": "1.19.0",
+  "canvasWidth": 1000,
+  "canvasHeight": 1530,
+  "headPivot": [504,266],
+  "neckPivot": [504,280],
+  "eyeLCenter": [536.195,186.0543],
+  "eyeRCenter": [469.721,189.5167],
+  "mouthCenter": [505.084,230.145],
+  "parts": [
+    {
+      "id": "arm_R",
+      "name": "Right upper arm and jacket sleeve · short sleeve",
+      "nameZh": "右上臂与短袖 · short sleeve",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_R.png",
+      "bounds": {
+        "x": 180,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 0,
+      "grip": {
+        "part": "body_inner",
+        "at": [396,310]
+      }
+    },
+    {
+      "id": "arm_R_fold",
+      "name": "Right upper arm and jacket sleeve · fold",
+      "nameZh": "右上臂与短袖 · fold",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_R_fold.png",
+      "bounds": {
+        "x": 180,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 1,
+      "grip": {
+        "part": "body_inner",
+        "at": [396,310]
+      }
+    },
+    {
+      "id": "arm_R_upper_arm",
+      "name": "Right upper arm and jacket sleeve · upper arm",
+      "nameZh": "右上臂与短袖 · upper arm",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_R_upper_arm.png",
+      "bounds": {
+        "x": 180,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 2,
+      "grip": {
+        "part": "body_inner",
+        "at": [396,310]
+      }
+    },
+    {
+      "id": "arm_L",
+      "name": "Left upper arm and jacket sleeve · short sleeve",
+      "nameZh": "左上臂与短袖 · short sleeve",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_L.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 3,
+      "grip": {
+        "part": "body_inner",
+        "at": [612,310]
+      }
+    },
+    {
+      "id": "arm_L_fold",
+      "name": "Left upper arm and jacket sleeve · fold",
+      "nameZh": "左上臂与短袖 · fold",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_L_fold.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 4,
+      "grip": {
+        "part": "body_inner",
+        "at": [612,310]
+      }
+    },
+    {
+      "id": "arm_L_upper_arm",
+      "name": "Left upper arm and jacket sleeve · upper arm",
+      "nameZh": "左上臂与短袖 · upper arm",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_L_upper_arm.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 215,
+        "w": 229.05263157894734,
+        "h": 623.0077120822623
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 5,
+      "grip": {
+        "part": "body_inner",
+        "at": [612,310]
+      }
+    },
+    {
+      "id": "leg_R",
+      "name": "Right leg · calf",
+      "nameZh": "右腿 · calf",
+      "group": "body",
+      "pivot": [406.26681098633475,891.1748995862813],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_R.png",
+      "bounds": {
+        "x": 242.63157894736844,
+        "y": 719.607969151671,
+        "w": 317.47368421052624,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 6,
+      "grip": {
+        "part": "body_inner",
+        "at": [416.6132120146124,770.4376166959815]
+      }
+    },
+    {
+      "id": "leg_R_thigh",
+      "name": "Right leg · thigh",
+      "nameZh": "右腿 · thigh",
+      "group": "body",
+      "pivot": [406.26681098633475,891.1748995862813],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_R_thigh.png",
+      "bounds": {
+        "x": 242.63157894736844,
+        "y": 719.607969151671,
+        "w": 317.47368421052624,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 7,
+      "grip": {
+        "part": "body_inner",
+        "at": [416.6132120146124,770.4376166959815]
+      }
+    },
+    {
+      "id": "leg_R_stocking_band",
+      "name": "Right leg · stocking band",
+      "nameZh": "右腿 · stocking band",
+      "group": "body",
+      "pivot": [406.26681098633475,891.1748995862813],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_R_stocking_band.png",
+      "bounds": {
+        "x": 242.63157894736844,
+        "y": 719.607969151671,
+        "w": 317.47368421052624,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 8,
+      "grip": {
+        "part": "body_inner",
+        "at": [416.6132120146124,770.4376166959815]
+      }
+    },
+    {
+      "id": "leg_R_knee",
+      "name": "Right leg · knee",
+      "nameZh": "右腿 · knee",
+      "group": "body",
+      "pivot": [406.26681098633475,891.1748995862813],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_R_knee.png",
+      "bounds": {
+        "x": 242.63157894736844,
+        "y": 719.607969151671,
+        "w": 317.47368421052624,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 9,
+      "grip": {
+        "part": "body_inner",
+        "at": [416.6132120146124,770.4376166959815]
+      }
+    },
+    {
+      "id": "leg_R_shorts_hem",
+      "name": "Right leg · shorts hem",
+      "nameZh": "右腿 · shorts hem",
+      "group": "body",
+      "pivot": [406.26681098633475,891.1748995862813],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_R_shorts_hem.png",
+      "bounds": {
+        "x": 242.63157894736844,
+        "y": 719.607969151671,
+        "w": 317.47368421052624,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 10,
+      "grip": {
+        "part": "body_inner",
+        "at": [416.6132120146124,770.4376166959815]
+      }
+    },
+    {
+      "id": "shoe_R",
+      "name": "Right sneaker · sneaker upper",
+      "nameZh": "右鞋 · sneaker upper",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 11
+    },
+    {
+      "id": "shoe_R_tongue",
+      "name": "Right sneaker · tongue",
+      "nameZh": "右鞋 · tongue",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_tongue.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 12
+    },
+    {
+      "id": "shoe_R_bow",
+      "name": "Right sneaker · bow",
+      "nameZh": "右鞋 · bow",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_bow.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 13
+    },
+    {
+      "id": "shoe_R_laces",
+      "name": "Right sneaker · laces",
+      "nameZh": "右鞋 · laces",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_laces.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 14
+    },
+    {
+      "id": "shoe_R_toe_cap",
+      "name": "Right sneaker · toe cap",
+      "nameZh": "右鞋 · toe cap",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_toe_cap.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 15
+    },
+    {
+      "id": "shoe_R_sole",
+      "name": "Right sneaker · sole",
+      "nameZh": "右鞋 · sole",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_sole.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 16
+    },
+    {
+      "id": "shoe_R_ankle_sock",
+      "name": "Right sneaker · ankle sock",
+      "nameZh": "右鞋 · ankle sock",
+      "group": "body",
+      "pivot": [396.8421052631579,1343.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_R_ankle_sock.png",
+      "bounds": {
+        "x": 337.89473684210526,
+        "y": 1309.4730077120823,
+        "w": 130.52631578947367,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 17
+    },
+    {
+      "id": "leg_L",
+      "name": "Left leg · calf",
+      "nameZh": "左腿 · calf",
+      "group": "body",
+      "pivot": [575.1986199431741,886.1171727285401],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_L.png",
+      "bounds": {
+        "x": 359.10526315789474,
+        "y": 719.607969151671,
+        "w": 431.99999999999994,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 18,
+      "grip": {
+        "part": "body_inner",
+        "at": [581.7278615884182,773.2461892842647]
+      }
+    },
+    {
+      "id": "leg_L_thigh",
+      "name": "Left leg · thigh",
+      "nameZh": "左腿 · thigh",
+      "group": "body",
+      "pivot": [575.1986199431741,886.1171727285401],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_L_thigh.png",
+      "bounds": {
+        "x": 359.10526315789474,
+        "y": 719.607969151671,
+        "w": 431.99999999999994,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 19,
+      "grip": {
+        "part": "body_inner",
+        "at": [581.7278615884182,773.2461892842647]
+      }
+    },
+    {
+      "id": "leg_L_stocking_band",
+      "name": "Left leg · stocking band",
+      "nameZh": "左腿 · stocking band",
+      "group": "body",
+      "pivot": [575.1986199431741,886.1171727285401],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_L_stocking_band.png",
+      "bounds": {
+        "x": 359.10526315789474,
+        "y": 719.607969151671,
+        "w": 431.99999999999994,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 20,
+      "grip": {
+        "part": "body_inner",
+        "at": [581.7278615884182,773.2461892842647]
+      }
+    },
+    {
+      "id": "leg_L_knee",
+      "name": "Left leg · knee",
+      "nameZh": "左腿 · knee",
+      "group": "body",
+      "pivot": [575.1986199431741,886.1171727285401],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_L_knee.png",
+      "bounds": {
+        "x": 359.10526315789474,
+        "y": 719.607969151671,
+        "w": 431.99999999999994,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 21,
+      "grip": {
+        "part": "body_inner",
+        "at": [581.7278615884182,773.2461892842647]
+      }
+    },
+    {
+      "id": "leg_L_shorts_hem",
+      "name": "Left leg · shorts hem",
+      "nameZh": "左腿 · shorts hem",
+      "group": "body",
+      "pivot": [575.1986199431741,886.1171727285401],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/leg_L_shorts_hem.png",
+      "bounds": {
+        "x": 359.10526315789474,
+        "y": 719.607969151671,
+        "w": 431.99999999999994,
+        "h": 658.3676092544987
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 22,
+      "grip": {
+        "part": "body_inner",
+        "at": [581.7278615884182,773.2461892842647]
+      }
+    },
+    {
+      "id": "shoe_L",
+      "name": "Left sneaker · sneaker upper",
+      "nameZh": "左鞋 · sneaker upper",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 23
+    },
+    {
+      "id": "shoe_L_tongue",
+      "name": "Left sneaker · tongue",
+      "nameZh": "左鞋 · tongue",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_tongue.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 24
+    },
+    {
+      "id": "shoe_L_bow",
+      "name": "Left sneaker · bow",
+      "nameZh": "左鞋 · bow",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_bow.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 25
+    },
+    {
+      "id": "shoe_L_laces",
+      "name": "Left sneaker · laces",
+      "nameZh": "左鞋 · laces",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_laces.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 26
+    },
+    {
+      "id": "shoe_L_toe_cap",
+      "name": "Left sneaker · toe cap",
+      "nameZh": "左鞋 · toe cap",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_toe_cap.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 27
+    },
+    {
+      "id": "shoe_L_sole",
+      "name": "Left sneaker · sole",
+      "nameZh": "左鞋 · sole",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_sole.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 28
+    },
+    {
+      "id": "shoe_L_ankle_sock",
+      "name": "Left sneaker · ankle sock",
+      "nameZh": "左鞋 · ankle sock",
+      "group": "body",
+      "pivot": [599.8421052631579,1345.1491002570694],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/shoe_L_ankle_sock.png",
+      "bounds": {
+        "x": 536.6842105263158,
+        "y": 1311.4730077120823,
+        "w": 142.3157894736842,
+        "h": 210.4755784061697
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 29
+    },
+    {
+      "id": "body_inner",
+      "name": "Torso and shorts",
+      "nameZh": "躯干与短裤",
+      "group": "body",
+      "pivot": [525.76316,698.555],
+      "meshCols": 40,
+      "meshRows": 42,
+      "src": "parts/runtime/body_inner.png",
+      "bounds": {
+        "x": 153.5,
+        "y": 185,
+        "w": 700.6315789473684,
+        "h": 635.6362467866325
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 30
+    },
+    {
+      "id": "jacket_torso_R",
+      "name": "Right jacket panel · jacket panel",
+      "nameZh": "右侧外套 · jacket panel",
+      "group": "body",
+      "pivot": [363.74368421052634,701.12425],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_R.png",
+      "bounds": {
+        "x": 246.84210526315792,
+        "y": 361.7994858611825,
+        "w": 193.68421052631578,
+        "h": 381.3817480719794
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 31,
+      "grip": {
+        "part": "body_inner",
+        "at": [387.78066666666666,452.1905137530864]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_R_zip_edge",
+      "name": "Right jacket panel · zip edge",
+      "nameZh": "右侧外套 · zip edge",
+      "group": "body",
+      "pivot": [363.74368421052634,701.12425],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_R_zip_edge.png",
+      "bounds": {
+        "x": 246.84210526315792,
+        "y": 361.7994858611825,
+        "w": 193.68421052631578,
+        "h": 381.3817480719794
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 32,
+      "grip": {
+        "part": "body_inner",
+        "at": [387.78066666666666,452.1905137530864]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_R_hem",
+      "name": "Right jacket panel · hem",
+      "nameZh": "右侧外套 · hem",
+      "group": "body",
+      "pivot": [363.74368421052634,701.12425],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_R_hem.png",
+      "bounds": {
+        "x": 246.84210526315792,
+        "y": 361.7994858611825,
+        "w": 193.68421052631578,
+        "h": 381.3817480719794
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 33,
+      "grip": {
+        "part": "body_inner",
+        "at": [387.78066666666666,452.1905137530864]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_R_lapel",
+      "name": "Right jacket panel · lapel",
+      "nameZh": "右侧外套 · lapel",
+      "group": "body",
+      "pivot": [363.74368421052634,701.12425],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_R_lapel.png",
+      "bounds": {
+        "x": 246.84210526315792,
+        "y": 361.7994858611825,
+        "w": 193.68421052631578,
+        "h": 381.3817480719794
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 34,
+      "grip": {
+        "part": "body_inner",
+        "at": [387.78066666666666,452.1905137530864]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_L",
+      "name": "Left jacket panel · jacket panel",
+      "nameZh": "左侧外套 · jacket panel",
+      "group": "body",
+      "pivot": [660.8998947368422,701.2395],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_L.png",
+      "bounds": {
+        "x": 544.9473684210526,
+        "y": 361.7994858611825,
+        "w": 186.94736842105263,
+        "h": 394.8521850899743
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 35,
+      "grip": {
+        "part": "body_inner",
+        "at": [620.7806666666667,451.74213289986284]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_L_zip_edge",
+      "name": "Left jacket panel · zip edge",
+      "nameZh": "左侧外套 · zip edge",
+      "group": "body",
+      "pivot": [660.8998947368422,701.2395],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_L_zip_edge.png",
+      "bounds": {
+        "x": 544.9473684210526,
+        "y": 361.7994858611825,
+        "w": 186.94736842105263,
+        "h": 394.8521850899743
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 36,
+      "grip": {
+        "part": "body_inner",
+        "at": [620.7806666666667,451.74213289986284]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_L_hem",
+      "name": "Left jacket panel · hem",
+      "nameZh": "左侧外套 · hem",
+      "group": "body",
+      "pivot": [660.8998947368422,701.2395],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_L_hem.png",
+      "bounds": {
+        "x": 544.9473684210526,
+        "y": 361.7994858611825,
+        "w": 186.94736842105263,
+        "h": 394.8521850899743
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 37,
+      "grip": {
+        "part": "body_inner",
+        "at": [620.7806666666667,451.74213289986284]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_L_lapel",
+      "name": "Left jacket panel · lapel",
+      "nameZh": "左侧外套 · lapel",
+      "group": "body",
+      "pivot": [660.8998947368422,701.2395],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/jacket_torso_L_lapel.png",
+      "bounds": {
+        "x": 544.9473684210526,
+        "y": 361.7994858611825,
+        "w": 186.94736842105263,
+        "h": 394.8521850899743
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 38,
+      "grip": {
+        "part": "body_inner",
+        "at": [620.7806666666667,451.74213289986284]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "ribbon_drawstring_R",
+      "name": "Right drawstring · cord",
+      "nameZh": "右抽绳 · cord",
+      "group": "body",
+      "pivot": [489.34737,705.785],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_R.png",
+      "bounds": {
+        "x": 416.05263,
+        "y": 600.05784,
+        "w": 119.57894736842105,
+        "h": 148.17480719794347
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.305,
+      "zIndex": 39,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_R_aglet",
+      "name": "Right drawstring · aglet",
+      "nameZh": "右抽绳 · aglet",
+      "group": "body",
+      "pivot": [489.34737,705.785],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_R_aglet.png",
+      "bounds": {
+        "x": 416.05263,
+        "y": 600.05784,
+        "w": 119.57894736842105,
+        "h": 148.17480719794347
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.314,
+      "zIndex": 40,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_L",
+      "name": "Left drawstring · cord",
+      "nameZh": "左抽绳 · cord",
+      "group": "body",
+      "pivot": [512.34737,703.83],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_L.png",
+      "bounds": {
+        "x": 416.05263,
+        "y": 600.05784,
+        "w": 119.57894736842105,
+        "h": 148.17480719794347
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.305,
+      "zIndex": 41,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_L_aglet",
+      "name": "Left drawstring · aglet",
+      "nameZh": "左抽绳 · aglet",
+      "group": "body",
+      "pivot": [512.34737,703.83],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_L_aglet.png",
+      "bounds": {
+        "x": 416.05263,
+        "y": 600.05784,
+        "w": 119.57894736842105,
+        "h": 148.17480719794347
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.314,
+      "zIndex": 42,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow",
+      "name": "Waist bow · knot",
+      "nameZh": "腰部蝴蝶结 · knot",
+      "group": "body",
+      "pivot": [500.67368,672.765],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow.png",
+      "bounds": {
+        "x": 403.42105,
+        "y": 587.42931,
+        "w": 146.52631578947367,
+        "h": 127.96915167095118
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 43,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow_left_loop",
+      "name": "Waist bow · left loop",
+      "nameZh": "腰部蝴蝶结 · left loop",
+      "group": "body",
+      "pivot": [500.67368,672.765],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow_left_loop.png",
+      "bounds": {
+        "x": 403.42105,
+        "y": 587.42931,
+        "w": 146.52631578947367,
+        "h": 127.96915167095118
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 44,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow_right_loop",
+      "name": "Waist bow · right loop",
+      "nameZh": "腰部蝴蝶结 · right loop",
+      "group": "body",
+      "pivot": [500.67368,672.765],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow_right_loop.png",
+      "bounds": {
+        "x": 403.42105,
+        "y": 587.42931,
+        "w": 146.52631578947367,
+        "h": 127.96915167095118
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 45,
+      "grip": {
+        "part": "body_inner",
+        "at": [499.63818,637.56701]
+      }
+    },
+    {
+      "id": "hand_R",
+      "name": "Right hand and glove · glove",
+      "nameZh": "右手与手套 · glove",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_R.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 46,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [248.21052631578948,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_R_thumb",
+      "name": "Right hand and glove · thumb",
+      "nameZh": "右手与手套 · thumb",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_R_thumb.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 47,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [248.21052631578948,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_R_index",
+      "name": "Right hand and glove · index",
+      "nameZh": "右手与手套 · index",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_R_index.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 48,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [248.21052631578948,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_R_folded_fingers",
+      "name": "Right hand and glove · folded fingers",
+      "nameZh": "右手与手套 · folded fingers",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_R_folded_fingers.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 49,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [248.21052631578948,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_R_glove_binding",
+      "name": "Right hand and glove · glove binding",
+      "nameZh": "右手与手套 · glove binding",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_R_glove_binding.png",
+      "bounds": {
+        "x": 180,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 50,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [248.21052631578948,725.1928020565553]
+      }
+    },
+    {
+      "id": "sleeve_R",
+      "name": "Right arm warmer · sleeve fabric",
+      "nameZh": "右袖套 · sleeve fabric",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 51
+    },
+    {
+      "id": "sleeve_R_elbow_band",
+      "name": "Right arm warmer · elbow band",
+      "nameZh": "右袖套 · elbow band",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R_elbow_band.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 52
+    },
+    {
+      "id": "sleeve_R_teal_tab",
+      "name": "Right arm warmer · teal tab",
+      "nameZh": "右袖套 · teal tab",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R_teal_tab.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 53
+    },
+    {
+      "id": "sleeve_R_stripe",
+      "name": "Right arm warmer · stripe",
+      "nameZh": "右袖套 · stripe",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R_stripe.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 54
+    },
+    {
+      "id": "sleeve_R_wrist_cuff",
+      "name": "Right arm warmer · wrist cuff",
+      "nameZh": "右袖套 · wrist cuff",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R_wrist_cuff.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 55
+    },
+    {
+      "id": "sleeve_R_elbow_pleat",
+      "name": "Right arm warmer · elbow pleat",
+      "nameZh": "右袖套 · elbow pleat",
+      "group": "body",
+      "pivot": [376,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_R_elbow_pleat.png",
+      "bounds": {
+        "x": 180,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 56
+    },
+    {
+      "id": "hand_L",
+      "name": "Left hand and glove · glove",
+      "nameZh": "左手与手套 · glove",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_L.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 57,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [759.7894736842105,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_L_thumb",
+      "name": "Left hand and glove · thumb",
+      "nameZh": "左手与手套 · thumb",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_L_thumb.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 58,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [759.7894736842105,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_L_index",
+      "name": "Left hand and glove · index",
+      "nameZh": "左手与手套 · index",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_L_index.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 59,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [759.7894736842105,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_L_folded_fingers",
+      "name": "Left hand and glove · folded fingers",
+      "nameZh": "左手与手套 · folded fingers",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_L_folded_fingers.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 60,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [759.7894736842105,725.1928020565553]
+      }
+    },
+    {
+      "id": "hand_L_glove_binding",
+      "name": "Left hand and glove · glove binding",
+      "nameZh": "左手与手套 · glove binding",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/hand_L_glove_binding.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 669.6272493573265,
+        "w": 229.05263157894734,
+        "h": 168.38046272493574
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 61,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [759.7894736842105,725.1928020565553]
+      }
+    },
+    {
+      "id": "sleeve_L",
+      "name": "Left arm warmer · sleeve fabric",
+      "nameZh": "左袖套 · sleeve fabric",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 62
+    },
+    {
+      "id": "sleeve_L_elbow_band",
+      "name": "Left arm warmer · elbow band",
+      "nameZh": "左袖套 · elbow band",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L_elbow_band.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 63
+    },
+    {
+      "id": "sleeve_L_teal_tab",
+      "name": "Left arm warmer · teal tab",
+      "nameZh": "左袖套 · teal tab",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L_teal_tab.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 64
+    },
+    {
+      "id": "sleeve_L_stripe",
+      "name": "Left arm warmer · stripe",
+      "nameZh": "左袖套 · stripe",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L_stripe.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 65
+    },
+    {
+      "id": "sleeve_L_wrist_cuff",
+      "name": "Left arm warmer · wrist cuff",
+      "nameZh": "左袖套 · wrist cuff",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L_wrist_cuff.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 66
+    },
+    {
+      "id": "sleeve_L_elbow_pleat",
+      "name": "Left arm warmer · elbow pleat",
+      "nameZh": "左袖套 · elbow pleat",
+      "group": "body",
+      "pivot": [632,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/detail/sleeve_L_elbow_pleat.png",
+      "bounds": {
+        "x": 598.9473684210527,
+        "y": 459.1516709511568,
+        "w": 229.05263157894734,
+        "h": 307.29434447300775
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 67
+    },
+    {
+      "id": "hair_back_R_inner",
+      "group": "hair",
+      "name": "hair back R inner",
+      "nameZh": "hair back R inner",
+      "zIndex": 68,
+      "pivot": [400,287],
+      "meshCols": 22,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_back_R_inner.png",
+      "bounds": {
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.41,
+      "grip": {
+        "part": "face_base",
+        "at": [392,143]
+      }
+    },
+    {
+      "id": "hair_back_R_outer",
+      "group": "hair",
+      "name": "hair back R outer",
+      "nameZh": "hair back R outer",
+      "zIndex": 69,
+      "pivot": [400,287],
+      "meshCols": 22,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_back_R_outer.png",
+      "bounds": {
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.53,
+      "grip": {
+        "part": "face_base",
+        "at": [392,143]
+      }
+    },
+    {
+      "id": "hair_back_L_inner",
+      "group": "hair",
+      "name": "hair back L inner",
+      "nameZh": "hair back L inner",
+      "zIndex": 70,
+      "pivot": [624,287],
+      "meshCols": 22,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_back_L_inner.png",
+      "bounds": {
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.41,
+      "grip": {
+        "part": "face_base",
+        "at": [632,143]
+      }
+    },
+    {
+      "id": "hair_back_L_outer",
+      "group": "hair",
+      "name": "hair back L outer",
+      "nameZh": "hair back L outer",
+      "zIndex": 71,
+      "pivot": [624,287],
+      "meshCols": 22,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_back_L_outer.png",
+      "bounds": {
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.53,
+      "grip": {
+        "part": "face_base",
+        "at": [632,143]
+      }
+    },
+    {
+      "id": "face_base",
+      "group": "head",
+      "name": "Head and back hair",
+      "nameZh": "Head and back hair",
+      "zIndex": 72,
+      "pivot": [500.561,252.973],
+      "meshCols": 32,
+      "meshRows": 36,
+      "src": "parts/runtime/face_base.png",
+      "bounds": {
+        "x": 346.206,
+        "y": 4.9199999999999875,
+        "w": 331.5,
+        "h": 310.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush_R",
+      "group": "face",
+      "name": "Cheek R",
+      "nameZh": "右腮红",
+      "pivot": [468,209.9],
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "parts/runtime/cheek-falloff.png",
+      "bounds": {
+        "x": 447,
+        "y": 198.4,
+        "w": 42,
+        "h": 23
+      },
+      "opacity": 0.115,
+      "visible": true,
+      "clipBy": "face_base",
+      "zIndex": 73
+    },
+    {
+      "id": "blush_L",
+      "group": "face",
+      "name": "Cheek L",
+      "nameZh": "左腮红",
+      "pivot": [540,206.15],
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "parts/runtime/cheek-falloff.png",
+      "bounds": {
+        "x": 519,
+        "y": 194.65,
+        "w": 42,
+        "h": 23
+      },
+      "opacity": 0.293,
+      "visible": true,
+      "clipBy": "face_base",
+      "zIndex": 74
+    },
+    {
+      "id": "eye_R_sclera",
+      "group": "face",
+      "name": "Eye white R",
+      "nameZh": "Eye white R",
+      "zIndex": 75,
+      "pivot": [466.9265,186.5578],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_sclera.png",
+      "bounds": {
+        "x": 440.0465,
+        "y": 164.9933,
+        "w": 53.76,
+        "h": 43.129
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "group": "face",
+      "name": "Iris R · iris",
+      "nameZh": "Iris R · iris",
+      "zIndex": 76,
+      "pivot": [469.721,189.5167],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_R_iris.png",
+      "bounds": {
+        "x": 457.3123,
+        "y": 176.9167,
+        "w": 24.8175,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_iris_limbal_ring",
+      "group": "face",
+      "name": "Iris R · limbal ring",
+      "nameZh": "Iris R · limbal ring",
+      "zIndex": 77,
+      "pivot": [469.721,189.5167],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_R_iris_limbal_ring.png",
+      "bounds": {
+        "x": 457.3123,
+        "y": 176.9167,
+        "w": 24.8175,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_iris_pupil",
+      "group": "face",
+      "name": "Iris R · pupil",
+      "nameZh": "Iris R · pupil",
+      "zIndex": 78,
+      "pivot": [469.721,189.5167],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_R_iris_pupil.png",
+      "bounds": {
+        "x": 457.3123,
+        "y": 176.9167,
+        "w": 24.8175,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_iris_catchlight",
+      "group": "face",
+      "name": "Iris R · catchlight",
+      "nameZh": "Iris R · catchlight",
+      "zIndex": 79,
+      "pivot": [469.721,189.5167],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_R_iris_catchlight.png",
+      "bounds": {
+        "x": 457.3123,
+        "y": 176.9167,
+        "w": 24.8175,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "group": "face",
+      "name": "Starlight R",
+      "nameZh": "Starlight R",
+      "zIndex": 80,
+      "pivot": [469.721,189.5167],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_starry.png",
+      "bounds": {
+        "x": 457.3123,
+        "y": 176.9167,
+        "w": 24.8175,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "group": "face",
+      "name": "Lower lashes R",
+      "nameZh": "下睫毛 R",
+      "zIndex": 81,
+      "pivot": [466.9265,185.7333],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 440.0465,
+        "y": 164.1688,
+        "w": 53.76,
+        "h": 43.129
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes R",
+      "nameZh": "Upper lashes R",
+      "zIndex": 82,
+      "pivot": [466.9265,186.913],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 440.0465,
+        "y": 165.3485,
+        "w": 53.76,
+        "h": 43.129
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "group": "face",
+      "name": "Closed eyelid R",
+      "nameZh": "Closed eyelid R",
+      "zIndex": 83,
+      "pivot": [466.9265,186.7586],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_R_closed.png",
+      "bounds": {
+        "x": 440.0465,
+        "y": 166.6986,
+        "w": 53.76,
+        "h": 40.12
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "group": "face",
+      "name": "Brow R",
+      "nameZh": "Brow R",
+      "zIndex": 84,
+      "pivot": [468.906,160.413],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/brow_R.png",
+      "bounds": {
+        "x": 447.066,
+        "y": 148.163,
+        "w": 43.68,
+        "h": 24.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "group": "face",
+      "name": "Eye white L",
+      "nameZh": "Eye white L",
+      "zIndex": 85,
+      "pivot": [539.4531,182.7974],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_sclera.png",
+      "bounds": {
+        "x": 512.2281,
+        "y": 162.5511,
+        "w": 54.45,
+        "h": 40.4926
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "group": "face",
+      "name": "Iris L · iris",
+      "nameZh": "Iris L · iris",
+      "zIndex": 86,
+      "pivot": [536.195,186.0543],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_L_iris.png",
+      "bounds": {
+        "x": 523.4037,
+        "y": 173.4543,
+        "w": 25.5825,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_iris_limbal_ring",
+      "group": "face",
+      "name": "Iris L · limbal ring",
+      "nameZh": "Iris L · limbal ring",
+      "zIndex": 87,
+      "pivot": [536.195,186.0543],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_L_iris_limbal_ring.png",
+      "bounds": {
+        "x": 523.4037,
+        "y": 173.4543,
+        "w": 25.5825,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_iris_pupil",
+      "group": "face",
+      "name": "Iris L · pupil",
+      "nameZh": "Iris L · pupil",
+      "zIndex": 88,
+      "pivot": [536.195,186.0543],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_L_iris_pupil.png",
+      "bounds": {
+        "x": 523.4037,
+        "y": 173.4543,
+        "w": 25.5825,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_iris_catchlight",
+      "group": "face",
+      "name": "Iris L · catchlight",
+      "nameZh": "Iris L · catchlight",
+      "zIndex": 89,
+      "pivot": [536.195,186.0543],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/eye_L_iris_catchlight.png",
+      "bounds": {
+        "x": 523.4037,
+        "y": 173.4543,
+        "w": 25.5825,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "group": "face",
+      "name": "Starlight L",
+      "nameZh": "Starlight L",
+      "zIndex": 90,
+      "pivot": [536.195,186.0543],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_starry.png",
+      "bounds": {
+        "x": 523.4037,
+        "y": 173.4543,
+        "w": 25.5825,
+        "h": 25.2
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "group": "face",
+      "name": "Lower lashes L",
+      "nameZh": "下睫毛 L",
+      "zIndex": 91,
+      "pivot": [539.4531,183.595],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 512.2281,
+        "y": 163.3487,
+        "w": 54.45,
+        "h": 40.4926
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes L",
+      "nameZh": "Upper lashes L",
+      "zIndex": 92,
+      "pivot": [539.4531,182.4539],
+      "meshCols": 32,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 512.2281,
+        "y": 162.2075,
+        "w": 54.45,
+        "h": 40.4926
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "group": "face",
+      "name": "Closed eyelid L",
+      "nameZh": "Closed eyelid L",
+      "zIndex": 93,
+      "pivot": [539.4531,183.007],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/eye_L_closed.png",
+      "bounds": {
+        "x": 512.2281,
+        "y": 164.032,
+        "w": 54.45,
+        "h": 37.95
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "group": "face",
+      "name": "Brow L",
+      "nameZh": "Brow L",
+      "zIndex": 94,
+      "pivot": [538.418,156.974],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/runtime/brow_L.png",
+      "bounds": {
+        "x": 515.633,
+        "y": 146.724,
+        "w": 45.57,
+        "h": 20.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "group": "face",
+      "name": "mouth closed",
+      "nameZh": "休息唇线",
+      "zIndex": 95,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_closed.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed_corner_L",
+      "group": "face",
+      "name": "mouth closed corner L",
+      "nameZh": "左嘴角",
+      "zIndex": 96,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_closed_corner_L.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed_corner_R",
+      "group": "face",
+      "name": "mouth closed corner R",
+      "nameZh": "右嘴角",
+      "zIndex": 97,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_closed_corner_R.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "group": "face",
+      "name": "mouth cavity",
+      "nameZh": "口腔",
+      "zIndex": 98,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_cavity.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "group": "face",
+      "name": "mouth teeth",
+      "nameZh": "上齿",
+      "zIndex": 99,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_teeth.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_cavity_tongue",
+      "group": "face",
+      "name": "mouth cavity tongue",
+      "nameZh": "内舌",
+      "zIndex": 100,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_cavity_tongue.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "group": "face",
+      "name": "mouth lip open",
+      "nameZh": "唇缘",
+      "zIndex": 101,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_lip_open.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_pout",
+      "group": "face",
+      "name": "mouth pout",
+      "nameZh": "圆唇",
+      "zIndex": 102,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout_tongue",
+      "group": "face",
+      "name": "mouth pout tongue",
+      "nameZh": "圆唇舌尖",
+      "zIndex": 103,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout_tongue.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_pout"
+    },
+    {
+      "id": "mouth_pout_teeth",
+      "group": "face",
+      "name": "mouth pout teeth",
+      "nameZh": "圆唇上齿",
+      "zIndex": 104,
+      "pivot": [505.084,230.145],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout_teeth.png",
+      "bounds": {
+        "x": 491.584,
+        "y": 219.645,
+        "w": 27,
+        "h": 21
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_pout"
+    },
+    {
+      "id": "hair_side_R_temple",
+      "group": "hair",
+      "name": "Temple underlock R",
+      "nameZh": "右鬓发",
+      "zIndex": 105,
+      "pivot": [432.5,274],
+      "meshCols": 20,
+      "meshRows": 22,
+      "src": "parts/runtime/hair_side_R.png",
+      "bounds": {
+        "x": 409.959,
+        "y": 42.650000000000006,
+        "w": 217,
+        "h": 256
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.12,
+      "grip": {
+        "part": "face_base",
+        "at": [432.5,193]
+      }
+    },
+    {
+      "id": "hair_side_L_temple",
+      "group": "hair",
+      "name": "Temple underlock L",
+      "nameZh": "左鬓发",
+      "zIndex": 106,
+      "pivot": [601,274],
+      "meshCols": 20,
+      "meshRows": 22,
+      "src": "parts/runtime/hair_side_L.png",
+      "bounds": {
+        "x": 422.459,
+        "y": 42.650000000000006,
+        "w": 217,
+        "h": 256
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.12,
+      "grip": {
+        "part": "face_base",
+        "at": [601,193]
+      }
+    },
+    {
+      "id": "hair_bangs",
+      "group": "hair",
+      "name": "hair bangs · central fringe",
+      "nameZh": "hair bangs · central fringe",
+      "zIndex": 107,
+      "pivot": [490,200],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_bangs.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.88,
+      "grip": {
+        "part": "face_base",
+        "at": [498,106]
+      }
+    },
+    {
+      "id": "hair_bangs_screen_left",
+      "group": "hair",
+      "name": "hair bangs · screen left",
+      "nameZh": "hair bangs · screen left",
+      "zIndex": 108,
+      "pivot": [490,200],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_bangs_screen_left.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.868,
+      "grip": {
+        "part": "face_base",
+        "at": [498,106]
+      }
+    },
+    {
+      "id": "hair_bangs_screen_right",
+      "group": "hair",
+      "name": "hair bangs · screen right",
+      "nameZh": "hair bangs · screen right",
+      "zIndex": 109,
+      "pivot": [490,200],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_bangs_screen_right.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.892,
+      "grip": {
+        "part": "face_base",
+        "at": [498,106]
+      }
+    },
+    {
+      "id": "hair_bangs_wisp",
+      "group": "hair",
+      "name": "hair bangs wisp",
+      "nameZh": "hair bangs wisp",
+      "zIndex": 110,
+      "pivot": [490,200],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_bangs_wisp.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.99,
+      "grip": {
+        "part": "face_base",
+        "at": [498,106]
+      }
+    },
+    {
+      "id": "hair_side_R",
+      "group": "hair",
+      "name": "hair side R · side lock",
+      "nameZh": "hair side R · side lock",
+      "zIndex": 111,
+      "pivot": [451,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_side_R.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.62,
+      "grip": {
+        "part": "face_base",
+        "at": [448,144]
+      }
+    },
+    {
+      "id": "hair_side_R_pink_tip",
+      "group": "hair",
+      "name": "hair side R · pink tip",
+      "nameZh": "hair side R · pink tip",
+      "zIndex": 112,
+      "pivot": [451,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_side_R_pink_tip.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.634,
+      "grip": {
+        "part": "face_base",
+        "at": [448,144]
+      }
+    },
+    {
+      "id": "hair_side_R_wisp",
+      "group": "hair",
+      "name": "hair side R wisp",
+      "nameZh": "hair side R wisp",
+      "zIndex": 113,
+      "pivot": [451,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_side_R_wisp.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.72,
+      "grip": {
+        "part": "face_base",
+        "at": [448,144]
+      }
+    },
+    {
+      "id": "hair_side_L",
+      "group": "hair",
+      "name": "hair side L · side lock",
+      "nameZh": "hair side L · side lock",
+      "zIndex": 114,
+      "pivot": [568,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_side_L.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.62,
+      "grip": {
+        "part": "face_base",
+        "at": [566,144]
+      }
+    },
+    {
+      "id": "hair_side_L_pink_tip",
+      "group": "hair",
+      "name": "hair side L · pink tip",
+      "nameZh": "hair side L · pink tip",
+      "zIndex": 115,
+      "pivot": [568,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/detail/hair_side_L_pink_tip.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.634,
+      "grip": {
+        "part": "face_base",
+        "at": [566,144]
+      }
+    },
+    {
+      "id": "hair_side_L_wisp",
+      "group": "hair",
+      "name": "hair side L wisp",
+      "nameZh": "hair side L wisp",
+      "zIndex": 116,
+      "pivot": [568,285],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/runtime/hair_side_L_wisp.png",
+      "bounds": {
+        "x": 398.459,
+        "y": 41.650000000000006,
+        "w": 217,
+        "h": 261
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.72,
+      "grip": {
+        "part": "face_base",
+        "at": [566,144]
+      }
+    },
+    {
+      "id": "headphones",
+      "group": "head",
+      "name": "Headphones",
+      "nameZh": "Headphones",
+      "zIndex": 117,
+      "pivot": [512,30],
+      "meshCols": 32,
+      "meshRows": 34,
+      "src": "parts/runtime/headphones.png",
+      "bounds": {
+        "x": 375,
+        "y": -6,
+        "w": 267,
+        "h": 271
+      },
+      "visible": false,
+      "opacity": 1,
+      "grip": {
+        "part": "face_base",
+        "at": [512,170]
+      }
+    }
+  ],
+  "head9Axis": {
+    "version": 1,
+    "parallaxScale": 0.75,
+    "groups": {
+      "head": {
+        "bounds": {
+          "x": 346,
+          "y": 5,
+          "w": 332,
+          "h": 310
+        },
+        "downLeft": {
+          "dx": [-5.54,-7.286,-9.026,-10.773,-5.014,-6.761,-8.507,-10.247,11.005,9.265,7.519,5.772,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-5.829,-0.559,4.709,9.978,-6.456,-1.187,4.081,9.351,-7.084,-1.815,3.454,8.723,-7.712,-2.442,2.826,8.096]
+        },
+        "down": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-6.433,-0.676,5.08,10.837,-7.103,-1.346,4.41,10.167,-7.773,-2.016,3.74,9.497,-8.443,-2.686,3.07,8.827]
+        },
+        "downRight": {
+          "dx": [-3.148,-4.894,-6.634,-8.381,-3.424,-5.164,-6.91,-8.657,11.807,10.06,8.314,6.574,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-7.292,-1.047,5.197,11.441,-7.919,-1.675,4.569,10.814,-8.547,-2.302,3.941,10.186,-9.174,-2.93,3.314,9.558]
+        },
+        "left": {
+          "dx": [-5.436,-7.321,-9.199,-11.085,-4.875,-6.761,-8.646,-10.524,11.179,9.3,7.415,5.53,-5.761,-7.647,-9.526,-11.41],
+          "dy": [-7.228,-2.001,3.225,8.452,-7.368,-2.141,3.085,8.312,-7.508,-2.281,2.945,8.172,-7.648,-2.421,2.805,8.032]
+        },
+        "right": {
+          "dx": [-2.836,-4.721,-6.6,-8.485,-3.146,-5.026,-6.91,-8.795,12.049,10.164,8.279,6.4,-5.761,-7.647,-9.526,-11.41],
+          "dy": [-8.818,-2.531,3.755,10.042,-8.958,-2.671,3.615,9.902,-9.098,-2.811,3.475,9.762,-9.238,-2.951,3.335,9.622]
+        },
+        "upLeft": {
+          "dx": [-5.54,-7.286,-9.026,-10.773,-5.014,-6.761,-8.507,-10.247,11.005,9.265,7.519,5.772,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-8.754,-3.485,1.783,7.053,-8.407,-3.137,2.131,7.4,-8.059,-2.79,2.479,7.748,-7.712,-2.442,2.826,8.096]
+        },
+        "up": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-9.613,-3.856,1.9,7.657,-9.223,-3.466,2.29,8.047,-8.833,-3.076,2.68,8.437,-8.443,-2.686,3.07,8.827]
+        },
+        "upRight": {
+          "dx": [-3.148,-4.894,-6.634,-8.381,-3.424,-5.164,-6.91,-8.657,11.807,10.06,8.314,6.574,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-10.217,-3.973,2.271,8.516,-9.87,-3.625,2.619,8.863,-9.522,-3.277,2.966,9.211,-9.174,-2.93,3.314,9.558]
+        },
+        "center": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-8.023,-2.266,3.49,9.247,-8.163,-2.406,3.35,9.107,-8.303,-2.546,3.21,8.967,-8.443,-2.686,3.07,8.827]
+        }
+      },
+      "face": {
+        "bounds": {
+          "x": 346,
+          "y": 5,
+          "w": 332,
+          "h": 310
+        },
+        "downLeft": {
+          "dx": [11.96,10.214,8.474,6.727,6.986,5.239,3.493,1.753,2.005,0.265,-1.481,-3.228,-2.969,-4.716,-6.456,-8.202],
+          "dy": [-5.829,-0.559,4.709,9.978,-6.456,-1.187,4.081,9.351,-7.084,-1.815,3.454,8.723,-7.712,-2.442,2.826,8.096]
+        },
+        "down": {
+          "dx": [10.764,10.615,10.465,10.315,5.389,5.239,5.09,4.94,0.014,-0.136,-0.285,-0.435,-5.361,-5.511,-5.661,-5.81],
+          "dy": [-6.433,-0.676,5.08,10.837,-7.103,-1.346,4.41,10.167,-7.773,-2.016,3.74,9.497,-8.443,-2.686,3.07,8.827]
+        },
+        "downRight": {
+          "dx": [14.352,12.606,10.866,9.119,8.576,6.836,5.09,3.343,2.807,1.06,-0.686,-2.426,-2.969,-4.716,-6.456,-8.202],
+          "dy": [-7.292,-1.047,5.197,11.441,-7.919,-1.675,4.569,10.814,-8.547,-2.302,3.941,10.186,-9.174,-2.93,3.314,9.558]
+        },
+        "left": {
+          "dx": [12.064,10.179,8.301,6.415,7.125,5.239,3.354,1.476,2.179,0.3,-1.585,-3.47,-2.761,-4.647,-6.526,-8.41],
+          "dy": [-7.228,-2.001,3.225,8.452,-7.368,-2.141,3.085,8.312,-7.508,-2.281,2.945,8.172,-7.648,-2.421,2.805,8.032]
+        },
+        "right": {
+          "dx": [14.664,12.779,10.9,9.015,8.854,6.974,5.09,3.205,3.049,1.164,-0.721,-2.6,-2.761,-4.647,-6.526,-8.41],
+          "dy": [-8.818,-2.531,3.755,10.042,-8.958,-2.671,3.615,9.902,-9.098,-2.811,3.475,9.762,-9.238,-2.951,3.335,9.622]
+        },
+        "upLeft": {
+          "dx": [11.96,10.214,8.474,6.727,6.986,5.239,3.493,1.753,2.005,0.265,-1.481,-3.228,-2.969,-4.716,-6.456,-8.202],
+          "dy": [-8.754,-3.485,1.783,7.053,-8.407,-3.137,2.131,7.4,-8.059,-2.79,2.479,7.748,-7.712,-2.442,2.826,8.096]
+        },
+        "up": {
+          "dx": [10.764,10.615,10.465,10.315,5.389,5.239,5.09,4.94,0.014,-0.136,-0.285,-0.435,-5.361,-5.511,-5.661,-5.81],
+          "dy": [-9.613,-3.856,1.9,7.657,-9.223,-3.466,2.29,8.047,-8.833,-3.076,2.68,8.437,-8.443,-2.686,3.07,8.827]
+        },
+        "upRight": {
+          "dx": [14.352,12.606,10.866,9.119,8.576,6.836,5.09,3.343,2.807,1.06,-0.686,-2.426,-2.969,-4.716,-6.456,-8.202],
+          "dy": [-10.217,-3.973,2.271,8.516,-9.87,-3.625,2.619,8.863,-9.522,-3.277,2.966,9.211,-9.174,-2.93,3.314,9.558]
+        },
+        "center": {
+          "dx": [10.764,10.615,10.465,10.315,5.389,5.239,5.09,4.94,0.014,-0.136,-0.285,-0.435,-5.361,-5.511,-5.661,-5.81],
+          "dy": [-8.023,-2.266,3.49,9.247,-8.163,-2.406,3.35,9.107,-8.303,-2.546,3.21,8.967,-8.443,-2.686,3.07,8.827]
+        }
+      },
+      "hair": {
+        "bounds": {
+          "x": 346,
+          "y": 5,
+          "w": 332,
+          "h": 310
+        },
+        "downLeft": {
+          "dx": [-5.54,-7.286,-9.026,-10.773,-5.014,-6.761,-8.507,-10.247,11.005,9.265,7.519,5.772,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-5.829,-0.559,4.709,9.978,-6.25,-1.125,4,9.127,-3.786,-0.813,2.162,5.135,8.983,2.633,-3.719,-10.069]
+        },
+        "down": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-6.433,-0.676,5.08,10.837,-6.897,-1.284,4.329,9.943,-4.475,-1.014,2.448,5.909,8.252,2.389,-3.475,-9.338]
+        },
+        "downRight": {
+          "dx": [-3.148,-4.894,-6.634,-8.381,-3.424,-5.164,-6.91,-8.657,11.807,10.06,8.314,6.574,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-7.292,-1.047,5.197,11.441,-7.713,-1.613,4.488,10.59,-5.249,-1.3,2.649,6.598,7.521,2.145,-3.231,-8.607]
+        },
+        "left": {
+          "dx": [-5.436,-7.321,-9.199,-11.085,-4.875,-6.761,-8.646,-10.524,11.179,9.3,7.415,5.53,-5.761,-7.647,-9.526,-11.41],
+          "dy": [-7.228,-2.001,3.225,8.452,-7.162,-2.079,3.004,8.088,-4.21,-1.279,1.653,4.584,9.047,2.654,-3.74,-10.133]
+        },
+        "right": {
+          "dx": [-2.836,-4.721,-6.6,-8.485,-3.146,-5.026,-6.91,-8.795,12.049,10.164,8.279,6.4,-5.761,-7.647,-9.526,-11.41],
+          "dy": [-8.818,-2.531,3.755,10.042,-8.752,-2.609,3.534,9.678,-5.8,-1.809,2.183,6.174,7.457,2.124,-3.21,-8.543]
+        },
+        "upLeft": {
+          "dx": [-5.54,-7.286,-9.026,-10.773,-5.014,-6.761,-8.507,-10.247,11.005,9.265,7.519,5.772,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-8.754,-3.485,1.783,7.053,-8.201,-3.075,2.05,7.176,-4.761,-1.788,1.187,4.16,8.983,2.633,-3.719,-10.069]
+        },
+        "up": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-9.613,-3.856,1.9,7.657,-9.017,-3.404,2.209,7.823,-5.535,-2.074,1.388,4.849,8.252,2.389,-3.475,-9.338]
+        },
+        "upRight": {
+          "dx": [-3.148,-4.894,-6.634,-8.381,-3.424,-5.164,-6.91,-8.657,11.807,10.06,8.314,6.574,-5.969,-7.716,-9.456,-11.202],
+          "dy": [-10.217,-3.973,2.271,8.516,-9.664,-3.563,2.538,8.639,-6.224,-2.275,1.674,5.623,7.521,2.145,-3.231,-8.607]
+        },
+        "center": {
+          "dx": [-6.736,-6.885,-7.035,-7.185,-6.611,-6.761,-6.91,-7.06,9.014,8.864,8.715,8.565,-8.361,-8.511,-8.661,-8.81],
+          "dy": [-8.023,-2.266,3.49,9.247,-7.957,-2.344,3.269,8.883,-5.005,-1.544,1.918,5.379,8.252,2.389,-3.475,-9.338]
+        }
+      }
+    },
+    "parts": {
+      "hair_back_R_inner": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.156,0.156,0.156,0.156,1.123,1.123,1.123,1.123,1.56,1.56,1.56,1.56],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.156,-0.156,-0.156,-0.156,-1.123,-1.123,-1.123,-1.123,-1.56,-1.56,-1.56,-1.56],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0.512,0.512,0.512,0.512,3.686,3.686,3.686,3.686,5.12,5.12,5.12,5.12]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.112,-0.112,-0.112,-0.112,-0.806,-0.806,-0.806,-0.806,-1.12,-1.12,-1.12,-1.12]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435],
+          "dy": [0,0,0,0,0.487,0.487,0.487,0.487,3.507,3.507,3.507,3.507,4.87,4.87,4.87,4.87]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435],
+          "dy": [0,0,0,0,0.487,0.487,0.487,0.487,3.507,3.507,3.507,3.507,4.87,4.87,4.87,4.87]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435],
+          "dy": [0,0,0,0,-0.087,-0.087,-0.087,-0.087,-0.627,-0.627,-0.627,-0.627,-0.87,-0.87,-0.87,-0.87]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435],
+          "dy": [0,0,0,0,-0.087,-0.087,-0.087,-0.087,-0.627,-0.627,-0.627,-0.627,-0.87,-0.87,-0.87,-0.87]
+        }
+      },
+      "hair_back_R_outer": {
+        "center": {
+          "dx": [0,0,0,0,-0.3,-0.3,-0.3,-0.3,-2.16,-2.16,-2.16,-2.16,-3,-3,-3,-3],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.09,0.09,0.09,0.09,0.648,0.648,0.648,0.648,0.9,0.9,0.9,0.9],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.69,-0.69,-0.69,-0.69,-4.968,-4.968,-4.968,-4.968,-6.9,-6.9,-6.9,-6.9],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "up": {
+          "dx": [0,0,0,0,-0.3,-0.3,-0.3,-0.3,-2.16,-2.16,-2.16,-2.16,-3,-3,-3,-3],
+          "dy": [0,0,0,0,0.068,0.068,0.068,0.068,0.49,0.49,0.49,0.49,0.68,0.68,0.68,0.68]
+        },
+        "down": {
+          "dx": [0,0,0,0,-0.3,-0.3,-0.3,-0.3,-2.16,-2.16,-2.16,-2.16,-3,-3,-3,-3],
+          "dy": [0,0,0,0,-0.868,-0.868,-0.868,-0.868,-6.25,-6.25,-6.25,-6.25,-8.68,-8.68,-8.68,-8.68]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.059,0.059,0.059,0.059,0.423,0.423,0.423,0.423,0.588,0.588,0.588,0.588],
+          "dy": [0,0,0,0,0.031,0.031,0.031,0.031,0.22,0.22,0.22,0.22,0.306,0.306,0.306,0.306]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.659,-0.659,-0.659,-0.659,-4.743,-4.743,-4.743,-4.743,-6.588,-6.588,-6.588,-6.588],
+          "dy": [0,0,0,0,0.031,0.031,0.031,0.031,0.22,0.22,0.22,0.22,0.306,0.306,0.306,0.306]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.059,0.059,0.059,0.059,0.423,0.423,0.423,0.423,0.588,0.588,0.588,0.588],
+          "dy": [0,0,0,0,-0.831,-0.831,-0.831,-0.831,-5.98,-5.98,-5.98,-5.98,-8.306,-8.306,-8.306,-8.306]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.659,-0.659,-0.659,-0.659,-4.743,-4.743,-4.743,-4.743,-6.588,-6.588,-6.588,-6.588],
+          "dy": [0,0,0,0,-0.831,-0.831,-0.831,-0.831,-5.98,-5.98,-5.98,-5.98,-8.306,-8.306,-8.306,-8.306]
+        }
+      },
+      "hair_back_L_inner": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.156,0.156,0.156,0.156,1.123,1.123,1.123,1.123,1.56,1.56,1.56,1.56],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.156,-0.156,-0.156,-0.156,-1.123,-1.123,-1.123,-1.123,-1.56,-1.56,-1.56,-1.56],
+          "dy": [0,0,0,0,0.2,0.2,0.2,0.2,1.44,1.44,1.44,1.44,2,2,2,2]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0.512,0.512,0.512,0.512,3.686,3.686,3.686,3.686,5.12,5.12,5.12,5.12]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.112,-0.112,-0.112,-0.112,-0.806,-0.806,-0.806,-0.806,-1.12,-1.12,-1.12,-1.12]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435],
+          "dy": [0,0,0,0,0.487,0.487,0.487,0.487,3.507,3.507,3.507,3.507,4.87,4.87,4.87,4.87]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435],
+          "dy": [0,0,0,0,0.487,0.487,0.487,0.487,3.507,3.507,3.507,3.507,4.87,4.87,4.87,4.87]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435],
+          "dy": [0,0,0,0,-0.087,-0.087,-0.087,-0.087,-0.627,-0.627,-0.627,-0.627,-0.87,-0.87,-0.87,-0.87]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435],
+          "dy": [0,0,0,0,-0.087,-0.087,-0.087,-0.087,-0.627,-0.627,-0.627,-0.627,-0.87,-0.87,-0.87,-0.87]
+        }
+      },
+      "hair_back_L_outer": {
+        "center": {
+          "dx": [0,0,0,0,0.3,0.3,0.3,0.3,2.16,2.16,2.16,2.16,3,3,3,3],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.69,0.69,0.69,0.69,4.968,4.968,4.968,4.968,6.9,6.9,6.9,6.9],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.09,-0.09,-0.09,-0.09,-0.648,-0.648,-0.648,-0.648,-0.9,-0.9,-0.9,-0.9],
+          "dy": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,-2.88,-2.88,-2.88,-2.88,-4,-4,-4,-4]
+        },
+        "up": {
+          "dx": [0,0,0,0,0.3,0.3,0.3,0.3,2.16,2.16,2.16,2.16,3,3,3,3],
+          "dy": [0,0,0,0,0.068,0.068,0.068,0.068,0.49,0.49,0.49,0.49,0.68,0.68,0.68,0.68]
+        },
+        "down": {
+          "dx": [0,0,0,0,0.3,0.3,0.3,0.3,2.16,2.16,2.16,2.16,3,3,3,3],
+          "dy": [0,0,0,0,-0.868,-0.868,-0.868,-0.868,-6.25,-6.25,-6.25,-6.25,-8.68,-8.68,-8.68,-8.68]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.659,0.659,0.659,0.659,4.743,4.743,4.743,4.743,6.588,6.588,6.588,6.588],
+          "dy": [0,0,0,0,0.031,0.031,0.031,0.031,0.22,0.22,0.22,0.22,0.306,0.306,0.306,0.306]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.059,-0.059,-0.059,-0.059,-0.423,-0.423,-0.423,-0.423,-0.588,-0.588,-0.588,-0.588],
+          "dy": [0,0,0,0,0.031,0.031,0.031,0.031,0.22,0.22,0.22,0.22,0.306,0.306,0.306,0.306]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.659,0.659,0.659,0.659,4.743,4.743,4.743,4.743,6.588,6.588,6.588,6.588],
+          "dy": [0,0,0,0,-0.831,-0.831,-0.831,-0.831,-5.98,-5.98,-5.98,-5.98,-8.306,-8.306,-8.306,-8.306]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.059,-0.059,-0.059,-0.059,-0.423,-0.423,-0.423,-0.423,-0.588,-0.588,-0.588,-0.588],
+          "dy": [0,0,0,0,-0.831,-0.831,-0.831,-0.831,-5.98,-5.98,-5.98,-5.98,-8.306,-8.306,-8.306,-8.306]
+        }
+      },
+      "hair_side_R_temple": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "left": {
+          "dx": [0,0,0,0,-0.33,-0.33,-0.33,-0.33,-2.376,-2.376,-2.376,-2.376,-3.3,-3.3,-3.3,-3.3],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.336,-0.336,-0.336,-0.336,-2.419,-2.419,-2.419,-2.419,-3.36,-3.36,-3.36,-3.36]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.864,-0.864,-0.864,-0.864,-6.221,-6.221,-6.221,-6.221,-8.64,-8.64,-8.64,-8.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,-0.304,-0.304,-0.304,-0.304,-2.186,-2.186,-2.186,-2.186,-3.036,-3.036,-3.036,-3.036],
+          "dy": [0,0,0,0,-0.357,-0.357,-0.357,-0.357,-2.571,-2.571,-2.571,-2.571,-3.571,-3.571,-3.571,-3.571]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.357,-0.357,-0.357,-0.357,-2.571,-2.571,-2.571,-2.571,-3.571,-3.571,-3.571,-3.571]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,-0.304,-0.304,-0.304,-0.304,-2.186,-2.186,-2.186,-2.186,-3.036,-3.036,-3.036,-3.036],
+          "dy": [0,0,0,0,-0.843,-0.843,-0.843,-0.843,-6.069,-6.069,-6.069,-6.069,-8.429,-8.429,-8.429,-8.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.843,-0.843,-0.843,-0.843,-6.069,-6.069,-6.069,-6.069,-8.429,-8.429,-8.429,-8.429]
+        }
+      },
+      "hair_side_L_temple": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "right": {
+          "dx": [0,0,0,0,0.33,0.33,0.33,0.33,2.376,2.376,2.376,2.376,3.3,3.3,3.3,3.3],
+          "dy": [0,0,0,0,-0.6,-0.6,-0.6,-0.6,-4.32,-4.32,-4.32,-4.32,-6,-6,-6,-6]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.336,-0.336,-0.336,-0.336,-2.419,-2.419,-2.419,-2.419,-3.36,-3.36,-3.36,-3.36]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.864,-0.864,-0.864,-0.864,-6.221,-6.221,-6.221,-6.221,-8.64,-8.64,-8.64,-8.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.357,-0.357,-0.357,-0.357,-2.571,-2.571,-2.571,-2.571,-3.571,-3.571,-3.571,-3.571]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0.304,0.304,0.304,0.304,2.186,2.186,2.186,2.186,3.036,3.036,3.036,3.036],
+          "dy": [0,0,0,0,-0.357,-0.357,-0.357,-0.357,-2.571,-2.571,-2.571,-2.571,-3.571,-3.571,-3.571,-3.571]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,-0.843,-0.843,-0.843,-0.843,-6.069,-6.069,-6.069,-6.069,-8.429,-8.429,-8.429,-8.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0.304,0.304,0.304,0.304,2.186,2.186,2.186,2.186,3.036,3.036,3.036,3.036],
+          "dy": [0,0,0,0,-0.843,-0.843,-0.843,-0.843,-6.069,-6.069,-6.069,-6.069,-8.429,-8.429,-8.429,-8.429]
+        }
+      },
+      "hair_bangs": {
+        "center": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [1,1,1,1,-0.844,-0.844,-0.844,-0.844,-7.877,-7.877,-7.877,-7.877,-5.44,-5.44,-5.44,-5.44],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [1,1,1,1,-1.156,-1.156,-1.156,-1.156,-10.123,-10.123,-10.123,-10.123,-8.56,-8.56,-8.56,-8.56],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0.156,0.156,0.156,0.156,1.123,1.123,1.123,1.123,1.56,1.56,1.56,1.56]
+        },
+        "down": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.156,-0.156,-0.156,-0.156,-1.123,-1.123,-1.123,-1.123,-1.56,-1.56,-1.56,-1.56]
+        },
+        "upLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "upRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "downLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        },
+        "downRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        }
+      },
+      "hair_bangs_wisp": {
+        "center": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.2,-0.2,-0.2,-0.2,-1.44,-1.44,-1.44,-1.44,-2,-2,-2,-2]
+        },
+        "left": {
+          "dx": [1,1,1,1,-0.688,-0.688,-0.688,-0.688,-6.754,-6.754,-6.754,-6.754,-3.88,-3.88,-3.88,-3.88],
+          "dy": [0,0,0,0,-0.2,-0.2,-0.2,-0.2,-1.44,-1.44,-1.44,-1.44,-2,-2,-2,-2]
+        },
+        "right": {
+          "dx": [1,1,1,1,-1.312,-1.312,-1.312,-1.312,-11.246,-11.246,-11.246,-11.246,-10.12,-10.12,-10.12,-10.12],
+          "dy": [0,0,0,0,-0.2,-0.2,-0.2,-0.2,-1.44,-1.44,-1.44,-1.44,-2,-2,-2,-2]
+        },
+        "up": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.044,-0.044,-0.044,-0.044,-0.317,-0.317,-0.317,-0.317,-0.44,-0.44,-0.44,-0.44]
+        },
+        "down": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.356,-0.356,-0.356,-0.356,-2.563,-2.563,-2.563,-2.563,-3.56,-3.56,-3.56,-3.56]
+        },
+        "upLeft": {
+          "dx": [1,1,1,1,-0.713,-0.713,-0.713,-0.713,-6.933,-6.933,-6.933,-6.933,-4.13,-4.13,-4.13,-4.13],
+          "dy": [0,0,0,0,-0.056,-0.056,-0.056,-0.056,-0.407,-0.407,-0.407,-0.407,-0.565,-0.565,-0.565,-0.565]
+        },
+        "upRight": {
+          "dx": [1,1,1,1,-1.287,-1.287,-1.287,-1.287,-11.067,-11.067,-11.067,-11.067,-9.87,-9.87,-9.87,-9.87],
+          "dy": [0,0,0,0,-0.056,-0.056,-0.056,-0.056,-0.407,-0.407,-0.407,-0.407,-0.565,-0.565,-0.565,-0.565]
+        },
+        "downLeft": {
+          "dx": [1,1,1,1,-0.713,-0.713,-0.713,-0.713,-6.933,-6.933,-6.933,-6.933,-4.13,-4.13,-4.13,-4.13],
+          "dy": [0,0,0,0,-0.344,-0.344,-0.344,-0.344,-2.473,-2.473,-2.473,-2.473,-3.435,-3.435,-3.435,-3.435]
+        },
+        "downRight": {
+          "dx": [1,1,1,1,-1.287,-1.287,-1.287,-1.287,-11.067,-11.067,-11.067,-11.067,-9.87,-9.87,-9.87,-9.87],
+          "dy": [0,0,0,0,-0.344,-0.344,-0.344,-0.344,-2.473,-2.473,-2.473,-2.473,-3.435,-3.435,-3.435,-3.435]
+        }
+      },
+      "hair_side_R": {
+        "center": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "left": {
+          "dx": [0,0,0,0,-1.156,-1.156,-1.156,-1.156,-1.323,-1.323,-1.323,-1.323,-8.56,-8.56,-8.56,-8.56],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "up": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.364,0.364,0.364,0.364,2.621,2.621,2.621,2.621,3.64,3.64,3.64,3.64]
+        },
+        "down": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,-0.164,-0.164,-0.164,-0.164,-1.181,-1.181,-1.181,-1.181,-1.64,-1.64,-1.64,-1.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,-1.072,-1.072,-1.072,-1.072,-0.715,-0.715,-0.715,-0.715,-7.715,-7.715,-7.715,-7.715],
+          "dy": [0,0,0,0,0.343,0.343,0.343,0.343,2.469,2.469,2.469,2.469,3.429,3.429,3.429,3.429]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.343,0.343,0.343,0.343,2.469,2.469,2.469,2.469,3.429,3.429,3.429,3.429]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,-1.072,-1.072,-1.072,-1.072,-0.715,-0.715,-0.715,-0.715,-7.715,-7.715,-7.715,-7.715],
+          "dy": [0,0,0,0,-0.143,-0.143,-0.143,-0.143,-1.029,-1.029,-1.029,-1.029,-1.429,-1.429,-1.429,-1.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,-0.143,-0.143,-0.143,-0.143,-1.029,-1.029,-1.029,-1.029,-1.429,-1.429,-1.429,-1.429]
+        }
+      },
+      "hair_side_R_wisp": {
+        "center": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.4,0.4,0.4,0.4,2.88,2.88,2.88,2.88,4,4,4,4]
+        },
+        "left": {
+          "dx": [0,0,0,0,-1.778,-1.778,-1.778,-1.778,-5.802,-5.802,-5.802,-5.802,-14.78,-14.78,-14.78,-14.78],
+          "dy": [0,0,0,0,0.4,0.4,0.4,0.4,2.88,2.88,2.88,2.88,4,4,4,4]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.4,0.4,0.4,0.4,2.88,2.88,2.88,2.88,4,4,4,4]
+        },
+        "up": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.612,0.612,0.612,0.612,4.406,4.406,4.406,4.406,6.12,6.12,6.12,6.12]
+        },
+        "down": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.188,0.188,0.188,0.188,1.354,1.354,1.354,1.354,1.88,1.88,1.88,1.88]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,-1.668,-1.668,-1.668,-1.668,-5.008,-5.008,-5.008,-5.008,-13.678,-13.678,-13.678,-13.678],
+          "dy": [0,0,0,0,0.595,0.595,0.595,0.595,4.284,4.284,4.284,4.284,5.95,5.95,5.95,5.95]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.595,0.595,0.595,0.595,4.284,4.284,4.284,4.284,5.95,5.95,5.95,5.95]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,-1.668,-1.668,-1.668,-1.668,-5.008,-5.008,-5.008,-5.008,-13.678,-13.678,-13.678,-13.678],
+          "dy": [0,0,0,0,0.205,0.205,0.205,0.205,1.476,1.476,1.476,1.476,2.05,2.05,2.05,2.05]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.4,-0.4,-0.4,-0.4,4.12,4.12,4.12,4.12,-1,-1,-1,-1],
+          "dy": [0,0,0,0,0.205,0.205,0.205,0.205,1.476,1.476,1.476,1.476,2.05,2.05,2.05,2.05]
+        }
+      },
+      "hair_side_L": {
+        "center": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "right": {
+          "dx": [0,0,0,0,1.156,1.156,1.156,1.156,11.323,11.323,11.323,11.323,11.56,11.56,11.56,11.56],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "up": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.536,-0.536,-0.536,-0.536,-3.859,-3.859,-3.859,-3.859,-5.36,-5.36,-5.36,-5.36]
+        },
+        "down": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-1.064,-1.064,-1.064,-1.064,-7.661,-7.661,-7.661,-7.661,-10.64,-10.64,-10.64,-10.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.557,-0.557,-0.557,-0.557,-4.011,-4.011,-4.011,-4.011,-5.571,-5.571,-5.571,-5.571]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,1.072,1.072,1.072,1.072,10.715,10.715,10.715,10.715,10.715,10.715,10.715,10.715],
+          "dy": [0,0,0,0,-0.557,-0.557,-0.557,-0.557,-4.011,-4.011,-4.011,-4.011,-5.571,-5.571,-5.571,-5.571]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-1.043,-1.043,-1.043,-1.043,-7.509,-7.509,-7.509,-7.509,-10.429,-10.429,-10.429,-10.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,1.072,1.072,1.072,1.072,10.715,10.715,10.715,10.715,10.715,10.715,10.715,10.715],
+          "dy": [0,0,0,0,-1.043,-1.043,-1.043,-1.043,-7.509,-7.509,-7.509,-7.509,-10.429,-10.429,-10.429,-10.429]
+        }
+      },
+      "hair_side_L_wisp": {
+        "center": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.5,-0.5,-0.5,-0.5,-3.6,-3.6,-3.6,-3.6,-5,-5,-5,-5]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.5,-0.5,-0.5,-0.5,-3.6,-3.6,-3.6,-3.6,-5,-5,-5,-5]
+        },
+        "right": {
+          "dx": [0,0,0,0,1.778,1.778,1.778,1.778,15.802,15.802,15.802,15.802,17.78,17.78,17.78,17.78],
+          "dy": [0,0,0,0,-0.5,-0.5,-0.5,-0.5,-3.6,-3.6,-3.6,-3.6,-5,-5,-5,-5]
+        },
+        "up": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.288,-0.288,-0.288,-0.288,-2.074,-2.074,-2.074,-2.074,-2.88,-2.88,-2.88,-2.88]
+        },
+        "down": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.712,-0.712,-0.712,-0.712,-5.126,-5.126,-5.126,-5.126,-7.12,-7.12,-7.12,-7.12]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.305,-0.305,-0.305,-0.305,-2.196,-2.196,-2.196,-2.196,-3.05,-3.05,-3.05,-3.05]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,1.668,1.668,1.668,1.668,15.008,15.008,15.008,15.008,16.678,16.678,16.678,16.678],
+          "dy": [0,0,0,0,-0.305,-0.305,-0.305,-0.305,-2.196,-2.196,-2.196,-2.196,-3.05,-3.05,-3.05,-3.05]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.4,0.4,0.4,0.4,5.88,5.88,5.88,5.88,4,4,4,4],
+          "dy": [0,0,0,0,-0.695,-0.695,-0.695,-0.695,-5.004,-5.004,-5.004,-5.004,-6.95,-6.95,-6.95,-6.95]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,1.668,1.668,1.668,1.668,15.008,15.008,15.008,15.008,16.678,16.678,16.678,16.678],
+          "dy": [0,0,0,0,-0.695,-0.695,-0.695,-0.695,-5.004,-5.004,-5.004,-5.004,-6.95,-6.95,-6.95,-6.95]
+        }
+      },
+      "headphones": {
+        "center": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "left": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "right": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "up": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "down": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [6,6,6,6,4,4,4,4,0,0,0,0,0,0,0,0],
+          "dy": [15,7.333,-0.333,-8,15,7.667,0.333,-7,-4,-4,-4,-4,0,0,0,0]
+        }
+      },
+      "face_base": {
+        "center": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0.476,-1.092,-1.092,0.476,0.2856,-0.6552,-0.6552,0.2856,-16.0752,36.8784,36.8784,-16.0752,14.2664,-32.7288,-32.7288,14.2664],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      },
+      "hair_bangs_screen_left": {
+        "center": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [1,1,1,1,-0.844,-0.844,-0.844,-0.844,-7.877,-7.877,-7.877,-7.877,-5.44,-5.44,-5.44,-5.44],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [1,1,1,1,-1.156,-1.156,-1.156,-1.156,-10.123,-10.123,-10.123,-10.123,-8.56,-8.56,-8.56,-8.56],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0.156,0.156,0.156,0.156,1.123,1.123,1.123,1.123,1.56,1.56,1.56,1.56]
+        },
+        "down": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.156,-0.156,-0.156,-0.156,-1.123,-1.123,-1.123,-1.123,-1.56,-1.56,-1.56,-1.56]
+        },
+        "upLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "upRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "downLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        },
+        "downRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        }
+      },
+      "hair_bangs_screen_right": {
+        "center": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [1,1,1,1,-0.844,-0.844,-0.844,-0.844,-7.877,-7.877,-7.877,-7.877,-5.44,-5.44,-5.44,-5.44],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [1,1,1,1,-1.156,-1.156,-1.156,-1.156,-10.123,-10.123,-10.123,-10.123,-8.56,-8.56,-8.56,-8.56],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,0.156,0.156,0.156,0.156,1.123,1.123,1.123,1.123,1.56,1.56,1.56,1.56]
+        },
+        "down": {
+          "dx": [1,1,1,1,-1,-1,-1,-1,-9,-9,-9,-9,-7,-7,-7,-7],
+          "dy": [0,0,0,0,-0.156,-0.156,-0.156,-0.156,-1.123,-1.123,-1.123,-1.123,-1.56,-1.56,-1.56,-1.56]
+        },
+        "upLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "upRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,0.144,0.144,0.144,0.144,1.033,1.033,1.033,1.033,1.435,1.435,1.435,1.435]
+        },
+        "downLeft": {
+          "dx": [1,1,1,1,-0.856,-0.856,-0.856,-0.856,-7.967,-7.967,-7.967,-7.967,-5.565,-5.565,-5.565,-5.565],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        },
+        "downRight": {
+          "dx": [1,1,1,1,-1.144,-1.144,-1.144,-1.144,-10.033,-10.033,-10.033,-10.033,-8.435,-8.435,-8.435,-8.435],
+          "dy": [0,0,0,0,-0.144,-0.144,-0.144,-0.144,-1.033,-1.033,-1.033,-1.033,-1.435,-1.435,-1.435,-1.435]
+        }
+      },
+      "hair_side_R_pink_tip": {
+        "center": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "left": {
+          "dx": [0,0,0,0,-1.156,-1.156,-1.156,-1.156,-1.323,-1.323,-1.323,-1.323,-8.56,-8.56,-8.56,-8.56],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "right": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.1,0.1,0.1,0.1,0.72,0.72,0.72,0.72,1,1,1,1]
+        },
+        "up": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.364,0.364,0.364,0.364,2.621,2.621,2.621,2.621,3.64,3.64,3.64,3.64]
+        },
+        "down": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,-0.164,-0.164,-0.164,-0.164,-1.181,-1.181,-1.181,-1.181,-1.64,-1.64,-1.64,-1.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,-1.072,-1.072,-1.072,-1.072,-0.715,-0.715,-0.715,-0.715,-7.715,-7.715,-7.715,-7.715],
+          "dy": [0,0,0,0,0.343,0.343,0.343,0.343,2.469,2.469,2.469,2.469,3.429,3.429,3.429,3.429]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,0.343,0.343,0.343,0.343,2.469,2.469,2.469,2.469,3.429,3.429,3.429,3.429]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,-1.072,-1.072,-1.072,-1.072,-0.715,-0.715,-0.715,-0.715,-7.715,-7.715,-7.715,-7.715],
+          "dy": [0,0,0,0,-0.143,-0.143,-0.143,-0.143,-1.029,-1.029,-1.029,-1.029,-1.429,-1.429,-1.429,-1.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,-0.1,-0.1,-0.1,-0.1,6.28,6.28,6.28,6.28,2,2,2,2],
+          "dy": [0,0,0,0,-0.143,-0.143,-0.143,-0.143,-1.029,-1.029,-1.029,-1.029,-1.429,-1.429,-1.429,-1.429]
+        }
+      },
+      "hair_side_L_pink_tip": {
+        "center": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "left": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "right": {
+          "dx": [0,0,0,0,1.156,1.156,1.156,1.156,11.323,11.323,11.323,11.323,11.56,11.56,11.56,11.56],
+          "dy": [0,0,0,0,-0.8,-0.8,-0.8,-0.8,-5.76,-5.76,-5.76,-5.76,-8,-8,-8,-8]
+        },
+        "up": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.536,-0.536,-0.536,-0.536,-3.859,-3.859,-3.859,-3.859,-5.36,-5.36,-5.36,-5.36]
+        },
+        "down": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-1.064,-1.064,-1.064,-1.064,-7.661,-7.661,-7.661,-7.661,-10.64,-10.64,-10.64,-10.64]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-0.557,-0.557,-0.557,-0.557,-4.011,-4.011,-4.011,-4.011,-5.571,-5.571,-5.571,-5.571]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,1.072,1.072,1.072,1.072,10.715,10.715,10.715,10.715,10.715,10.715,10.715,10.715],
+          "dy": [0,0,0,0,-0.557,-0.557,-0.557,-0.557,-4.011,-4.011,-4.011,-4.011,-5.571,-5.571,-5.571,-5.571]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0.1,0.1,0.1,0.1,3.72,3.72,3.72,3.72,1,1,1,1],
+          "dy": [0,0,0,0,-1.043,-1.043,-1.043,-1.043,-7.509,-7.509,-7.509,-7.509,-10.429,-10.429,-10.429,-10.429]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,1.072,1.072,1.072,1.072,10.715,10.715,10.715,10.715,10.715,10.715,10.715,10.715],
+          "dy": [0,0,0,0,-1.043,-1.043,-1.043,-1.043,-7.509,-7.509,-7.509,-7.509,-10.429,-10.429,-10.429,-10.429]
+        }
+      }
+    }
+  },
+  "expressionAxes": {
+    "openMouth": 0,
+    "closedMouth": 0
+  }
+}

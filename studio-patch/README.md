@@ -2,6 +2,32 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.19 与 1.18 对比 / Comparing 1.19 and 1.18
+
+[累计补丁 / Cumulative patch](huanguang-1.19.patch) · [图层检查 / Layer checks](../logs/README.md)
+
+用所提供的干净源码包单独应用 1.19 补丁。正视版在物理计算前回中，转头版保留方向输入。手套和袖子的新图层跟随同一碰撞修正。  
+Apply only this patch to a fresh extraction of the supplied langcore-source_2.zip. The front rig uses webcam centering before physics. The turning rig retains direction input. The split glove and sleeve meshes share the wrist clearance correction.
+
+```sh
+git apply --check /path/to/huanguang-1.19.patch
+git apply /path/to/huanguang-1.19.patch
+npm ci
+npm test
+npm run build
+```
+
+在幻光仓库根目录运行以下命令可重建图层并复查。审计命令的参数是未打补丁的 Studio 源码目录。  
+In the Huanguang repository root, rebuild the layers and check against the supplied stock Studio renderer. Use Node 24, Python 3.10+ with Pillow and an installed Chromium browser. Set CHROME_BIN to its executable if using a custom install.
+
+```sh
+npm install --no-save sharp@0.35.6 esbuild playwright
+npx playwright install chromium
+node tools/build-rig.mjs
+python preflight.py
+node tools/audit.mjs /path/to/unmodified/langcore-live2d-studio
+```
+
 ## 1.18 与 1.17 对比 / Comparing 1.18 and 1.17
 
 2026-12-16 · [累计补丁 / Cumulative patch](huanguang-1.18.patch) · [测试记录 / Checks](../logs/README.md)

@@ -1,0 +1,78 @@
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.19.
+import {parseRigManifest} from './src/characters/parseRig'
+import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
+import {createDefaultParams} from './src/types/live2d'
+import {sampleGridInto} from './src/engine/gripBinding'
+import {classifyPartRole,PartRole} from './src/engine/partRole'
+import {parseDeclarativePluginManifest} from './src/plugins/declarativePlugins'
+import {evaluateAgentKeyframes} from './src/engine/agentTimeline'
+async function run(){
+const r=new Live2DWebGLRenderer(document.querySelector('canvas')), get=async u=>(await fetch(u)).json()
+const b=location.search.includes('turn')?'motion.':'',pack=await get(b+'pack.json'),raw=await get(pack.rig)
+const rig=parseRigManifest(raw,pack.id,{maxParts:128,maxCanvasDim:4096})
+await r.loadRig(rig,pack.render)
+const plugin=parseDeclarativePluginManifest(await get('../../plugins/camera.json'),{repo:{spec:'camera'},pluginId:'huanguang-camera',entryPath:'plugins/camera.json',pluginDir:'plugins',assetBaseUrl:''})
+const def=createDefaultParams()
+if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
+if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
+if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
+const direct=plugin.motions.find(m=>m.id==='direct')
+for(let k=0;k<2640;k++){
+ const p=evaluateAgentKeyframes(direct.keyframes,k/120)
+ if(p.ParamEyeLOpen!==p.ParamEyeROpen || 'ParamMouthOpenY' in p)throw Error('Face channels')
+ for(const id of ['AngleX','AngleY','AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ','EyeBallX','EyeBallY','MouthX'])
+  if(p['Param'+id]!==0)throw Error('Off center '+id)
+}
+function point(id,xy){let pt=new Float32Array(2);sampleGridInto(r.partMap.get(id).grid,...xy,pt);return [...pt]}
+const ref={},stats={}
+const poses=[[0,.25,0,0],[.95,.45,0,0],[.34,1,0,0],[.45,.15,.45,.92],[.65,.85,0,0],[.82,.05,.95,.48],[.13,0,0,0],[.21,.2,0,0]]
+performance.now=()=>1000
+window.draw=(i)=>{
+ const [op,f,fu,pu]=poses[i]||[.05,.2,0,0]
+ let p={...def,ParamMouthOpenY:op,ParamMouthForm:f,ParamMouthFunnel:fu,ParamMouthPucker:pu,ParamCheek:.17}
+ if(i===8||i===9||i===12||i===13){
+ const [x,y,z]=[[22.4,17.6,.2],[21,16.6,-2.2],[26.9,19.2,13.8],[-3.7,18.3,-23.1]][[8,9,12,13].indexOf(i)]
+ Object.assign(p,{ParamAngleX:x,ParamAngleY:y,ParamAngleZ:z,ParamBodyAngleX:x*.36,ParamBodyAngleY:y*.22,ParamBodyAngleZ:z*.4,ParamEyeBallX:-.6,ParamEyeBallY:-.25,ParamEyeLOpen:.74,ParamEyeROpen:.65})
+ }
+ if(i===10)Object.assign(p,{ParamAngleX:-29,ParamAngleY:18,ParamArmL:.7,ParamArmR:-.4,ParamEyeStarry:1,ParamEyeBallX:1,ParamHairSide1:.6,ParamHairSide2:-.4,ParamHairFront:.55,ParamHairBack1:.25,ParamHairBack2:-.41,ParamBustY:.55,ParamCheek:.7,ParamSkirtSway:.3,ParamRibbonSway:-.45,ParamBreath:.78})
+ if(i===11)Object.assign(p,{ParamEyeLOpen:0,ParamEyeROpen:0,ParamEyeLSmile:1,ParamEyeRSmile:1,ParamAngleX:24,ParamAngleY:-20,ParamArmL:-.6,ParamArmR:.9,ParamCheek:1,ParamBodyAngleZ:-2,ParamBodyPosX:.27})
+ if(i===14)Object.assign(p,{ParamAngleX:20,ParamAngleY:17,ParamAngleZ:22,ParamMouthOpenY:.44},evaluateAgentKeyframes(plugin.motions.find(m=>m.id==='direct').keyframes,.3))
+ const full=(i>=10&&i<=13)||i>=15
+ const opts={zoom:full?.96:3.7,panY:full?0:-2.81,panX:0,backgroundStyle:'transparent',head9AxisEnabled:true,showMeshWireframe:false,showBounds:false,showPivots:false}
+ if(i>=15){
+  Object.assign(p,{ParamMouthOpenY:i===15?0:.92,ParamMouthFunnel:i===17?.95:0,ParamCheek:.9,ParamEyeStarry:i===18?1:0})
+  if(i===19)Object.assign(p,{ParamEyeLOpen:0,ParamEyeROpen:0,ParamEyeLSmile:1,ParamEyeRSmile:1})
+
+  const gl=r.gl
+  const buffer=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4)
+  const snap=()=>{r.render(p,opts);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,buffer);return buffer}
+  const base=snap().slice(), deltas={}
+  if(snap().some((v,i)=>v!==base[i]))throw Error('Unstable control render '+i)
+  for(const m of r.parts){
+   const id=m.meta.id
+   if(!m.meta.visible)continue
+   let t=id.startsWith('mouth_pout')?17:id.startsWith('mouth_')&&!id.startsWith('mouth_closed')?16:id.endsWith('_starry')?18:id.startsWith('eye_')&&id.endsWith('_closed')?19:15
+   if(i!==t)continue
+   m.meta.visible=false
+   const change=snap()
+   let n=0
+   for(let k=0;k<change.length;k+=4)if(Math.abs(change[k+3]-base[k+3])+Math.abs(change[k+2]-base[k+2])+Math.abs(change[k+1]-base[k+1])+Math.abs(change[k]-base[k])>3)n++
+   m.meta.visible=true
+   deltas[id]=n
+  }
+  return {deltas,image:null}
+ }
+ r.render(p,opts)
+ for(const m of r.parts){
+  const id=m.meta.id
+  if(!m.meta.visible)continue
+  const g=m.deformedPositions
+  if(!ref[id])ref[id]=g.slice()
+  const q=stats[id]??={role:Object.keys(PartRole).find(k=>PartRole[k]===m.role),vertices:g.length/2,shift:0,lo:1,hi:0}
+  for(let j=0;j<g.length;j+=2)q.shift=Math.max(q.shift,Math.hypot(g[j]-ref[id][j],g[j+1]-ref[id][j+1]))
+  q.lo=Math.min(q.lo,m.liveOpacity);q.hi=Math.max(q.hi,m.liveOpacity)
+ }
+ const eye=['R','L'].map(s=>point('eye_'+s+'_iris',raw['eye'+s+'Center']))
+ return {eye,neck:r.fLiveNeckBaseX,count:r.parts.length,stats:i===14?stats:null,image:null}
+}}
+run().catch(e=>console.error(e.stack))

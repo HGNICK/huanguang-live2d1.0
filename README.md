@@ -6,28 +6,43 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-[打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [10 秒预览 / 10-second preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/locks.mp4) · [绑定 / Rig](characters/huanguang/rig.json)
+[打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [历史预览 / Earlier preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/locks.mp4) · [绑定 / Rig](characters/huanguang/rig.json)
 
-[历史站姿 / Earlier stance](logs/stance.jpg) · [正面动作 / Front-facing motion](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/upright.mp4)
+[历史站姿 / Earlier stance](logs/stance.jpg) · [历史正面动作 / Earlier front-facing motion](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/upright.mp4)
 
-![历史版本幻光转头测试 / Huanguang head turns](logs/locks.jpg)
+[历史版本幻光转头测试 / Huanguang head turns](logs/locks.jpg)
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.18.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.19.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
-| 总部件 / Parts | 47 | 49 |
-| 头发 / Hair sections | 5 | 12 |
+| 总部件 / Parts | 47 | 118 |
+| 头发 / Hair sections | 5 | 16 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 内外四束 / Four inner and outer locks |
-| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 两片刘海、六片侧发 / Two fringe sections and six side locks |
-| 显式绑定 / Explicit grip bindings | 0 | 24 |
+| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 四片刘海、八片侧发 / Four fringe sections and eight side locks |
+| 显式绑定 / Explicit grip bindings | 0 | 58 |
 | 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组与逐束调整 / Group and per-lock adjustments |
 
 对比基于提供的源码包 `langcore-source_2.zip`，内含 Studio 1.0.0 和模型 `3.0.0-commercial-nb3-full`。语核酱的呆毛有单独的弹簧。幻光的发束共用前、侧、后三组弹簧，同组发束的摆幅可以不同。  
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 ## 幻光版本对比 / Huanguang version comparison
+
+### 1.19.0 · 正视与转头对比 / Front vs. Motion
+
+[正视近景 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [转头 / Motion](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-motion&mode=manual&zoom=1.85&panY=-0.85) · [正视绑定 / Rig](characters/huanguang/rig.json) · [正视检查表 / Front audit](logs/layers-1.19-front.csv) · [转头检查表 / Motion audit](logs/layers-1.19-turn.csv) · [源码补丁 / Source patch](studio-patch/huanguang-1.19.patch)
+
+**正视版直接限制偏航、俯仰引起的五官偏移和视线移动。** 网站仍会传入侧倾和身体位移。要固定身体和头部并跟随真人眨眼，请在「自定义配件 → GitHub 仓库 → 幻光面捕」选择「正面面捕」。如果真人眨眼识别不对称，可改选「正视镜头 · 同步眨眼」，它会接管眨眼节奏。耳机继续隐藏。  
+**Front reduces yaw and pitch drift and centers the gaze in the rig.** On the public site, select Custom Accessories → GitHub Repo → Huanguang camera → Front portrait to suppress roll and translation with live blinks. For uneven tracking, Front · paired blink uses timed blinks. Select a preset again after reloading. Motion retains nine-way turns. The headset stays off.
+
+![闭口、A、I、U、E、O / Rest and vowel tests](logs/mouth-1.19.jpg)
+
+每个版本各有 118 个网格。耳机关闭，另外 117 层各自使用独立 ID。58 层使用跟随点。手套、手指、袖口、鞋舌、鞋带、袜边、刘海和侧发等共享相应的关节或弹簧，保留独立的显隐控制。  
+Each rig has 118 meshes. The 117 enabled parts include separate mesh regions for finger groups, cuffs, laces, stocking bands, jacket trim, hair and eye detail. Related pieces share motion drivers and have independent visibility controls.
+
+新口型采用 RouteK 的 gemini-nano-banana-3 生成的[口型素材](characters/huanguang/source/mouth-sprites.png)。十层分别用于唇线与两侧嘴角、口腔与唇缘、上齿、内舌以及圆唇的口腔、牙齿和舌头。  
+The ten mouth meshes use an original RouteK sprite sheet. Open-mouth and rounded-mouth details clip to their respective cavities. Only the written design prompt went to the image service.
 
 ### 1.18.0 · 正视镜头与自由面捕对比 / Direct gaze vs. free tracking
 
@@ -127,6 +142,6 @@ The supplied stock renderer ran the demo equations at 60 simulation steps per se
 
 **本地检查 / Local checks**  
 安装 Pillow 后运行 `python preflight.py` 检查绑定。另行导出 Cubism 模型后运行 `python preflight.py "path/to/export"`。当前角色包不能直接在 VTS 中加载。  
-With Pillow installed, run `python preflight.py` for the LangCore rig. The 49 parts use 46 textures. Each temple shares a side lock texture and both cheeks use one falloff map. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
+With Pillow installed, run `python preflight.py` for the LangCore rig. Each rig uses 117 textures across 118 parts. The cheeks share a falloff map. Check for double contours when turning. For [VTube Studio](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models), create and export a Cubism rig separately. Pass its directory to the script to check references and physics. Then test tracking calibration, asymmetric blinks, mouth closure, elbow limits and physics recovery in VTS. File checks cannot validate parameter mappings or playback.
 
 <!-- Future personal changes must build on the supplied langcore-source_2.zip source and preserve every reference.  后续更新保留首行双语对比及来源链接，更新记录仅收录幻光自己的迭代。 Keep the bilingual comparison and both source links first. Release notes cover Huanguang changes only. -->

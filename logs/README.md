@@ -8,6 +8,31 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.19.0 · 正视与转头对比 / Front vs. Motion
+
+[正视近景 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [转头 / Motion](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-motion&mode=manual&zoom=1.85&panY=-0.85) · [正视绑定 / Rig](../characters/huanguang/rig.json) · [正视检查表 / Front audit](layers-1.19-front.csv) · [转头检查表 / Motion audit](layers-1.19-turn.csv) · [源码补丁 / Source patch](../studio-patch/huanguang-1.19.patch)
+
+**正视版直接限制偏航、俯仰引起的五官偏移和视线移动。** 网站仍会传入侧倾和身体位移。要固定身体和头部并跟随真人眨眼，请在「自定义配件 → GitHub 仓库 → 幻光面捕」选择「正面面捕」。如果真人眨眼识别不对称，可改选「正视镜头 · 同步眨眼」，它会接管眨眼节奏。耳机继续隐藏。  
+**Front reduces yaw and pitch drift and centers the gaze in the rig.** On the public site, select Custom Accessories → GitHub Repo → Huanguang camera → Front portrait to suppress roll and translation with live blinks. For uneven tracking, Front · paired blink uses timed blinks. Select a preset again after reloading. Motion retains nine-way turns. The headset stays off.
+
+![闭口、A、I、U、E、O / Rest and vowel tests](mouth-1.19.jpg)
+
+每个版本各有 118 个网格。耳机关闭，另外 117 层各自使用独立 ID。58 层使用跟随点。手套、手指、袖口、鞋舌、鞋带、袜边、刘海和侧发等共享相应的关节或弹簧，保留独立的显隐控制。  
+Each rig has 118 meshes. The 117 enabled parts include separate mesh regions for finger groups, cuffs, laces, stocking bands, jacket trim, hair and eye detail. Related pieces share motion drivers and have independent visibility controls.
+
+新口型采用 RouteK 的 gemini-nano-banana-3 生成的[口型素材](../characters/huanguang/source/mouth-sprites.png)。十层分别用于唇线与两侧嘴角、口腔与唇缘、上齿、内舌以及圆唇的口腔、牙齿和舌头。  
+The ten mouth meshes use an original RouteK sprite sheet. Open-mouth and rounded-mouth details clip to their respective cavities. Only the written design prompt went to the image service.
+
+**2026-12-16 · 渲染检查 / Render checks**
+
+![上排转头，下排正视 / Motion above and Front below](pose-1.19.jpg)
+
+测试使用所提供源码的原版 WebGL 渲染器。三组头部角度取自 11.07、35.93、3.71 秒附近的面捕读数，其余输入为模拟值。图中没有开启姿势预设。  
+The local WebGL test used the unmodified supplied renderer and synthetic poses. At yaw 22.4°, pitch 17.6° and roll 0.2°, the Front iris midpoint was about 0.20 model units from the moving neck axis. At larger roll angles the head still tilts in the hosted app unless a leveling preset is enabled.
+
+检查表记录每层的渲染角色、顶点数、相对首帧的最大顶点位移、透明度范围、单独关闭时变化的像素数、遮罩和跟随点。每个部件在对应表情下分别关闭，480 × 480 帧内 RGBA 差值绝对值总和大于 3 的像素计入。  
+The audit uses a fixed animation clock and a second identical control render. Each enabled layer must have nonzero vertex travel, positive opacity in some pose, and at least one changed pixel when individually hidden. Counts depend on framing and GPU. They measure the effect of visibility, including any dependent masks. The tests do not measure tracking accuracy with a live webcam. The patched Studio build passed 458 tests with three skipped.
+
 ### 1.18.0 · 正视镜头与自由面捕对比 / Direct gaze vs. free tracking
 
 [在线正面近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=1.85&panY=-0.85) · [预设 / Presets](../plugins/camera.json) · [源码补丁 / Source patch](../studio-patch/huanguang-1.18.patch)

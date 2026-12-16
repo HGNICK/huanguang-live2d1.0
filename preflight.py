@@ -18,13 +18,13 @@ def asset(base, name):
     require(path.is_relative_to(base.resolve()) and path.is_file(), name)
     return path
 
-def inspect_pack(root):
-    entry = next(c for c in read(root/'langcore.json')['characters'] if c['id']=='huanguang')
+def inspect_pack(root, character):
+    entry = next(c for c in read(root/'langcore.json')['characters'] if c['id']==character)
     pack = asset(root, entry['pack'])
     rig = read(asset(pack.parent, read(pack)['rig']))
     parts = rig['parts']
     ids = {p['id'] for p in parts}
-    require(len(ids)==len(parts)==49, 'Unexpected part count or duplicate ID')
+    require(len(ids)==len(parts) and 100<=len(parts)<=128, 'Unexpected part count or duplicate ID')
     require(len({p['zIndex'] for p in parts})==len(parts), 'Ambiguous draw order')
     by_id = {p['id']:p for p in parts}
     require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
@@ -58,6 +58,15 @@ def inspect_pack(root):
         require(cheek['clipBy']=='face_base' and
                 by_id['face_base']['zIndex'] < cheek['zIndex'] < by_id[eye+'_sclera']['zIndex'],
                 'Cheeks must sit between skin and eyes')
+    require(len([p for p in parts if p['visible'] and p['opacity']>0])>=100, 'Too few enabled parts')
+    require(len({p['src'] for p in parts if p['visible']})>=100, 'Too few distinct layer textures')
+    require(len([p for p in parts if p['id'].startswith('mouth_')])==10,'Missing mouth layers')
+    for p in parts:
+        if 'clipBy' in p:
+            mask = by_id[p['clipBy']]
+            require(mask['visible'] and mask['zIndex'] < p['zIndex'], 'Invalid mask '+p['id'])
+    if character=='huanguang':
+        require(rig['head9Axis']['parallaxScale']==0 and not any(read(pack)['render']['eyeGaze'].values()), 'Front view')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
@@ -71,7 +80,7 @@ def inspect_pack(root):
         b = p['bounds']
         with Image.open(asset(pack.parent,p['src'])) as im:
             box = im.convert('RGBA').getchannel('A').getbbox()
-            require(box, p['id'])
+            require(box and im.convert('RGBA').getchannel('A').getextrema()[1]>32, p['id'])
             for i,axis,size,limit in [(0,'x','w','canvasWidth'),(1,'y','h','canvasHeight')]:
                 scale = b[size]/im.size[i]
                 require(0 <= b[axis]+scale*box[i] < b[axis]+scale*box[i+2] <= rig[limit], p['id'])
@@ -102,6 +111,7 @@ def inspect_export(root):
         print(model,'references checked. VTS playback still required.')
 
 if __name__=='__main__':
-    inspect_pack(Path(__file__).resolve().parent)
+    for character in ('huanguang','huanguang-motion'):
+        inspect_pack(Path(__file__).resolve().parent,character)
     if len(sys.argv)>1:
         inspect_export(Path(sys.argv[1]))
