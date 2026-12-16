@@ -8,13 +8,13 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [打开幻光 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [10 秒预览 / 10-second preview](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/locks.mp4) · [绑定 / Rig](characters/huanguang/rig.json)
 
-[最新站姿 / Current stance](logs/stance.jpg) · [正面动作 / Front-facing motion](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/upright.mp4)
+[历史站姿 / Earlier stance](logs/stance.jpg) · [正面动作 / Front-facing motion](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/upright.mp4)
 
 ![历史版本幻光转头测试 / Huanguang head turns](logs/locks.jpg)
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.13.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.14.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 47 |
@@ -29,6 +29,20 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.14.0 · 正面与九轴对比 / Front view and nine head poses
+
+[正面检查 / Neutral](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=0.96) · [动态演示 / Demo](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=demo&zoom=0.96) · [九轴对比 / Nine poses](logs/nine-axis-1.14.jpg) · [源码补丁 / Source patch](studio-patch/huanguang-1.14.patch)
+
+![左起为旧版、1.14 标准版、1.14 补丁版 / From left, previous rig, stock 1.14 and patched 1.14](logs/front-1.14.jpg)
+
+**幻光角色包 / Huanguang rig**  
+调整双眼在眼白内的位置，同步眼睑、星星眼、眉毛和嘴形。收小斜向转头时的网格偏移，调整上身与腰带位置，降低胸部、衣摆和抽绳的摆幅。  
+Adjusted iris placement within both eyes, matched the eyelids and star overlays, and realigned the brows and mouth. Reduced diagonal head deformation, shifted the torso and waist ties toward the centerline and reduced bust, jacket and drawstring movement.
+
+**幻光源码补丁 / Huanguang Studio patch**  
+在线版使用角色包参数。自定义弹簧、视线回中与躯干锁定需应用补丁。演示模式会主动改变视线与身体角度，请用手动模式检查正面。  
+The hosted site loads the rig. The new springs, linked gaze return and upright torso require the patch. Demo deliberately drives gaze and body angles. Use Manual to inspect the resting pose.
+
 ### 发束调整前后对比 / Hair motion comparison
 
 保留分束与鬓角固定点，减小碎发与主发束之间的摆幅差。  
@@ -36,7 +50,7 @@ Reduced the difference in motion scales between bangs and wisps from 0.43 to 0.1
 
 [完整更新与测试记录 / Full update history and checks](logs/README.md) · [源码补丁 / Studio patches](studio-patch/README.md)
 
-### 在线版与 VTube Studio 对比 / Hosted Studio vs. VTube Studio
+### 1.13.0 · 在线版与 VTube Studio 对比 / Hosted Studio vs. VTube Studio
 
 [在线演示 / Launch demo](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=demo&zoom=0.96) · [7 秒录像 / 7-second render](https://raw.githubusercontent.com/HGNICK/huanguang-live2d1.0/main/logs/showcase.mp4) · [极限姿势 / Stress poses](logs/stress.jpg)
 

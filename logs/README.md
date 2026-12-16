@@ -8,6 +8,24 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 幻光版本对比 / Huanguang version comparison
 
+### 1.14.0 · 正面与九轴对比 / Front view and nine head poses
+
+[正面检查 / Neutral](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=manual&zoom=0.96) · [动态演示 / Demo](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&mode=demo&zoom=0.96) · [九轴对比 / Nine poses](nine-axis-1.14.jpg) · [源码补丁 / Source patch](../studio-patch/huanguang-1.14.patch)
+
+![左起为旧版、1.14 标准版、1.14 补丁版 / From left, previous rig, stock 1.14 and patched 1.14](front-1.14.jpg)
+
+**幻光角色包 / Huanguang rig**  
+调整双眼在眼白内的位置，同步眼睑、星星眼、眉毛和嘴形。收小斜向转头时的网格偏移，调整上身与腰带位置，降低胸部、衣摆和抽绳的摆幅。  
+Adjusted iris placement within both eyes, matched the eyelids and star overlays, and realigned the brows and mouth. Reduced diagonal head deformation, shifted the torso and waist ties toward the centerline and reduced bust, jacket and drawstring movement.
+
+**幻光源码补丁 / Huanguang Studio patch**  
+在线版使用角色包参数。自定义弹簧、视线回中与躯干锁定需应用补丁。演示模式会主动改变视线与身体角度，请用手动模式检查正面。  
+The hosted site loads the rig. The new springs, linked gaze return and upright torso require the patch. Demo deliberately drives gaze and body angles. Use Manual to inspect the resting pose.
+
+**2026-12-16 · 验证 / Verification**  
+使用所提供的原版 Studio 源码渲染九个姿势，双眼虹膜锚点最大高度差由 0.668 降至 0.333 个模型像素。补丁版在反向后恢复中立输入 1.55 秒，虹膜锚点与起点一致。图片为源码渲染。  
+The supplied stock renderer sampled yaw and pitch at −30°, 0° and +30° with zero roll. The largest vertical difference between iris pivots fell from 0.668 to 0.333 model pixels. The patched renderer returned both iris pivots to their starting coordinates after a reversal and 1.55 s at neutral. The images are source renders. The test suite passed 448 tests and skipped three. Live tracking and Cubism playback remain separate checks.
+
 ### 发束调整前后对比 / Hair motion comparison
 
 保留分束与鬓角固定点，减小碎发与主发束之间的摆幅差。  

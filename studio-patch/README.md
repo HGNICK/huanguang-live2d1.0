@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 1.14 与 1.13 对比 / Comparing 1.14 and 1.13
+
+2026-12-16 · [完整源码差异 / Full patch](huanguang-1.14.patch) · [检查记录 / Checks](../logs/README.md)
+
+在用户提供的原始源码目录内单独应用 1.14 补丁，加载幻光 1.14.0。保留躯干直立，恢复头部左右、上下转动。眼睛共用视线，回中时消除残余晃动。  
+Apply only this patch to a clean extraction of the supplied langcore-source_2.zip. Load Huanguang 1.14.0. The torso stays upright while head yaw and pitch follow input. Both eyes share gaze and settle within a 0.035 dead zone. The 1.14 solver uses separate critically damped responses for the head, gaze, breathing, bust, hair, cloth and ties.
+
+```sh
+git apply --check /path/to/huanguang-1.14.patch
+git apply /path/to/huanguang-1.14.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 1.13 与 1.12 对比 / Comparing 1.13 and 1.12
 
 2026-12-15 · [完整源码差异 / Full patch](huanguang-1.13.patch) · [AGPL-3.0-only](AGPL-3.0.txt)
