@@ -41,19 +41,15 @@ def inspect_pack(root, character):
     for pose in poses.values():
         require(len(pose['dx']) == len(pose['dy']) == 16, 'Invalid face grid')
     camera = read(asset(root, 'plugins/camera.json'))
-    direct = next(m for m in camera['motions'] if m['id'] == 'direct')
-    require(direct['loop'], 'Front view must loop')
-    frames = direct['keyframes']
+    require([m['id'] for m in camera['motions']]==['front'], 'Expected one camera control')
+    follow = camera['motions'][0]
+    require(follow['loop'], 'Front follow must loop')
+    frames = follow['keyframes']
+    locks = {'Param'+k for k in ('AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ',
+             'BodyPosX','BodyPosY','BodyPosZ','EyeBallDiffX','EyeBallDiffY','MouthX')}
+    require(len(frames)>=2 and frames[0]['t']==0 and frames[-1]['t']>0, 'Camera loop duration')
     for frame in frames:
-        params = frame['params']
-        require(params['ParamEyeLOpen'] == params['ParamEyeROpen'], 'Unpaired blink')
-        require(not {'ParamMouthOpenY','ParamMouthForm'} & params.keys(), 'Speech locked')
-        for name in ('AngleX','AngleY','AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ',
-                     'BodyPosX','BodyPosY','BodyPosZ','EyeBallX','EyeBallY','EyeBallDiffX','EyeBallDiffY','MouthX'):
-            key = 'Param'+name
-            require(params.get(key, 0) == 0, key+' off center')
-            require(key in frames[0]['params'] and key in frames[-1]['params'], key+' missing')
-    require(frames[0]['params'] == frames[-1]['params'], 'Front view discontinuity')
+        require(frame['params']==dict.fromkeys(locks,0),'Unexpected locks or missing stabilization')
     for side in ('R','L'):
         eye = 'eye_'+side
         for key in ('_iris','_starry'):
@@ -71,8 +67,13 @@ def inspect_pack(root, character):
         if 'clipBy' in p:
             mask = by_id[p['clipBy']]
             require(mask['visible'] and mask['zIndex'] < p['zIndex'], 'Invalid mask '+p['id'])
-    if character=='huanguang':
-        require(rig['head9Axis']['parallaxScale']==0 and not any(read(pack)['render']['eyeGaze'].values()), 'Front view')
+    gaze = read(pack)['render']['eyeGaze']
+    require(rig['head9Axis']['parallaxScale']==0, 'Extra head parallax')
+    for direction, limit in [('X',2),('Y',1.25)]:
+        values = {v for k,v in gaze.items() if k.endswith(direction)}
+        require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
+    require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
+    require(rig['version']=='1.21.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
@@ -117,7 +118,9 @@ def inspect_export(root):
         print(model,'references checked. VTS playback still required.')
 
 if __name__=='__main__':
-    for character in ('huanguang','huanguang-motion'):
-        inspect_pack(Path(__file__).resolve().parent,character)
+    root = Path(__file__).resolve().parent
+    require(read(root/'langcore.json')['characters']==[{'id':'huanguang','pack':'characters/huanguang/pack.json'}],
+            'Only the front rig should be selectable')
+    inspect_pack(root,'huanguang')
     if len(sys.argv)>1:
         inspect_export(Path(sys.argv[1]))

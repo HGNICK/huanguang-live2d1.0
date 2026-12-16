@@ -1,4 +1,4 @@
-// Huanguang 1.20 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.21 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
@@ -137,9 +137,8 @@ for(const p of rig.parts){
 }
 rig.parts=parts
 await align(rig)
-rig.version='1.20.0'
+rig.version='1.21.0'
 rig.expressionAxes={openMouth:0,closedMouth:0}
-write('motion.rig.json',rig)
 rig.faceTurn={chinHeight:1.01}
 rig.head9Axis.parallaxScale=0
 for(const section of ['groups','parts'])for(const g of Object.values(rig.head9Axis[section])){
@@ -147,8 +146,15 @@ for(const section of ['groups','parts'])for(const g of Object.values(rig.head9Ax
   if(pose==='bounds')continue
   g[pose]=structuredClone(g.center)
   if(section==='groups'){
-   const x=/left/i.test(pose)?1:/right/i.test(pose)?-1:0
-   g[pose].dx=g[pose].dx.map(d=>+(d+2.33*x).toFixed(5))
+   // Match the neutral front mesh at every key. The renderer already
+   // carries the head 0.035 eye spans horizontally on the neck joint.
+   // Allow a small extra shift of the features inside the silhouette.
+   // Counter part of the native 5.11-unit pitch lift, leaving a modest nod.
+   const x=/left/i.test(pose)?-1:/right/i.test(pose)?1:0
+   const y=/up/i.test(pose)?-1:/down/i.test(pose)?1:0
+   const face=g===rig.head9Axis.groups.face
+   g[pose].dx=g[pose].dx.map(d=>+(d+x*(face?1.1:.25)).toFixed(5))
+   g[pose].dy=g[pose].dy.map(d=>+(d-y*(face?1.95:2.35)).toFixed(5))
   }
  }
 }

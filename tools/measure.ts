@@ -1,14 +1,14 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.20.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.21.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
 import {sampleGridInto} from './src/engine/gripBinding'
-import {classifyPartRole,PartRole} from './src/engine/partRole'
+import {PartRole} from './src/engine/partRole'
 import {parseDeclarativePluginManifest} from './src/plugins/declarativePlugins'
 import {evaluateAgentKeyframes} from './src/engine/agentTimeline'
 async function run(){
 const r=new Live2DWebGLRenderer(document.querySelector('canvas')), get=async u=>(await fetch(u)).json()
-const b=location.search.includes('turn')?'motion.':'',pack=await get(b+'pack.json'),raw=await get(pack.rig)
+const pack=await get('pack.json'),raw=await get(pack.rig)
 const rig=parseRigManifest(raw,pack.id,{maxParts:128,maxCanvasDim:4096})
 await r.loadRig(rig,pack.render)
 const plugin=parseDeclarativePluginManifest(await get('../../plugins/camera.json'),{repo:{spec:'camera'},pluginId:'huanguang-camera',entryPath:'plugins/camera.json',pluginDir:'plugins',assetBaseUrl:''})
@@ -16,15 +16,16 @@ const def=createDefaultParams()
 if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
 if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
 if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
-const direct=plugin.motions.find(m=>m.id==='direct')
-for(let k=0;k<2640;k++){
- const p=evaluateAgentKeyframes(direct.keyframes,k/120)
- if(p.ParamEyeLOpen!==p.ParamEyeROpen || 'ParamMouthOpenY' in p)throw Error('Face channels')
- for(const id of ['AngleX','AngleY','AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ','EyeBallX','EyeBallY','MouthX'])
+const follow=plugin.motions.find(m=>m.id==='front')
+for(let k=0;k<=120;k++){
+ const p=evaluateAgentKeyframes(follow.keyframes,k/120)
+ for(const id of ['AngleX','AngleY','EyeBallX','EyeBallY','EyeLOpen','EyeROpen','MouthOpenY','MouthForm'])
+  if('Param'+id in p)throw Error('Blocked camera channel '+id)
+ for(const id of ['AngleZ','BodyAngleX','BodyAngleY','BodyAngleZ','BodyPosX','BodyPosY','BodyPosZ','EyeBallDiffX','EyeBallDiffY','MouthX'])
   if(p['Param'+id]!==0)throw Error('Off center '+id)
 }
 function point(id,xy){let pt=new Float32Array(2);sampleGridInto(r.partMap.get(id).grid,...xy,pt);return [...pt]}
-const ref={},stats={}
+const ref={},stats={},camera=[]
 const poses=[[0,.25,0,0],[.95,.45,0,0],[.34,1,0,0],[.45,.15,.45,.92],[.65,.85,0,0],[.82,.05,.95,.48],[.13,0,0,0],[.21,.2,0,0]]
 performance.now=()=>1000
 window.draw=(i)=>{
@@ -36,7 +37,7 @@ window.draw=(i)=>{
  }
  if(i===10)Object.assign(p,{ParamAngleX:-29,ParamAngleY:18,ParamArmL:.7,ParamArmR:-.4,ParamEyeStarry:1,ParamEyeBallX:1,ParamHairSide1:.6,ParamHairSide2:-.4,ParamHairFront:.55,ParamHairBack1:.25,ParamHairBack2:-.41,ParamBustY:.55,ParamCheek:.7,ParamSkirtSway:.3,ParamRibbonSway:-.45,ParamBreath:.78})
  if(i===11)Object.assign(p,{ParamEyeLOpen:0,ParamEyeROpen:0,ParamEyeLSmile:1,ParamEyeRSmile:1,ParamAngleX:24,ParamAngleY:-20,ParamArmL:-.6,ParamArmR:.9,ParamCheek:1,ParamBodyAngleZ:-2,ParamBodyPosX:.27})
- if(i===14)Object.assign(p,{ParamAngleX:20,ParamAngleY:17,ParamAngleZ:22,ParamMouthOpenY:.44},evaluateAgentKeyframes(plugin.motions.find(m=>m.id==='direct').keyframes,.3))
+ if(i===14)Object.assign(p,{ParamAngleX:20,ParamAngleY:17,ParamAngleZ:22,ParamMouthOpenY:.44},evaluateAgentKeyframes(follow.keyframes,.3))
  const full=(i>=10&&i<=13)||i>=15
  const opts={zoom:full?.96:3.7,panY:full?0:-2.81,panX:0,backgroundStyle:'transparent',head9AxisEnabled:true,showMeshWireframe:false,showBounds:false,showPivots:false}
  if(i>=15){
@@ -72,6 +73,35 @@ window.draw=(i)=>{
     throw Error('Eye line or neck center changed '+enabled)
    if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error')
   }
+  const grid=[]
+  for(const y of [-30,0,30])for(const x of [-30,0,30]){
+   const tracked={...p,ParamAngleX:x,ParamAngleY:y,ParamAngleZ:x,ParamBodyPosX:1,ParamBodyAngleZ:12,
+    ParamEyeBallDiffY:.8,...evaluateAgentKeyframes(follow.keyframes,.5)}
+   r.render(tracked,opts)
+   const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
+   if(Math.abs(a[1]-b[1])>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
+   camera.push([x,y,r.fLiveNeckBaseX,...a,...b,Math.abs(a[1]-b[1])])
+   grid.push([(a[0]+b[0])/2,(a[1]+b[1])/2])
+  }
+
+  for(let n=0;n<9;n++){
+   const [x,y]=grid[n], [cx,cy]=grid[4]
+   if(!Number.isFinite(x+y)||Math.abs(x-cx)>4 || Math.abs(y-cy)>4)throw Error('Excess camera travel')
+   if((n%3!==1 && (n%3-1)*(x-cx)<1) || (Math.floor(n/3)!==1 && (1-Math.floor(n/3))*(y-cy)<1))
+    throw Error('Missing directional response')
+  }
+  for(const direction of [-1,1]){
+   r.render({...p,ParamEyeBallX:direction,ParamEyeBallY:-direction},opts)
+   const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
+   if(Math.abs(a[1]-b[1])>.02 || Math.abs(b[0]-a[0]-raw.eyeLCenter[0]+raw.eyeRCenter[0])>.02)
+    throw Error('Uneven gaze')
+   if(direction*(a[0]-raw.eyeRCenter[0])<.1)throw Error('Frozen gaze')
+  }
+  r.render(p,opts)
+  for(const side of ['R','L']){
+   const [x,y]=point('eye_'+side+'_iris',raw['eye'+side+'Center'])
+   if(Math.abs(y-grid[4][1])>.02 || Math.abs(x-raw['eye'+side+'Center'][0])>.02)throw Error('Failed to recenter')
+  }
  }
  r.render(p,opts)
  for(const m of r.parts){
@@ -83,7 +113,6 @@ window.draw=(i)=>{
   for(let j=0;j<g.length;j+=2)q.shift=Math.max(q.shift,Math.hypot(g[j]-ref[id][j],g[j+1]-ref[id][j+1]))
   q.lo=Math.min(q.lo,m.liveOpacity);q.hi=Math.max(q.hi,m.liveOpacity)
  }
- const eye=['R','L'].map(s=>point('eye_'+s+'_iris',raw['eye'+s+'Center']))
- return {eye,neck:r.fLiveNeckBaseX,count:r.parts.length,stats:i===14?stats:null,image:null}
+ return {camera:i===0?camera:null,stats:i===14?stats:null}
 }}
 run().catch(e=>console.error(e.stack))

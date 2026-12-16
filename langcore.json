@@ -7,16 +7,12 @@
     "ja": "幻光",
     "ko": "환광"
   },
-  "description": "Huanguang 1.20 · front and turning views, 118 parts per view. Headset hidden.",
+  "description": "Huanguang 1.21 · one front-facing character with gentle camera follow. Headset hidden.",
   "author": "HGNICK",
   "characters": [
     {
       "id": "huanguang",
       "pack": "characters/huanguang/pack.json"
-    },
-    {
-      "id": "huanguang-motion",
-      "pack": "characters/huanguang/motion.pack.json"
     }
   ],
   "plugins": [

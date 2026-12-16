@@ -23,17 +23,18 @@ try{
   if(!f.startsWith(path.join(root,'characters')+path.sep)&&!f.startsWith(path.join(root,'plugins')+path.sep))return route.abort()
   return route.fulfill({path:f})
  })
- for(const variant of ['front','turn']){
-  await page.goto('http://localhost/characters/huanguang/?'+variant,{waitUntil:"domcontentloaded",timeout:60000})
+ {
+  await page.goto('http://localhost/characters/huanguang/',{waitUntil:"domcontentloaded",timeout:60000})
   await page.waitForFunction(()=>window.draw!==undefined)
-  const pixels={},frames=[]
-  let mesh
+  const pixels={}
+  let mesh,camera
   for(const i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,15]){
    const data=await page.evaluate(i=>window.draw(i),i)
    if(data.deltas)Object.assign(pixels,data.deltas)
-   else{frames.push(data.eye);if(data.stats)mesh=data.stats}
+   if(data.stats)mesh=data.stats
+   if(data.camera)camera=data.camera
   }
-  const rig=JSON.parse(fs.readFileSync(path.join(root,'characters/huanguang',variant==='front'?'rig.json':'motion.rig.json')))
+  const rig=JSON.parse(fs.readFileSync(path.join(root,'characters/huanguang','rig.json')))
   const rows=['layer,enabled,renderer_role,vertices,max_vertex_travel,min_opacity,max_opacity,changed_pixels,mask,grip,texture']
   let tested=0
   for(const p of rig.parts){
@@ -45,7 +46,11 @@ try{
    tested++
   }
   assert.ok(tested>=100)
-  fs.writeFileSync(path.join(root,'logs','layers-1.20-'+variant+'.csv'),rows.join('\n')+'\n')
-  console.log(variant,tested,frames[8],frames[9])
+  assert.equal(camera.length,9)
+  const grid=['angle_x,angle_y,neck_x,iris_R_x,iris_R_y,iris_L_x,iris_L_y,height_difference',
+   ...camera.map(row=>row.map(x=>+x.toFixed(5)).join(','))]
+  fs.writeFileSync(path.join(root,'logs','camera-1.21.csv'),grid.join('\n')+'\n')
+  fs.writeFileSync(path.join(root,'logs','layers-1.21-front.csv'),rows.join('\n')+'\n')
+  console.log('Front',tested,'visible layers, nine poses and return checked')
  }
 }finally{await browser.close()}
