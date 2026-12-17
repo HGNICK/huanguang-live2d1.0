@@ -1,9 +1,11 @@
-// Huanguang 1.21 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.22 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
 import sharp from 'sharp'
-import {align} from './align.mjs'
+import {align,register} from './align.mjs'
+import {place} from './xy.mjs'
+import {splitForelocks} from './forelocks.mjs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../characters/huanguang/',import.meta.url)))
@@ -57,7 +59,6 @@ function spec(id) {
  }]
  if(id==='ribbon_waist_bow')return [['knot','left_loop','right_loop'],(x,y)=>y<67&&x>104&&x<123?0:x<114?1:2]
  if(id.startsWith('ribbon_drawstring'))return [['cord','aglet'],(x,y)=>y>(L?108:111)?1:0]
- if(id==='hair_bangs')return [['central fringe','screen_left','screen_right'],(x,y)=>x<164+.21*(y-115)?1:x>247+.11*(y-115)?2:0]
  if(id.startsWith('hair_side_')&&!id.endsWith('wisp')&&!id.endsWith('temple'))return [['side lock','pink_tip'],(x,y)=>y>311+.65*(L?x-340:70-x)?1:0]
  if(id.endsWith('_iris'))return [['iris','limbal_ring','pupil','catchlight'],(x,y,r,g,b)=>{
   const d=Math.hypot((x-22)*1.04,y-22)
@@ -69,6 +70,7 @@ function spec(id) {
 }
 async function split(p, [names,select]){
  const {data,info:{width:w,height:h}}=await sharp(p.src).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+ register(p,data,w,h)
  const indices=new Uint8Array(w*h), n=names.length
  for(let j=0;j<w*h;j++)indices[j]=select(j%w,Math.floor(j/w),data[j*4],data[j*4+1],data[j*4+2])
  for(let k=0;k<n;k++){
@@ -87,7 +89,6 @@ async function split(p, [names,select]){
   if(map[p.id] && k)map[id]=structuredClone(map[p.id])
   if(id.endsWith('_pink_tip'))layer.physicsScale+=.014
   if(id.endsWith('_aglet'))layer.physicsScale+=.009
-  if(id.startsWith('hair_bangs_') && k)layer.physicsScale+=k===1?-.012:.012
   await png(buf,w,h).toFile(layer.src)
   append(layer)
  }
@@ -131,13 +132,16 @@ async function mouth(p){
  }
 }
 for(const p of rig.parts){
- if(p.id.startsWith('mouth_'))await mouth(p)
+ if(p.id==='hair_bangs_wisp')continue
+ if(p.id==='hair_bangs')await splitForelocks(rig,append,out)
+ else if(p.id.startsWith('mouth_'))await mouth(p)
  else if(spec(p.id))await split(p,spec(p.id))
  else append(p)
 }
 rig.parts=parts
 await align(rig)
-rig.version='1.21.0'
+place(rig)
+rig.version='1.22.0'
 rig.expressionAxes={openMouth:0,closedMouth:0}
 rig.faceTurn={chinHeight:1.01}
 rig.head9Axis.parallaxScale=0

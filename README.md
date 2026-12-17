@@ -6,18 +6,19 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光 1.21 与 1.20 对比 / Huanguang 1.21 vs. 1.20
+## 幻光 1.22 与 1.21 对比 / Huanguang 1.22 vs. 1.21
 
-[云端近景 / Cloud close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [全身 / Full body](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=0.96) · [六秒面捕模拟 / 6 s tracking simulation](logs/camera-1.21.mp4)
+[全身检查 / Full body](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=0.96) · [前发近景 / Hair close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [坐标数据 / X–Y data](characters/huanguang/xy-grid.json) · [验证记录 / Checks](logs/README.md)
 
-幻光只保留原来的「正视」角色。沿用 1.20 的正面原画、颈部中线和静止姿势。在同一套绑定中加入小幅转头、点头与双眼同步移动，耳机继续隐藏。  
-Huanguang keeps the original **Front** character, artwork, neck alignment and resting pose. The same rig now follows small turns, nods and shared gaze. The headset stays hidden.
+保留唯一的正视角色。中线设为 X = 500，鞋底位于 Y = 1502。耳机为独立头部配件，默认隐藏。  
+One Front character. The centerline is X = 500 and both soles meet Y = 1502. Headphones are a separate head accessory and remain hidden.
 
-| 项目 / Feature | 1.20 | 1.21 |
+| 项目 / Feature | 1.21 | 1.22 |
 | --- | --- | --- |
-| 角色 / Characters | 正视与转头 / Front and Motion | 仅正视 / Front only |
-| 网页面捕 / Hosted camera | 正面预设固定头部与视线 / Locked direction and gaze | 保持水平，保留小幅动作 / Level head with limited movement |
-| 源码补丁 / Source patch | 面捕时固定正面 / Fixed direction | 起始校准、限速、丢失后回中 / Startup calibration, speed limits and return on tracking loss |
+| 前发 / Fringe | 4 片 / 4 pieces | 1 片顶发底层与 8 束刘海 / 1 crown and 8 locks |
+| 站姿 / Stance | 颈部 X = 504 / Neck at X = 504 | 身体两侧关节在中线两边等距、等高 / Paired joints are level and equidistant from center |
+| 耳机 / Headphones | 头部图层 / Head layer | `group: accessory` · `attach: head` |
+| 绑定 / Rig | 118 个部件 / 118 parts | 123 个部件，122 个启用 / 123 parts, 122 enabled |
 
 **云端使用 / Using the hosted Studio**
 
@@ -26,19 +27,33 @@ Huanguang keeps the original **Front** character, artwork, neck alignment and re
 2. 开启面捕，正对镜头按「校准」。试着轻轻转头、点头、眨眼和说话，再回到正面。  
    Start tracking, face the camera and press **Zero**. Turn slightly, nod, blink, speak and return to center.
 
-网页载入绑定与面捕预设。自动校准和丢失追踪后的平滑回中需要[源码补丁](studio-patch/README.md)。  
-The site loads the rig and preset. Automatic calibration and the custom return on signal loss require the [patched Studio build](studio-patch/README.md).
+在线预览时请启用「正视跟随」以抑制侧倾和身体漂移。自动校准和丢失追踪后的平滑回中需要[源码补丁](studio-patch/README.md)。  
+On the hosted site, enable Front camera follow to block camera roll and body translation. Automatic calibration and the custom return on signal loss require the [patched Studio build](studio-patch/README.md).
+
+## 前发设计与实际拆分对比 / Hair concept vs. rigged cuts
+
+图示格式参考所提供的《桃祈 · 前发拆分图》。[RouteK 概念图](characters/huanguang/reference/hair-study-routek.webp) 沿用了样例上的尺寸标注。下图为幻光实际分层，采用 434 × 522 像素的前发原图，根点和轴心以模型画布坐标表示。  
+The supplied *Taoqi · Front Hair Breakdown* informed the layout and numbering. The [RouteK study](characters/huanguang/reference/hair-study-routek.webp) retained the example’s size label. The diagram below uses Huanguang’s actual 434 × 522 fringe textures. The pivot and root coordinates are in model space.
+
+![前发拆分图 / Nine front hair layers](characters/huanguang/reference/forelocks-xy.webp)
+
+## 正面坐标与实际站姿对比 / Bind points vs. standing pose
+
+![站姿与关节坐标 / Front pose with X–Y joints](characters/huanguang/reference/body-xy.webp)
+
+坐标原点在左上角，X 向右，Y 向下。图中按画面分左右，文件名按角色自身分左右。  
+Coordinates start at the top left. X increases to the right and Y increases downwards. The diagrams use screen directions. Layer IDs use the character’s left and right.
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.21.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.22.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
-| 总部件 / Parts | 47 | 118 |
-| 头发 / Hair sections | 5 | 16 |
+| 总部件 / Parts | 47 | 123 |
+| 头发 / Hair sections | 5 | 21 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 内外四束 / Four inner and outer locks |
-| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 四片刘海、八片侧发 / Four fringe sections and eight side locks |
-| 显式绑定 / Explicit grip bindings | 0 | 58 |
+| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 九片前发、八片侧发 / Nine front pieces and eight side sections |
+| 显式绑定 / Explicit grip bindings | 0 | 62 |
 | 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组与逐束调整 / Group and per-lock adjustments |
 
 对比基于提供的源码包 `langcore-source_2.zip`，内含 Studio 1.0.0 和模型 `3.0.0-commercial-nb3-full`。语核酱的呆毛有单独的弹簧。幻光的发束共用前、侧、后三组弹簧，同组发束的摆幅可以不同。  

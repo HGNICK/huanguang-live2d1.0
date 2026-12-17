@@ -29,6 +29,7 @@ async function neck(p,axis){
       for(let m=0;m<4;m++)result[d+m]=Math.round((1-f)*((1-s)*data[k+m]+s*data[k+4+m])+f*((1-s)*data[k+4*w+m]+s*data[k+4*w+4+m]))
     }
   }
+  register(p,result,w,h)
   p.src='parts/detail/torso-bind.png'
   await sharp(result,{raw:{width:w,height:h,channels:4}}).png({compressionLevel:9}).toFile(p.src)
 }
@@ -62,13 +63,42 @@ export async function align(rig){
   g.dy=g.dy.map(v=>round(v+.21))
  }
  await neck(lookup.body_inner,axis)
- // Extend the covered end of each sleeve beneath the hood. Keep the
- // lower edge of the sleeve stationary at the cuff.
- for(const [part,lift] of [[lookup.arm_L,19],[lookup.arm_R,9]]){
-  const b=part.bounds={...part.bounds}, anchor=376
-  const scale=1+lift/(anchor-310)
-  b.y=anchor+(b.y-anchor)*scale
-  b.h*=scale
-  if(part===lookup.arm_R){b.x=345+(b.x-345)*1.13;b.w*=1.13}
+}
+
+// Inverse UV registration in source space. Keep all downstream cuts on
+// identical coordinates. Use premultiplied alpha at the silhouette.
+export function register(p,data,w,h){
+ const arm=/^arm_[LR]$/.test(p.id),body=p.id==='body_inner'
+ if(!arm&&!body)return
+ const src=Buffer.from(data),b=p.bounds
+ const fall=(x,r)=>1-smooth(Math.abs(x)/r)
+ for(let j=0;j<h;j++){
+  const y=b.y+(j+.5)*b.h/h
+  for(let i=0;i<w;i++){
+   const x=b.x+(i+.5)*b.w/w-504
+   let sx=0,sy=0
+   if(arm){
+    // Lift the shoulder cap under the hood, taper before the folded cuff.
+    sy=21*smooth((387-y)/88)
+    sx=Math.sign(x)*7*smooth((409-y)/70)
+   }else{
+    const mid=1-smooth((Math.abs(x)-22)/94)
+    sx=mid*(-5.5*fall(y-557,118)-4.6*fall(y-643,103))
+    sy=Math.min(132,Math.max(-132,x))*(-.042*fall(y-454,106)+.04*fall(y-613,97)-.034*fall(y-763,95))
+   }
+   if(!sx&&!sy)continue
+   const u=i+sx*w/b.w,v=j+sy*h/b.h,a=Math.floor(u),c=Math.floor(v),s=u-a,t=v-c
+   if(a<0||c<0||a>=w-1||c>=h-1)continue
+   const k=(c*w+a)*4,d=(j*w+i)*4
+   const A=(1-t)*(1-s)*src[k+3],B=(1-t)*s*src[k+7],C=t*(1-s)*src[k+4*w+3],D=t*s*src[k+4*w+7],alpha=A+B+C+D
+   data[d+3]=Math.round(alpha)
+   for(let m=0;m<3;m++)data[d+m]=alpha?Math.round((A*src[k+m]+B*src[k+4+m]+C*src[k+4*w+m]+D*src[k+4*w+4+m])/alpha):0
+   // Retire the rectangular skin overscan under the outer shorts hems.
+   if(body&&y>724&&Math.abs(x)>105){
+    const hem=x>0?791-27*smooth((x-105)/55)-5*smooth((x-161)/4)+7*smooth((x-171)/8)
+                  :792-16*smooth((-x-114)/43)
+    data[d+3]=Math.round(data[d+3]*smooth((hem-y)/3))
+   }
+  }
  }
 }

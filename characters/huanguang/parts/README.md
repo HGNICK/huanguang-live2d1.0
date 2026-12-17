@@ -18,3 +18,10 @@ The four 5440 × 3060 transparent source canvases share an origin. The list runs
 
 眼睛、眉毛与嘴部的独立控制见 [绑定文件](../rig.json)。[三视图](../reference/huanguang-three-view.png) 用于后续绘制，侧面与背面为推测。  
 For separate eyes, brows and mouth controls, see the [rig](../rig.json), [runtime textures](runtime/) and [detail layers](detail/). The [three-view sheet](../reference/huanguang-three-view.png) is a drawing aid with inferred side and back views.
+
+## 原画与前发网格对比 / Source masks vs. front locks
+
+[前发分层图 / Hair map](../reference/forelocks-xy.webp) · [站姿与关节 / Joint map](../reference/body-xy.webp) · [完整坐标 / Grid](../xy-grid.json)
+
+`xy-grid.json` 中每个部件的 X 和 Y 数组为渲染器的静态网格线。取任意一列 X 与一行 Y 就可得到一个网格顶点。`pairs` 记录半间距和高度。  
+For each part in `xy-grid.json`, combine each X column with every Y row to recover the renderer’s bind vertices. A `pairs` entry stores half the horizontal spacing and the shared height. Its coordinates are (500 − spacing, Y) and (500 + spacing, Y).

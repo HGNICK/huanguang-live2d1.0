@@ -6,6 +6,29 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
+## 幻光 1.22 与 1.21 对比 / Huanguang 1.22 vs. 1.21
+
+2026-12-17 · [正面角色 / Front](../README.md) · [前发拆分 / Hair map](../characters/huanguang/reference/forelocks-xy.webp) · [站姿坐标 / Stance](../characters/huanguang/reference/body-xy.webp) · [完整网格 / Grid](../characters/huanguang/xy-grid.json) · [补丁 / Patch](../studio-patch/huanguang-1.22.patch)
+
+- 从幻光已有原画拆出顶发和八束前发。05 保留独立原画，交界处在不透明层下补足 8 个原图像素。补丁增加各束的跟随延迟。  
+  Split the existing art into one fixed crown and eight independently weighted locks. Lock 05 retains its own texture. The opaque seams allow eight source texels of overlap. The patch adds separate response times to a shared spring.
+- 校正躯干、腰线、上臂和鞋底，去掉旧补丁重复施加的腰部倾斜补偿。耳机挂到头部，默认关闭。  
+  Aligned the torso, belt, upper arms and soles. Removed a second waist correction from the previous patch. Headphones now use the head accessory slot and stay off.
+- 保留原始参考资料和个人迭代记录。[1.21 说明 / Previous overview](https://github.com/HGNICK/huanguang-live2d1.0/blob/b949cd44fc7d78efa5dd33e22536b78331328840/README.md) · [1.21 模拟 / Earlier simulation](camera-1.21.mp4)
+
+### 原版与补丁版检查对比 / Stock and patched renderer checks
+
+| 检查 / Test | 原版 / Stock | 补丁 / Patched |
+| --- | --- | --- |
+| 九轴与回中 / Nine poses and return | [颈轴与双眼 / Coordinates](camera-1.22.csv) | [颈轴与双眼 / Coordinates](camera-1.22-patched.csv) |
+| 发根与发梢 / Root and tip travel | [双向测试 / Sway](locks-1.22.csv) | [双向测试 / Sway](locks-1.22-patched.csv) |
+| 图层 / Layers | [122 层可见 / 122 visible](layers-1.22-front.csv) | [108 层变形，14 层鞋部固定 / 108 deformed, 14 planted](layers-1.22-front-patched.csv) |
+
+用提供的 Studio 源码在本地 WebGL 2 渲染。正视跟随开启时，九组输入中的颈部 X 均为 500，眼高差为 0。两端输入下八束发根的偏移为 0。源码测试 468 项通过，3 项跳过，0 项失败。  
+The supplied Studio source ran locally with WebGL 2. With Front camera follow active, all nine head inputs kept the neck at X = 500 and both eyes level. All eight locks stayed attached at both sway extremes. The source suite passed 468 tests with three skips and zero failures.
+
+下方记录只描述各自版本。 / Earlier sections document the controls and results for those releases.
+
 ## 幻光 1.21 与 1.20 对比 / Huanguang 1.21 vs. 1.20
 
 2026-12-16 · [在线查看 / Open Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [使用说明 / Setup](../README.md) · [源码补丁 / Patch](../studio-patch/huanguang-1.21.patch)

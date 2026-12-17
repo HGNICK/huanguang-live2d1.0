@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.21.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.22.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -16,6 +16,14 @@ const def=createDefaultParams()
 if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
 if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
 if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
+const hp=r.partMap.get('headphones')
+if(hp.role!==PartRole.PROP_HEAD||hp.meta.group!=='accessory'||hp.meta.attach!=='head')throw Error('Head accessory binding')
+// Store the actual renderer grid, including extra breaks at grip points.
+const meshGrid=Object.fromEntries(r.parts.map(m=>{
+ const g=m.grid,breaks=(start,size,n,values)=>Array.from({length:n+1},(_,i)=>+(start+size*(values?values[i]:i/n)).toFixed(6))
+ return [m.meta.id,{x:breaks(g.x,g.w,g.cols,g.uBreaks),y:breaks(g.y,g.h,g.rows,g.vBreaks),
+  pivot:m.meta.pivot,grip:m.meta.grip??null,group:m.meta.group,z:m.meta.zIndex}]
+}))
 const follow=plugin.motions.find(m=>m.id==='front')
 for(let k=0;k<=120;k++){
  const p=evaluateAgentKeyframes(follow.keyframes,k/120)
@@ -25,9 +33,16 @@ for(let k=0;k<=120;k++){
   if(p['Param'+id]!==0)throw Error('Off center '+id)
 }
 function point(id,xy){let pt=new Float32Array(2);sampleGridInto(r.partMap.get(id).grid,...xy,pt);return [...pt]}
-const ref={},stats={},camera=[]
+const ref={},stats={},camera=[],locks=[]
 const poses=[[0,.25,0,0],[.95,.45,0,0],[.34,1,0,0],[.45,.15,.45,.92],[.65,.85,0,0],[.82,.05,.95,.48],[.13,0,0,0],[.21,.2,0,0]]
 performance.now=()=>1000
+window.portrait=()=>{
+ const c=document.querySelector('canvas')
+ c.width=1000;c.height=1530
+ r.render({...def,ParamBreath:.5,ParamCheek:.17},{zoom:1,panX:0,panY:0,backgroundStyle:'transparent',head9AxisEnabled:true})
+ if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error in neutral pose')
+ return c.toDataURL()
+}
 window.draw=(i)=>{
  const [op,f,fu,pu]=poses[i]||[.05,.2,0,0]
  let p={...def,ParamMouthOpenY:op,ParamMouthForm:f,ParamMouthFunnel:fu,ParamMouthPucker:pu,ParamCheek:.17}
@@ -73,6 +88,23 @@ window.draw=(i)=>{
     throw Error('Eye line or neck center changed '+enabled)
    if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error')
   }
+  const bangs=r.parts.filter(m=>m.role===PartRole.HAIR_BANGS)
+  if(bangs.length!==9)throw Error('Expected a crown and eight front locks')
+  const rest=new Map(bangs.map(m=>[m.meta.id,point(m.meta.id,m.meta.pivot)]))
+  for(const sway of [-1,1]){
+   r.render({...p,ParamHairFront:sway},opts)
+   for(const {meta:m} of bangs){
+    const start=rest.get(m.id),end=point(m.id,m.pivot)
+    const travel=Math.hypot(end[0]-start[0],end[1]-start[1])
+    let error=0
+    if(m.grip){
+     const a=point(m.id,m.grip.at),b=point(m.grip.part,m.grip.at)
+     error=Math.hypot(a[0]-b[0],a[1]-b[1])
+    }
+    if(!Number.isFinite(error+travel)||error>.005||(m.grip?travel<.01:travel>.001))throw Error('Fringe motion '+m.id+' '+error+' '+travel)
+    locks.push([m.id,sway,+error.toFixed(6),+travel.toFixed(5)])
+   }
+  }
   const grid=[]
   for(const y of [-30,0,30])for(const x of [-30,0,30]){
    const tracked={...p,ParamAngleX:x,ParamAngleY:y,ParamAngleZ:x,ParamBodyPosX:1,ParamBodyAngleZ:12,
@@ -80,6 +112,15 @@ window.draw=(i)=>{
    r.render(tracked,opts)
    const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
    if(Math.abs(a[1]-b[1])>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
+   for(const [id,y] of [['body_inner',410],['body_inner',638],['body_inner',700]]){
+    const [x0]=point(id,[500,y])
+    if(!Number.isFinite(x0)||Math.abs(x0-500)>.02)throw Error('Spine drift '+x0)
+   }
+   for(const id of ['arm','leg','shoe']){
+    const [l,rgt]=['R','L'].map(s=>point(id+'_'+s,meshGrid[id+'_'+s].pivot))
+    if(!l.concat(rgt).every(Number.isFinite)||Math.abs(l[1]-rgt[1])>.05||Math.abs(l[0]+rgt[0]-1000)>.05)
+     throw Error('Uneven joint '+id+' '+l+' / '+rgt)
+   }
    camera.push([x,y,r.fLiveNeckBaseX,...a,...b,Math.abs(a[1]-b[1])])
    grid.push([(a[0]+b[0])/2,(a[1]+b[1])/2])
   }
@@ -113,6 +154,6 @@ window.draw=(i)=>{
   for(let j=0;j<g.length;j+=2)q.shift=Math.max(q.shift,Math.hypot(g[j]-ref[id][j],g[j+1]-ref[id][j+1]))
   q.lo=Math.min(q.lo,m.liveOpacity);q.hi=Math.max(q.hi,m.liveOpacity)
  }
- return {camera:i===0?camera:null,stats:i===14?stats:null}
+ return {camera:i===0?camera:null,meshGrid:i===0?meshGrid:null,locks:i===0?locks:null,stats:i===14?stats:null}
 }}
 run().catch(e=>console.error(e.stack))

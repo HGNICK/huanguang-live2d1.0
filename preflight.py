@@ -30,6 +30,18 @@ def inspect_pack(root, character):
     require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
     require(rig['headPivot'][0] == rig['neckPivot'][0], 'Head and neck centerlines differ')
     axis = rig['neckPivot'][0]
+    require(axis==rig['canvasWidth']/2==500 and rig['canvasHeight']==1530,'Canvas center')
+    hp=by_id['headphones']
+    require(hp['group']=='accessory' and hp.get('attach')=='head' and hp['grip']['part']=='face_base','Head mount')
+    require(hp['pivot'][0]==hp['grip']['at'][0]==axis,'Headset center')
+    front=[p for p in parts if p['id'].startswith('hair_bangs')]
+    require([int(p['name'][:2]) for p in front]==[1,2,9,3,5,7,4,6,8],'Forelock order')
+    require(front[0]['physicsScale']==0 and all(p['grip']['part']=='hair_bangs' and p['physicsScale']>0 for p in front[1:]),'Root bindings')
+    for p in parts:
+        if p['group']!='body' or '_R' not in p['id']: continue
+        q=by_id[p['id'].replace('_R','_L')]
+        for a,b in [(p['pivot'],q['pivot'])]+([(p['grip']['at'],q['grip']['at'])] if 'grip' in p else []):
+            require(a[0]+b[0]==axis*2 and a[1]==b[1],p['id']+' unbalanced')
     require(rig['mouthCenter'][0] == axis, 'Mouth off the neck axis')
     for name in ('eye_R_sclera','eye_R_iris','eye_R_closed','eye_R_lashes_upper','eye_R_lashes_lower','brow_R','blush_R'):
         a, b = by_id[name], by_id[name.replace('_R','_L')]
@@ -73,7 +85,7 @@ def inspect_pack(root, character):
         values = {v for k,v in gaze.items() if k.endswith(direction)}
         require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
     require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
-    require(rig['version']=='1.21.0','Patch version mismatch')
+    require(rig['version']=='1.22.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
@@ -91,6 +103,29 @@ def inspect_pack(root, character):
             for i,axis,size,limit in [(0,'x','w','canvasWidth'),(1,'y','h','canvasHeight')]:
                 scale = b[size]/im.size[i]
                 require(0 <= b[axis]+scale*box[i] < b[axis]+scale*box[i+2] <= rig[limit], p['id'])
+    grid=read(asset(pack.parent,'xy-grid.json'))
+    require(grid['canvas']==[rig['canvasWidth'],rig['canvasHeight']] and grid['axis']==500 and
+            grid['floor']==1502 and grid['version']==rig['version'],'Coordinate frame')
+    require(set(grid['parts'])==ids,'Missing X-Y grid')
+    for p in parts:
+        g=grid['parts'][p['id']]
+        require(g['pivot']==p['pivot'] and g.get('grip')==p.get('grip') and
+                g['z']==p['zIndex'] and g['group']==p['group'],p['id']+' stale grid')
+        for key,size,n in [('x','w','meshCols'),('y','h','meshRows')]:
+            v,b=g[key],p['bounds']
+            require(len(v)>p[n] and all(a<z for a,z in zip(v,v[1:])) and abs(v[0]-b[key])<.001 and
+                    abs(v[-1]-b[key]-b[size])<.001,'Invalid mesh coordinates '+p['id'])
+    for side,sign in [('R',-1),('L',1)]:
+        for name,joint in [('arm','shoulder'),('leg','thigh'),('shoe','ankle')]:
+            span,y=grid['pairs'][joint]
+            require(by_id[name+'_'+side]['pivot']==[500+sign*span,y],joint)
+        bottom=0
+        for p in parts:
+            if not p['id'].startswith('shoe_'+side): continue
+            with Image.open(pack.parent/p['src']) as tex:
+                box=tex.convert('RGBA').getchannel('A').point(lambda a: 255 if a>=128 else 0).getbbox()
+                if box: bottom=max(bottom,p['bounds']['y']+(box[3]-.5)*p['bounds']['h']/tex.height)
+        require(abs(bottom-grid['floor'])<.01,side+' sole is off the floor')
     print(len(parts),'parts,',len(links),'grips,',len({p['src'] for p in parts}),'textures')
 
 def inspect_export(root):
