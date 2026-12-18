@@ -2,7 +2,20 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
-## 幻光 1.22 网页与源码对比 / Hosted vs. patched Huanguang 1.22
+## 幻光 1.23 与原版 Studio 对比 / Huanguang 1.23 vs. supplied Studio
+
+[1.23 累计补丁 / Cumulative patch](huanguang-1.23.patch) · [角色验证 / Checks](../logs/README.md) · [原 1.22 说明 / Archived 1.22 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/57d7c3bbfc250e2209e144926bc15e1dc897f70f/studio-patch/README.md)
+
+以用户提供的 Studio 1.0.0 源码为基线。以下上游贡献保留原作者署名，幻光仅移植相关部分。  
+The supplied Studio 1.0.0 archive remains the base. The following changes retain their upstream credit.
+
+- [Misakago #392](https://github.com/Misakago/langcore-live2d-studio/commit/82615f1178c948c1aa1784541c296acc90db1b20) · [2217173240/langcore-live2d-studio](https://github.com/2217173240/langcore-live2d-studio) · `78de8a97c5ae`, `eaab952d648f` · Co-author Claude Fable 5.2. 沿用固定步长摆链和物理输入低通。 Ported fixed-step pendulum integration, soft travel limits and input filtering before force limits.
+- [Misakago #403 · checked main](https://github.com/Misakago/langcore-live2d-studio/commit/862be4da95f6ff88416370db070e20014f9efa2e) · 参考长帧重置逻辑，暂停超过 250 毫秒后清除弹簧残余。 Adapted the pause guard to clear spring state after a gap over 250 ms. OBS integration is outside this patch.
+
+幻光补丁让三个发区内的发束错时回弹，左右上衣支撑片分别响应肩部输入，并在自然闭眼时封闭遮罩。  
+Huanguang adds separate response times to the three hair rows, drives the two fitted panels from their corresponding shoulders, and closes the eye masks at the end of a blink.
+
+### 幻光 1.22 网页与源码对比（历史） / Hosted vs. patched Huanguang 1.22 (archive)
 
 网页通过仓库加载正视角色和正视跟随预设。自行编译后，可在同一角色上自动校准面捕、抑制微小抖动、限制转向速度并在信号丢失后平滑回中。  
 The hosted Studio reads the character and its camera preset. Building Studio with the [cumulative patch](huanguang-1.22.patch) adds startup calibration, a small neutral zone, controlled reversals and recovery from tracking loss on the same character.
@@ -12,14 +25,14 @@ The eight locks share a spring and settle at different rates. The headset ignore
 
 [上一版补丁 / 1.21 patch](huanguang-1.21.patch) · [原版说明 / Original 1.21 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/b949cd44fc7d78efa5dd33e22536b78331328840/studio-patch/README.md)
 
-**应用补丁 / Apply the patch**
+## 幻光 1.23 与干净源码对比 / Apply 1.23 to a clean source tree
 
-在提供的 `langcore-source_2.zip` 全新解压目录中执行，使用 Node 24。仅应用 1.22 累计补丁。  
-Run from a clean extraction of the supplied Studio 1.0.0 archive with Node 24. Apply the 1.22 patch once.
+在提供的 `langcore-source_2.zip` 全新解压目录中执行，使用 Node 24。仅应用 1.23 累计补丁。  
+Run from a clean extraction of the supplied Studio 1.0.0 archive with Node 24. Apply the cumulative 1.23 patch once. Use a clean archive for this patch and keep a separate unmodified copy for comparison.
 
 ```sh
-git apply --check /path/to/huanguang-1.22.patch
-git apply /path/to/huanguang-1.22.patch
+git apply --check /path/to/huanguang-1.23.patch
+git apply /path/to/huanguang-1.23.patch
 npm ci
 npm test
 npm run build
@@ -38,10 +51,12 @@ Run from the Huanguang repository root with Python 3.10+, Pillow, Node 24 and Ch
 npm install --no-save sharp@0.35.6 esbuild playwright
 npx playwright install chromium
 node tools/build-rig.mjs
-python preflight.py
+node tools/check-seams.mjs
 node tools/audit.mjs /path/to/unmodified/langcore-live2d-studio --portrait=neutral.png
+python preflight.py
 node tools/audit.mjs /path/to/patched/langcore-live2d-studio --patched
 node tools/plates.mjs neutral.png
+node tools/preview.mjs /path/to/patched/langcore-live2d-studio /tmp/huanguang-frames
 ```
 
 [验证结果 / Results](../logs/README.md) · [历史补丁说明 / Previous patches](../logs/studio-through-1.20.md) · [VTube Studio 模型要求 / VTube Studio model requirements](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models)

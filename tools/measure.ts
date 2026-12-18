@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.22.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.23.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -33,7 +33,7 @@ for(let k=0;k<=120;k++){
   if(p['Param'+id]!==0)throw Error('Off center '+id)
 }
 function point(id,xy){let pt=new Float32Array(2);sampleGridInto(r.partMap.get(id).grid,...xy,pt);return [...pt]}
-const ref={},stats={},camera=[],locks=[]
+const ref={},stats={},camera=[],locks=[],motion=[],eyes=[]
 const poses=[[0,.25,0,0],[.95,.45,0,0],[.34,1,0,0],[.45,.15,.45,.92],[.65,.85,0,0],[.82,.05,.95,.48],[.13,0,0,0],[.21,.2,0,0]]
 performance.now=()=>1000
 window.portrait=()=>{
@@ -88,12 +88,15 @@ window.draw=(i)=>{
     throw Error('Eye line or neck center changed '+enabled)
    if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error')
   }
-  const bangs=r.parts.filter(m=>m.role===PartRole.HAIR_BANGS)
-  if(bangs.length!==9)throw Error('Expected a crown and eight front locks')
-  const rest=new Map(bangs.map(m=>[m.meta.id,point(m.meta.id,m.meta.pivot)]))
+  const strands=r.parts.filter(m=>m.meta.group==='hair')
+  if(strands.length!==27)throw Error('Expected a base and eight locks per row')
+  const rest=new Map(strands.map(m=>[m.meta.id,point(m.meta.id,m.meta.pivot)]))
+  const anchors=[['body_shirt',453,410],['body_shirt',547,410],['body_chest_R',453,410],['body_chest_L',547,410],
+   ['body_inner',500,280],['body_torso',500,554],['body_shorts',500,638],['body_shorts',500,700]]
+  const initial=anchors.map(([id,x,y])=>point(id,[x,y]))
   for(const sway of [-1,1]){
-   r.render({...p,ParamHairFront:sway},opts)
-   for(const {meta:m} of bangs){
+   r.render({...p,ParamHairFront:sway,ParamHairSide1:sway,ParamHairSide2:sway,ParamHairBack1:sway,ParamHairBack2:sway},opts)
+   for(const {meta:m} of strands){
     const start=rest.get(m.id),end=point(m.id,m.pivot)
     const travel=Math.hypot(end[0]-start[0],end[1]-start[1])
     let error=0
@@ -101,10 +104,52 @@ window.draw=(i)=>{
      const a=point(m.id,m.grip.at),b=point(m.grip.part,m.grip.at)
      error=Math.hypot(a[0]-b[0],a[1]-b[1])
     }
-    if(!Number.isFinite(error+travel)||error>.005||(m.grip?travel<.01:travel>.001))throw Error('Fringe motion '+m.id+' '+error+' '+travel)
+    if(!Number.isFinite(error+travel)||error>.005||(m.physicsScale>0?travel<.01:travel>.001))throw Error('Hair motion '+m.id+' '+error+' '+travel)
     locks.push([m.id,sway,+error.toFixed(6),+travel.toFixed(5)])
    }
+   r.render({...p,ParamBustY:sway*.5,ParamBustX:sway*.25},opts)
+   const offsets=anchors.map(([id,x,y],k)=>{
+    const [u,v]=point(id,[x,y]), dx=u-initial[k][0],dy=v-initial[k][1]
+    if(!Number.isFinite(dx+dy)||(k<4?dy*sway<1:Math.hypot(dx,dy)>.01))throw Error('Chest isolation '+id+' '+dx+' '+dy)
+    motion.push([id,x,y,sway*.5,sway*.25,+dx.toFixed(5),+dy.toFixed(5)])
+    return [dx,dy]
+   })
+   for(let i=0;i<2;i++)if(Math.hypot(...offsets[i].map((v,k)=>v-offsets[2+i][k]))>.05)throw Error('Shirt slip')
   }
+  // Test actual alpha from isolated sclera and clipped iris draws. Keep
+  // identical head transforms and the original full rig loaded throughout.
+  const prev=r.parts.map(m=>m.meta.visible)
+  const gl=r.gl,w=gl.drawingBufferWidth,h=gl.drawingBufferHeight
+  function sample(params,iris){
+   for(const m of r.parts)m.meta.visible=/^eye_[LR]_sclera$/.test(m.meta.id)||(iris&&/^eye_[LR]_iris$/.test(m.meta.id))
+   r.render(params,opts)
+   const a=new Uint8Array(w*h*4)
+   gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a)
+   return a
+  }
+  for(const open of [0,.2,.55,1,1.08])for(const gaze of [-1,0,1]){
+   const q={...p,ParamEyeLOpen:open,ParamEyeROpen:open,ParamAngleX:gaze*26,ParamAngleY:-gaze*20,
+    ParamEyeBallX:gaze,ParamEyeBallY:-gaze,ParamEyeJellyX:.6*gaze,ParamEyeJellyY:-.7*gaze}
+   const white=sample(q,false),all=sample(q,true)
+   let leak=0,counts=[0,0],sy=[0,0],gaps=0,peak=[0,0]
+   for(let x=0;x<w;x++){
+    const side=Number(x>=w/2)
+    let on=false,off=false,num=0
+    for(let y=0;y<h;y++){
+     const k=(y*w+x)*4
+     const ink=all[k+3]>64&&white[k]-all[k]>24
+     if(!ink){if(on)off=true;continue}
+     if(off)gaps++
+     if(white[k+3]<10)leak++
+     counts[side]++;sy[side]+=y;num++;on=true
+    }
+    peak[side]=Math.max(peak[side],num)
+   }
+   const dy=counts[0]&&counts[1]?Math.abs(sy[0]/counts[0]-sy[1]/counts[1]):0
+   if(leak||gaps||!counts.every(n=>open?n>15:n===0)||dy>1.5)throw Error('Eye mask '+[open,gaze,counts,leak,gaps,dy])
+   eyes.push([open,gaze,...counts,...peak,leak,gaps,+dy.toFixed(4)])
+  }
+  r.parts.forEach((m,i)=>m.meta.visible=prev[i])
   const grid=[]
   for(const y of [-30,0,30])for(const x of [-30,0,30]){
    const tracked={...p,ParamAngleX:x,ParamAngleY:y,ParamAngleZ:x,ParamBodyPosX:1,ParamBodyAngleZ:12,
@@ -154,6 +199,6 @@ window.draw=(i)=>{
   for(let j=0;j<g.length;j+=2)q.shift=Math.max(q.shift,Math.hypot(g[j]-ref[id][j],g[j+1]-ref[id][j+1]))
   q.lo=Math.min(q.lo,m.liveOpacity);q.hi=Math.max(q.hi,m.liveOpacity)
  }
- return {camera:i===0?camera:null,meshGrid:i===0?meshGrid:null,locks:i===0?locks:null,stats:i===14?stats:null}
+ return {camera:i===0?camera:null,meshGrid:i===0?meshGrid:null,locks:i===0?locks:null,eyes:i===0?eyes:null,motion:i===0?motion:null,stats:i===14?stats:null}
 }}
 run().catch(e=>console.error(e.stack))

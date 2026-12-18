@@ -1,8 +1,9 @@
-// Huanguang 1.22 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.23 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
 import sharp from 'sharp'
+import {rebuild} from './rebuild.mjs'
 import {align,register} from './align.mjs'
 import {place} from './xy.mjs'
 import {splitForelocks} from './forelocks.mjs'
@@ -141,7 +142,7 @@ for(const p of rig.parts){
 rig.parts=parts
 await align(rig)
 place(rig)
-rig.version='1.22.0'
+rig.version='1.23.0'
 rig.expressionAxes={openMouth:0,closedMouth:0}
 rig.faceTurn={chinHeight:1.01}
 rig.head9Axis.parallaxScale=0
@@ -162,5 +163,6 @@ for(const section of ['groups','parts'])for(const g of Object.values(rig.head9Ax
   }
  }
 }
+await rebuild(rig)
 write('rig.json',rig)
-console.log(parts.length+' meshes')
+console.log(rig.parts.length+' meshes')

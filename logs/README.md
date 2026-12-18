@@ -6,6 +6,44 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
+## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22
+
+2026-12-18 · [1.22 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/57d7c3bbfc250e2209e144926bc15e1dc897f70f) · [部件与署名 / Parts and sources](../characters/huanguang/parts/README.md) · [上游移植与补丁 / Upstream credits and patch](../studio-patch/README.md)
+
+- 将幻光的领口与内衬、腰腹、左右圆片、上衣、短裤分为六片。两肩和肘部向遮挡区延伸。圆片按原始分辨率保留，贴图顶端为颈部固定点预留透明区。  
+  Split the combined torso into six meshes and continued the arm art under the jacket and cuffs. Both fitted panels retain their native-resolution masks. Transparent padding places their grips on the original neck anchor.
+- 中发与后发都拆为一片底层和八束，发根固定，按发束控制回弹。耳部由中发遮挡，耳机仍关闭。  
+  Split each of the middle and rear rows into one base and eight locks. The temple locks cover the ears. The headset stays off.
+- 参考面捕中的偏转和单眼眨动，替换分离的瞳孔与虹膜，令上下眼睑共用开口。保留有意的单眼闭合。  
+  Reviewed off-axis tracking and asymmetric blinks in the supplied capture. Joined pupil and iris, matched both eye openings and retained deliberate winks.
+
+### 静态与动态边缘对比 / Bind pose vs. motion
+
+[六像素羽化数据 / Feather measurements](seams-1.23.csv) · [黑白背景 / Background comparison](skin-1.23.webp) · [躯干拆分图 / Torso map](../characters/huanguang/reference/torso-xy.webp)
+
+左右各检查 60 列。752 个半透明取样点与原始皮肤的最大 RGB 通道差为 0。对比 API 图和透明圆片的半透明阈值轮廓，差异为 0 像素。数据对应原始分辨率。  
+At bind resolution the six-pixel cut follows the normal to the neckline. All 752 partial-alpha pixels across 120 columns matched the underlying skin exactly on black, gray and white. The 50% coverage masks of both cutouts matched the API atlas pixel for pixel. These comparisons concern the new cuts. The original painted neckline and folds remain visible.
+
+![上下两行分别为深色和浅色背景，左右为相反输入 / Dark and light backgrounds at both extremes and neutral](skin-1.23.webp)
+
+### 提供的原版与幻光补丁对比 / Supplied Studio vs. patched Studio
+
+| 检查 / Local WebGL 2 test | 原版 / Stock | 补丁 / Patched |
+| --- | --- | --- |
+| 逐层隐藏 / Per-layer removal | [127 改变画面 / 127 visible](layers-1.23-front.csv) | [115 变形，12 固定鞋部 / 115 deformed, 12 planted](layers-1.23-front-patched.csv) |
+| 九轴与回中 / Nine poses and return | [坐标 / Grid](camera-1.23.csv) | [坐标 / Grid](camera-1.23-patched.csv) |
+| 眨眼和视线 / Blinks and gaze | [15 组 / 15 states](eyes-1.23.csv) | [15 组 / 15 states](eyes-1.23-patched.csv) |
+| 三组头发 / Hair | [发根与发梢 / Travel](locks-1.23.csv) | [发根与发梢 / Travel](locks-1.23-patched.csv) |
+| 躯干与衣物 / Chest isolation | [位移 / Offsets](torso-1.23.csv) | [位移 / Offsets](torso-1.23-patched.csv) |
+
+正视预设下九个姿势的颈部 X 均为 500，虹膜轴心等高。15 组瞳孔遮罩测试未发现漏出或内部孔洞。单独驱动支撑片时，上衣与对应圆片的位移差小于 0.05 模型单位，颈部、腰腹和短裤参考点不动。  
+All nine Front poses kept the neck at X = 500 and the iris pivots level. All 15 mask combinations showed zero leaks and internal gaps. Pixel coverage can vary by a fraction of a pixel when the gaze reaches its limits. The shirt and each fitted disc differed by less than 0.05 model units in the chest-only sweep. The neck, waist and shorts stayed fixed.
+
+[眼部近景 / Eyes](eyes-1.23.webp) · [6 秒模拟视频 / Six-second simulation](motion-1.23.mp4) · [144 帧数据 / Frame data](motion-1.23.csv)
+
+本地补丁版模拟转头、眨眼、口型、手臂和追踪中断。构建成功，475 项测试通过，3 项跳过。摆链使用 30、60、120 和 240 Hz 相同采样输入复查。实际摄像头和 VTS 播放未验证。  
+The local patch passed its production build and 475 tests with three skips. The pendulum test compared the same held inputs at 30, 60, 120 and 240 Hz. The video uses simulated turns, blinks, speech, arm motion and tracking loss. Live webcam input and VTS playback remain unverified.
+
 ## 幻光 1.22 与 1.21 对比 / Huanguang 1.22 vs. 1.21
 
 2026-12-17 · [正面角色 / Front](../README.md) · [前发拆分 / Hair map](../characters/huanguang/reference/forelocks-xy.webp) · [站姿坐标 / Stance](../characters/huanguang/reference/body-xy.webp) · [完整网格 / Grid](../characters/huanguang/xy-grid.json) · [补丁 / Patch](../studio-patch/huanguang-1.22.patch)

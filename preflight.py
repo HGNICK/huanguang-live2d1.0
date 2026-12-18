@@ -37,6 +37,16 @@ def inspect_pack(root, character):
     front=[p for p in parts if p['id'].startswith('hair_bangs')]
     require([int(p['name'][:2]) for p in front]==[1,2,9,3,5,7,4,6,8],'Forelock order')
     require(front[0]['physicsScale']==0 and all(p['grip']['part']=='hair_bangs' and p['physicsScale']>0 for p in front[1:]),'Root bindings')
+    for name in ('hair_side_', 'hair_back_'):
+        row=[p for p in parts if p['id'].startswith(name)]
+        require(len(row)==9 and len([p for p in row if p['physicsScale']>0])==8 and
+                all(p['grip']['part']=='face_base' for p in row), name+' incomplete')
+    require({p['id'] for p in parts if p['id'].startswith('body_')}==
+            {'body_inner','body_torso','body_chest_R','body_chest_L','body_shirt','body_shorts'},'Torso separation')
+    for side in ('R','L'):
+        panel=by_id['body_chest_'+side]
+        require(panel['zIndex']<by_id['body_shirt']['zIndex'] and
+                panel['pivot']==rig['bust']['left' if side=='L' else 'right'],side+' panel registration')
     for p in parts:
         if p['group']!='body' or '_R' not in p['id']: continue
         q=by_id[p['id'].replace('_R','_L')]
@@ -85,7 +95,7 @@ def inspect_pack(root, character):
         values = {v for k,v in gaze.items() if k.endswith(direction)}
         require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
     require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
-    require(rig['version']=='1.22.0','Patch version mismatch')
+    require(rig['version']=='1.23.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
