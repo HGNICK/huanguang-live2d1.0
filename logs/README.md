@@ -14,6 +14,11 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 2026-12-19 · [1.25 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/5fcae00982eff7cd8a275ef58c83127484fc2b9c) · [补丁 / Patch](../studio-patch/huanguang-1.26.patch)
 
+[六秒模拟动作 / Six-second motion preview](motion-1.26.mp4) · [逐帧数据 / Frame data](motion-1.26.csv) · [1.26.0 快照 / Snapshot](https://github.com/HGNICK/huanguang-live2d1.0/tree/59089cb1a16ec5962463db4487dc0fe783fe087e)
+
+在线页面可选择正视和素体，测试浏览器无法启动 WebGL 2。以下图像与视频均来自本地补丁版，未使用私人录像帧。  
+Hosted Studio listed Front and Mannequin and accepted both selections. The cloud browser could not initialize WebGL 2 even for the built-in character. The previews below use the supplied Studio renderer locally. The motion clip contains scripted input only.
+
 ### 素体与服装 / Mannequin and clothing
 
 ![素体与默认服装 / Mannequin and clothing](base-1.26.webp)
@@ -63,6 +68,8 @@ node logs/tests/check-poses.mjs /tmp/new /tmp/old
 node tools/turns.mjs "$STUDIO" /tmp/turns
 node tools/sleeves.mjs "$STUDIO" /tmp/sleeves
 node logs/tests/plates.mjs /tmp/old /tmp/new /tmp/turns
+node tools/preview.mjs "$STUDIO" /tmp/frames
+ffmpeg -framerate 24 -i /tmp/frames/%03d.png -pix_fmt yuv420p -c:v libx264 -crf 20 -movflags +faststart logs/motion-1.26.mp4
 ```
 
 <a name="v1-25-0"></a>
