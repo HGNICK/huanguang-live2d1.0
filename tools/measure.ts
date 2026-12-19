@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.24.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.25.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'

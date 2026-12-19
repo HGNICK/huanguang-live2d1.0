@@ -6,7 +6,25 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23
+## 幻光 1.25 与 1.24 对比 / Huanguang 1.25 vs. 1.24
+
+[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [模拟动作 / Motion](logs/motion-1.25.mp4) · [袖口 / Sleeves](logs/sleeves-1.25.webp) · [九点与镜像 / Head turns](logs/turns-1.25.webp) · [检查记录 / Tests](logs/README.md) · [1.24](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md)
+
+- **发顶与短发 / Crown and bob**　减少重复的顶发，去掉两侧横向翘起的碎发，保留银白到粉色的渐变与短发长度。正面同一镜头下，发顶至眼线的距离缩短约 8.6%。  
+  The rear layer now sits under a single crown. The silver-to-pink bob keeps its length, with tapered inward tips and a smoother outline. The crown-to-eye distance fell by about 8.6% in the same neutral camera view.
+- **发丝与动态 / Strands and motion**　前、中、后发共用发根定位。24 束独立摆动，细丝跟随各自发束。  
+  All 27 hair meshes share one crown transform. Fine painted strands follow 24 movable locks. The [Studio patch](studio-patch/README.md) adds a small difference in how the edges of each lock settle.
+- **短袖与翻领 / Cuffs and lapels**　短袖与卷边盖在翻领上，肩头柔和衔接，前臂袖口仍遮住肘部接缝。  
+  The short sleeves and rolled cuffs overlap the jacket. A soft shoulder join blends into the hood. The forearm bands cover the elbow joins.
+
+![同一角度的短发对比 / Matched head angles](logs/hair-1.25.webp)
+
+仅一个正面角色，耳机仍关闭。在线面捕时启用九轴和物理，选择「自定义配件 → GitHub 仓库 → 幻光面捕 → 正视跟随」，正视镜头后校准。  
+The single Front model keeps the headset off. For tracking in Studio, enable nine-axis motion and physics. Choose **Custom Accessories → GitHub Repo → Huanguang camera → Front camera follow**, then face the camera and press **Zero**.
+
+[前发 / Front](characters/huanguang/reference/forelocks-xy.webp) · [中发 / Temples](characters/huanguang/reference/side-xy.webp) · [后发 / Back](characters/huanguang/reference/back-xy.webp) · [分层与来源 / Construction](characters/huanguang/parts/README.md)
+
+## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23 (archive)
 
 [九点与镜像 / Nine views and mirrored turns](logs/turns-1.24.webp) · [在线近景 / Studio close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [六种眼形 / Blink study](logs/eyes-1.24.webp) · [外套检查 / Jacket study](logs/skin-1.24.webp) · [模拟动作 / Simulated motion](logs/motion-1.24.mp4) · [1.23](https://github.com/HGNICK/huanguang-live2d1.0/tree/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf)
 
@@ -81,8 +99,8 @@ On the hosted site, enable Front camera follow to block camera roll and body tra
 
 ## 前发设计与实际拆分对比 / Hair concept vs. rigged cuts
 
-图示格式参考所提供的《桃祈 · 前发拆分图》。[RouteK 概念图](characters/huanguang/reference/hair-study-routek.webp) 沿用了样例上的尺寸标注。下图为幻光实际分层，采用 434 × 522 像素的前发原图，根点和轴心以模型画布坐标表示。  
-The supplied *Taoqi · Front Hair Breakdown* informed the layout and numbering. The [RouteK study](characters/huanguang/reference/hair-study-routek.webp) retained the example’s size label. The diagram below uses Huanguang’s actual 434 × 522 fringe textures. The pivot and root coordinates are in model space.
+图示格式参考所提供的《桃祈 · 前发拆分图》。[RouteK 概念图](characters/huanguang/reference/hair-study-routek.webp) 沿用了样例上的尺寸标注。下图为幻光实际分层，采用 640 × 600 像素的前发贴图，根点和轴心以模型画布坐标表示。  
+The supplied *Taoqi · Front Hair Breakdown* informed the layout and numbering. The [RouteK study](characters/huanguang/reference/hair-study-routek.webp) retained the example’s size label. The diagram below uses Huanguang’s actual 640 × 600 fringe textures. The pivot and root coordinates are in model space.
 
 ![前发拆分图 / Nine front hair layers](characters/huanguang/reference/forelocks-xy.webp)
 
@@ -95,7 +113,7 @@ Coordinates start at the top left. X increases to the right and Y increases down
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.24.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.25.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 128 |
@@ -103,7 +121,7 @@ Coordinates start at the top left. X increases to the right and Y increases down
 | 后发 / Back hair | 单片变形 / One warped mesh | 底层与八束 / Base and eight locks |
 | 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 九片前发、九片中发 / Nine front and nine temple sections |
 | 显式绑定 / Explicit grip bindings | 0 | 75 |
-| 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组与逐束调整 / Group and per-lock adjustments |
+| 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组变形，发束共用头顶 / Group grids and a common crown |
 
 对比基于提供的源码包 `langcore-source_2.zip`，内含 Studio 1.0.0 和模型 `3.0.0-commercial-nb3-full`。语核酱的呆毛有单独的弹簧。幻光的发束共用前、侧、后三组弹簧，同组发束的摆幅可以不同。  
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.

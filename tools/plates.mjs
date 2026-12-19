@@ -3,7 +3,7 @@
 import sharp from 'sharp'
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {region,stack} from './forelocks.mjs'
+import {stack} from './forelocks.mjs'
 const portrait=fs.readFileSync(process.argv[2])
 process.chdir(fileURLToPath(new URL('../characters/huanguang/',import.meta.url)))
 const rig=JSON.parse(fs.readFileSync('rig.json')),grid=JSON.parse(fs.readFileSync('xy-grid.json'))
@@ -17,39 +17,10 @@ const n2=i=>String(i).padStart(2,'0')
 const badge=(x,y,i,c=ink)=>dot(x,y,21,c)+label(x,y+6,n2(i),18,'#fff',700,'middle')
 const image=(src,x,y,w,h)=>'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" xlink:href="data:image/png;base64,'+src.toString('base64')+'"/>'
 const header=(n,cn,en)=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1280" font-family="Noto Sans CJK SC">'+rect(0,0,W,H,paper)+label(54,53,'HUANGUANG     /     MODEL STUDY     '+n2(n),19,berry,700)+label(54,120,'幻光 · '+cn,49,ink,700)+label(1746,116,en,28,muted,500,'end')+line(54,153,1746,153,rule,2)
-const footer=line(54,1208,1746,1208,rule,2)+label(54,1251,'HGNICK     /     Huanguang Front     1.24',19,ink,600)+label(1746,1251,'Source comparison     /     Misakago · langcore-live2d-studio     /     语核酱 LangCore NB3 v3',18,muted,400,'end')+'</svg>'
+const footer=line(54,1208,1746,1208,rule,2)+label(54,1251,'HGNICK     /     Huanguang Front     1.25',19,ink,600)+label(1746,1251,'Source comparison     /     Misakago · langcore-live2d-studio     /     语核酱 LangCore NB3 v3',18,muted,400,'end')+'</svg>'
 const save=async(s,name)=>sharp(Buffer.from(s+footer)).webp({quality:96,smartSubsample:true}).toFile('reference/'+name+'.webp')
-const locks=rig.parts.filter(p=>p.id.startsWith('hair_bangs')).sort((a,b)=>a.name.localeCompare(b.name))
-const montage=await sharp({create:{width:434,height:522,channels:4,background:'#00000000'}})
- .composite(stack.map(i=>({input:locks[i-1].src}))).png().toBuffer()
-const rgba=await sharp('parts/runtime/hair_bangs.png').ensureAlpha().raw().toBuffer()
-const X=x=>77+(x-35)*2.57,Y=y=>260+(y-15)*2.57
-let s=header(1,'前发拆分图','FRONT HAIR     /     01 + 08')
-s+=rect(54,187,979,987,'#e8e5e4',22)+label(87,239,'正面视图    /    SCREEN LEFT → RIGHT',21,ink,700)+label(998,239,'434 × 522 px',20,muted,400,'end')
-s+=image(montage,X(0),Y(0),434*2.57,522*2.57)
-let edges='',arc=''
-for(let y=15;y<312;y++)for(let x=36;x<395;x++){
- if(rgba[(y*434+x)*4+3]<120)continue
- const a=region(x,y),b=region(x-1,y)
- if(a!==b&&a!==1&&b!==1)edges+='M'+X(x)+' '+Y(y)+'v2.8'
-}
-for(let x=70;x<=360;x++)arc+=(x===70?'M':'L')+X(x)+' '+Y(74+.00205*(x-207)**2)
-for(const [d,w,c] of [[edges,3.8,'#ffffff'],[edges,1.95,'#535068'],[arc,3.4,'#ffffff'],[arc,2,teal]])s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+(d===arc?'stroke-dasharray="9 8"':'')+'/>'
-const markers=[[210,56],[80,155],[115,135],[156,120],[165,195],[215,177],[268,151],[299,133],[347,154]]
 const colors=[ink,'#266479','#217672','#355891','#95612e',berry,'#813e7d','#584588','#235b74']
-markers.forEach(([x,y],i)=>{s+=badge(X(x),Y(y),i+1,colors[i])})
-s+=line(96,1070,151,1070,teal,3,'9 6')+label(169,1078,'发根重叠 / Root overlap',20)+line(540,1070,595,1070,'#535068',3)+label(613,1078,'分束边界 / Cut line',20)
-s+=label(96,1133,'05 为独立原画层。  /  Lock 05 uses its own original texture.',21,muted)
-s+=label(1081,228,'1 片顶发底层  +  8 束刘海',32,ink,700)+label(1745,228,'X, Y  /  px',20,muted,500,'end')
-for(const [i,p] of locks.entries()){
- const a=p.grip?.at??p.pivot, y=258+i*89
- s+=line(1083,y,1745,y,rule)+badge(1106,y+44,i+1,colors[i])+label(1150,y+38,p.nameZh.slice(5),24,ink,700)+label(1150,y+66,p.name.slice(5),19,muted)
- const thumb=await sharp(p.src).trim({threshold:4}).resize(116,71,{fit:'contain',background:'#00000000'}).png().toBuffer()
- s+=rect(1378,y+6,120,77,'#d5d3d6',8)+image(thumb,1380,y+9,116,71)
- s+=label(1741,y+38,a.map(x=>x.toFixed(1)).join(' , '),22,ink,600,'end')+label(1741,y+66,i?'根点 / Root   × '+p.physicsScale.toFixed(2):'固定 / Fixed pivot',17,muted,400,'end')
-}
-s+=rect(1078,1068,668,106,'#f1e5e8',14)+label(1105,1108,'叠放顺序    /    BACK TO FRONT',18,berry,700)+label(1105,1151,stack.map(n2).join('   →   '),21,ink,600)
-await save(s,'forelocks-xy')
+let s
 const meta=await sharp(portrait).metadata()
 if(meta.width!==1000||meta.height!==1530)throw Error('Use a 1000 × 1530 neutral frame')
 const px=x=>206+x*.62,py=y=>219+y*.62
@@ -82,8 +53,8 @@ s+=label(1061,1149,'耳机为头部配件，默认隐藏。   /   Head accessory
 await save(s,'body-xy')
 
 // Trace the visible masks in draw order at the source resolution.
-for(const [letter,section,cn,en,num] of [['M','side','中发','TEMPLE',3],['B','back','后发','BACK',4]]){
- const pieces=rig.parts.filter(p=>p.id.startsWith('hair_'+section+'_')).sort((a,b)=>a.name.localeCompare(b.name))
+for(const [letter,section,cn,en,num] of [['F','bangs','前发','FRONT',1],['M','side','中发','TEMPLE',3],['B','back','后发','BACK',4]]){
+ const pieces=rig.parts.filter(p=>p.id.startsWith('hair_'+section)).sort((a,b)=>a.name.localeCompare(b.name))
  const merged=await sharp({create:{width:640,height:600,channels:4,background:'#00000000'}})
   .composite(stack.map(n=>({input:pieces[n-1].src}))).png().toBuffer()
  const labels=new Uint8Array(640*600)
@@ -109,20 +80,28 @@ for(const [letter,section,cn,en,num] of [['M','side','中发','TEMPLE',3],['B','
  for(let [d,c,w] of [[cuts,'#fff',2.6],[cuts,'#58435e',1.2],[caps,'#fff',2.7],[caps,teal,1.6]]){
   art+='<path d="'+d+'" transform="translate(82,246) scale(1.45)" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'
  }
- const marker=letter==='M'?[[198,212],[135,345],[151,414],[190,365],[213,425],[428,416],[466,351],[497,405],[502,326]]:
-  [[321,110],[67,380],[109,440],[148,367],[196,431],[442,418],[494,363],[537,431],[576,350]]
+ // Find representative centers within the visible regions of each mask.
+ const marker=stack.map((_,idx)=>{
+  const points=[]
+  for(let k=0;k<labels.length;k++)if(labels[k]===idx+1)points.push(k)
+  if(!points.length)throw Error('Missing hair region '+letter+(idx+1))
+  const target=points[Math.floor(points.length*(idx?(.32+.32*(idx%2)):.65))]
+  const row=points.filter(k=>Math.floor(k/640)===Math.floor(target/640))
+  const point=row[Math.floor(row.length/2)]
+  return [point%640, Math.floor(point/640)]
+ })
  for(const [j,[x,y]] of marker.entries())art+=badge(82+x*1.45,246+y*1.45,j+1,colors[j])
  art+=line(90,1093,147,1093,teal,3)+label(163,1101,'根部 / Base',21,ink)+line(356,1093,413,1093,'#58435e',3)+label(430,1101,'分束 / Cut',21,ink)
  art+=label(92,1154,'根点与摆幅   /   Bind coordinates in model pixels, gain per lock',20,muted)
  art+=label(1080,226,letter+'01   +   8 束发丝',30,ink,700)+label(1740,226,'X, Y  /  px',20,muted,500,'end')
  for(const [i,p] of pieces.entries()){
-  const y=256+i*89,a=p.grip.at,b=await sharp(p.src).trim({threshold:7}).resize(111,73,{fit:'contain',background:'#00000000'}).png().toBuffer()
+  const y=256+i*89,a=p.grip?.at??p.pivot,b=await sharp(p.src).trim({threshold:7}).resize(111,73,{fit:'contain',background:'#00000000'}).png().toBuffer()
   art+=line(1082,y,1744,y,rule)+badge(1107,y+45,i+1,colors[i])+label(1146,y+38,i?(i<=4?'画面左':'画面右')+' · '+n2(i+1):cn+'底层',23,ink,700)
   art+=label(1146,y+65,i?(i<=4?'Screen left':'Screen right')+' · '+letter+n2(i+1):'Base',18,muted)+rect(1378,y+6,120,77,'#d5d3d6',8)+image(b,1382,y+8,111,73)
   art+=label(1740,y+38,a.join(' , '),22,ink,600,'end')+label(1740,y+64,i?'摆幅 / Gain × '+p.physicsScale.toFixed(2):'固定 / Fixed',17,muted,400,'end')
  }
  art+=rect(1078,1068,668,106,'#f1e5e8',14)+label(1105,1108,'叠放顺序    /    BACK TO FRONT',18,berry,700)+label(1105,1151,stack.map(n2).join('   →   '),21,ink,600)
- await save(art,section+'-xy')
+ await save(art,(letter==='F'?'forelocks':section)+'-xy')
 }
 s=header(5,'躯干与衣物分层','TORSO     /     08 MESHES')
 const crop=await sharp(portrait).extract({left:245,top:215,width:510,height:605}).png().toBuffer()

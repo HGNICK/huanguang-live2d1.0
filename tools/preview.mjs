@@ -35,5 +35,5 @@ try{
    fs.writeFileSync(dir+'/'+String(i).padStart(3,'0')+'.png',Buffer.from(data.image.split(',')[1],'base64'))
    if(i%15===0 || i===143)console.log(i,JSON.stringify(data.pose))
  }
- fs.writeFileSync(path.join(root,'logs','motion-1.24.csv'),table.join('\n')+'\n')
+ fs.writeFileSync(path.join(root,'logs','motion-1.25.csv'),table.join('\n')+'\n')
 }finally{await browser.close()}

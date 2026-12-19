@@ -6,7 +6,30 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23
+## 幻光 1.25 与 1.24 对比 / Huanguang 1.25 vs. 1.24
+
+2026-12-19 · [1.24 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md) · [复现 / Reproduce](../studio-patch/README.md)
+
+新录像约 0.9 秒可见翻领挡住卷边与两侧翘发。约 6.2–7.0 秒快速反向时，双眼连线随头部明显侧倾。  
+The new 28.86 s capture shows the lapel cutting across the sleeve and sideways tufts around 0.9 s. During the reversal around 6.2–7.0 s the apparent eye line swung from roughly −15° to +16°. Those estimates come from iris positions in the recorded image. Live roll is a separate input from yaw and pitch. The front-follow preset holds roll at zero. Recordings remain private.
+
+| 对比 / Comparison | 检查 / Findings |
+| --- | --- |
+| [发顶 / Crown](crown-1.25.csv) · [图 / Views](hair-1.25.webp) | 正面发顶至眼线 313.29 → 286.29 像素。The neutral crown moved down 27 pixels on the 720 px render. Eye anchors stayed fixed between versions. The matte-color columns also count similar pale highlights and are only a diagnostic. |
+| [十五个头位 / Turns](turns-1.25.csv) · [图 / Views](turns-1.25.webp) | 两版 Studio 结果一致，颈根 X = 500。The 15 pose tables from stock and patched Studio matched to four decimals. The input range represents stylized partial turns. |
+| [袖口 / Cuffs](sleeves-1.25.webp) · [1.24](sleeves-1.24.csv) · [1.25](sleeves-1.25.csv) · [补丁 / Patch](sleeves-1.25-patched.csv) | 静止时被遮挡的袖子采样从 1,995 降到 0。At rest, 471 right and 1,524 left sleeve pixels differed from the unobstructed sleeves in 1.24. Neither 1.25 build had a mismatch in any of six renders. |
+| [发根 / Roots](locks-1.25.csv) · [补丁 / Patch](locks-1.25-patched.csv) | 两个方向检查发根和末端。Both directions tested across 27 meshes. Three bases stay fixed and 24 locks move. |
+| [眼睛 / Eyes](eyes-1.25.csv) · [躯干 / Torso](torso-1.25.csv) · [羽化 / Skin](seams-1.25.csv) | 复查眼部遮罩、上衣跟随与两侧羽化。Retested iris clipping, garment travel and both six-pixel skin transitions. |
+
+袖口测试使用深浅两种背景，分别静止和左右抬臂。独立绘制袖子与外套，限定袖子透明度至少 254、外套至少 220 的重合区，任意颜色通道差超过 3 判定为遮挡。  
+The sleeve check compares the isolated sleeves to the full render at rest and on each arm raise against two backgrounds. It counts pixels with sleeve alpha at least 254 and jacket alpha at least 220. A difference above three in any RGB channel flags an obstruction.
+
+[原版绑定 / Stock layers](layers-1.25-front.csv) · [补丁绑定 / Patched layers](layers-1.25-front-patched.csv) · [逐帧数据 / Frames](motion-1.25.csv) · [模拟视频 / Motion](motion-1.25.mp4)
+
+本地 WebGL 测试与模拟输入。未验证真实摄像头或 VTS。  
+The local renderer used simulated input. These checks do not validate a live camera or VTS.
+
+## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23 (archive)
 
 2026-12-19 · [分层 / Layers](../characters/huanguang/parts/README.md) · [复现 / Reproduce](../studio-patch/README.md)
 

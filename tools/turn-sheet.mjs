@@ -18,12 +18,12 @@ for(const [k,a] of rows.entries()){
  if(k%5===2)check(far<rows[k-1][14]&&rows[k-1][14]<rows[k-2][14],'Intermediate eye width')
  if(k>=5)check(cy-my<rows[k-5][12]-rows[k-5][10],'Chin pitch '+k)
 }
-fs.copyFileSync(dir+'/turns.csv',out+'turns-1.24.csv')
+fs.copyFileSync(dir+'/turns.csv',out+'turns-1.25.csv')
 const label=(x,y,s,size=24,fill='#283246',weight=500,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+s+'</text>'
 const width=2000,height=1396
 let title='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" font-family="Noto Sans CJK SC, sans-serif">'
 title+=label(48,65,'幻光 · 头部九点对比    /    Head turns and pitch',40,'#252b3b',700)
-title+=label(1950,59,'FRONT    /    1.24     •     WEBGL 2',22,'#9a4258',700,'end')
+title+=label(1950,59,'FRONT    /    1.25     •     WEBGL 2',22,'#9a4258',700,'end')
 title+=label(48,110,'同一绑定，颈根固定在 X = 500     /     One rig, fixed neck root. Values below are Studio inputs.',23,'#576578')
 const layers=[]
 for(const [col,i] of [4,3,0,1,2].entries()){
@@ -38,4 +38,4 @@ for(const [col,i] of [4,3,0,1,2].entries()){
 }
 title+=label(48,1345,'HGNICK    /    Huanguang Front      ·      Misakago / LangCore Live2D Studio      ·      语核酱 NB3 Live2D v3',20,'#596175')+'</svg>'
 layers.push({input:Buffer.from(title)})
-await sharp({create:{width,height,channels:3,background:'#fbfaf8'}}).composite(layers).webp({quality:96,smartSubsample:true}).toFile(out+'turns-1.24.webp')
+await sharp({create:{width,height,channels:3,background:'#fbfaf8'}}).composite(layers).webp({quality:96,smartSubsample:true}).toFile(out+'turns-1.25.webp')

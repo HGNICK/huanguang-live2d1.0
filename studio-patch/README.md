@@ -2,6 +2,16 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 幻光 1.25 与原版 Studio 对比 / Huanguang 1.25 vs. supplied Studio
+
+[1.25 累计补丁 / Cumulative patch](huanguang-1.25.patch) · [1.24 旧版说明 / Archived 1.24 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/studio-patch/README.md) · [测试 / Checks](../logs/README.md)
+
+网页读取公用发顶网格、发丝贴图与衣袖顺序。补丁在各发束回弹时增加局部弯曲，发根固定，两侧位移最多各 0.62 个模型单位，静止后归零。  
+The hosted rig carries the shared crown transform, fine strands and sleeve order. The patch applies a small extra bend across a moving lock as it settles. The offset tapers to zero at the root and is capped at 0.62 model unit per edge. A steady spring produces no extra bend.
+
+在原始源码上测试，477 项通过，3 项跳过。  
+Tests on the patched source passed 477 checks and skipped three. The production build completed.
+
 ## 幻光 1.24 与原版 Studio 对比 / Huanguang 1.24 vs. supplied Studio
 
 [1.24 累计补丁 / Cumulative patch](huanguang-1.24.patch) · [测试 / Checks](../logs/README.md) · [原 1.23 说明 / Archived 1.23 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf/studio-patch/README.md)
@@ -32,14 +42,14 @@ The eight locks share a spring and settle at different rates. The headset ignore
 
 [上一版补丁 / 1.21 patch](huanguang-1.21.patch) · [原版说明 / Original 1.21 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/b949cd44fc7d78efa5dd33e22536b78331328840/studio-patch/README.md)
 
-## 幻光 1.24 与干净源码对比 / Apply 1.24 to a clean source tree
+## 幻光 1.25 与干净源码对比 / Apply 1.25 to a clean source tree
 
-在提供的 `langcore-source_2.zip` 全新解压目录中执行，使用 Node 24。仅应用 1.24 累计补丁。  
-Run from a clean extraction of the supplied Studio 1.0.0 archive with Node 24. Apply the cumulative 1.24 patch once. Use a clean archive for this patch and keep a separate unmodified copy for comparison.
+在提供的 `langcore-source_2.zip` 全新解压目录中执行，使用 Node 24。仅应用 1.25 累计补丁。  
+Run from a clean extraction of the supplied Studio 1.0.0 archive with Node 24. Apply the cumulative 1.25 patch once. Use a clean archive for this patch and keep a separate unmodified copy for comparison.
 
 ```sh
-git apply --check /path/to/huanguang-1.24.patch
-git apply /path/to/huanguang-1.24.patch
+git apply --check /path/to/huanguang-1.25.patch
+git apply /path/to/huanguang-1.25.patch
 npm ci
 npm test
 npm run build
@@ -67,10 +77,12 @@ node tools/turns.mjs /path/to/unmodified/langcore-live2d-studio /tmp/turns
 node tools/turns.mjs /path/to/patched/langcore-live2d-studio /tmp/turns-patched
 cmp /tmp/turns/turns.csv /tmp/turns-patched/turns.csv
 node tools/turn-sheet.mjs /tmp/turns
-node tools/studies.mjs /path/to/unmodified/langcore-live2d-studio /tmp/previous /path/to/huanguang-1.23
-node tools/studies.mjs /path/to/unmodified/langcore-live2d-studio /tmp/current
-node tools/studies.mjs /path/to/patched/langcore-live2d-studio /tmp/patched
-node tools/compare.mjs /tmp/previous /tmp/current /tmp/patched
+node tools/turns.mjs /path/to/unmodified/langcore-live2d-studio /tmp/previous-turns /path/to/huanguang-1.24
+node tools/check-crown.mjs /tmp/previous-turns /tmp/turns
+node tools/sleeves.mjs /path/to/unmodified/langcore-live2d-studio /tmp/previous /path/to/huanguang-1.24
+node tools/sleeves.mjs /path/to/unmodified/langcore-live2d-studio /tmp/current
+node tools/sleeves.mjs /path/to/patched/langcore-live2d-studio /tmp/patched
+node tools/wardrobe-study.mjs /tmp/previous-turns /tmp/turns /tmp/previous /tmp/current /tmp/patched
 node tools/preview.mjs /path/to/patched/langcore-live2d-studio /tmp/huanguang-frames
 ```
 

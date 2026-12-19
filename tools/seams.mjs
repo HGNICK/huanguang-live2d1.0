@@ -69,7 +69,10 @@ async function arm(parts,side,atlas){
   const cuff=202+.64*(Math.min(241,x)-172)
   const elbow=254+.55*(Math.min(236,x)-155)
   const rgb=rgba.slice(0,3).map(c=>Math.round(c/rgba[3]))
-  const opacity=Math.round(255*rgba[3]/9)
+  // Let the sewn shoulder join disappear under the hood while keeping
+  // the outer contour, rolled cuff and elbow fully in the foreground.
+  const shoulder=smooth((y-90)/34)
+  const opacity=Math.round(255*rgba[3]/9*shoulder)
   const region=y>elbow?2:y>cuff?1:0
   output[region].set([...rgb,opacity],k)
   if(region>0&&opacity===255&&y-(region===2?elbow:cuff)<4)output[region-1].set([...rgb,255],k)

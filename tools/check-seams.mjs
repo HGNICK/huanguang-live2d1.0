@@ -86,4 +86,4 @@ for(const [side,origin] of [['R',200],['L',1237]]){
  rows.push([side,60,partial,delta,gap,changed,count,extra,lower].join(','))
 }
 console.log(rows.join('\n'))
-fs.writeFileSync('../../logs/seams-1.24.csv',rows.join('\n')+'\n')
+fs.writeFileSync('../../logs/seams-1.25.csv',rows.join('\n')+'\n')

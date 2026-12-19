@@ -6,6 +6,20 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
+## 幻光 1.25 与 1.24 头发及衣袖对比 / Hair and sleeves in 1.25 vs. 1.24
+
+[本次生成素材 / RouteK sheet](../source/routek-hair-1.25.png) · [绑定 / Rig](../rig.json) · [坐标 / Grid](../xy-grid.json) · [1.24 原说明 / Previous notes](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/characters/huanguang/parts/README.md)
+
+先按双眼与下巴校正参考图倾角，再借鉴短发收尖与高光走向。保留幻光的银粉配色与原有短发轮廓。  
+A three-point alignment leveled the reference eyes and placed the chin below their midpoint before the style study. The supplied example informed tip direction and highlight placement. Huanguang keeps its silver-pink palette and short cut.
+
+- 后发原图也画了刘海与两组外翘短束。重设后发上缘与轮廓遮罩，将唯一发顶交给前发。  
+  The old rear texture included a second fringe and two pairs of outward tufts. The new mask recesses the rear layer and leaves the crown with the front row.
+- 前、中、后各九片，每片贴图 640 × 600。三组共用头顶，固定底片与可动发束分开。细丝跟随发束网格。  
+  Each row has a base and eight movable locks at 640 × 600 texels per mesh. Fine highlight and shadow paths run along each lock. The rig keeps 128 parts. Individual painted filaments share the motion of the lock they belong to.
+- [右袖 / Right](detail/arm_R.png) 与 [左袖 / Left](detail/arm_L.png) 连同卷边和上臂在衣襟前，前臂袖口在上臂前。  
+  The short sleeve, turned cuff and upper arm are drawn in front of the lapels. The forearm band stays above them. Only the shoulder cap fades into the hood.
+
 ## 幻光 1.24 与 1.23 分层对比 / Huanguang 1.24 vs. 1.23 construction
 
 [八片定位图 / Eight meshes](../reference/torso-xy.webp) · [坐标 / XY](../xy-grid.json) · [本次 RouteK 参考 / RouteK study](../source/routek-1.24.png) · [验证 / Measurements](../../../logs/seams-1.24.csv)

@@ -1,4 +1,4 @@
-// Huanguang 1.24 · Misakago LangCore Studio NB3 v3 comparison.
+// Huanguang 1.25 · Misakago LangCore Studio NB3 v3 comparison.
 // Register the RouteK sheet on the bind grid, then rasterize rig masks in UV space.
 import sharp from 'sharp'
 import {neckline,feather,panels,lapels} from './seams.mjs'
@@ -35,10 +35,10 @@ async function sheet(file){
 const W=640,H=600,B={x:340,y:0,w:320,h:300}
 const neutral=grid=>Object.fromEntries(Object.entries(grid).map(([k,g])=>[k,{dx:g.dx.map(()=>0),dy:g.dy.map(()=>0)}]))
 const blank=()=>Buffer.alloc(W*H*4)
-async function head(r,lookup,tex,fresh){
+async function head(r,lookup,fresh){
  const face=lookup.face_base,map=r.head9Axis.parts
  // Pull the actual jaw to X=500, not the center of the hair silhouette.
- const skin=blank(),back=blank(),mid=blank(),rearCode=new Uint8Array(W*H),midCode=rearCode.slice()
+ const skin=blank()
  for(let j=0;j<H;j++){
   const y=(j+.5)/2
   // A single analytic cheek and chin contour avoids row-quantized skin edges.
@@ -48,8 +48,6 @@ async function head(r,lookup,tex,fresh){
   const span=y<158?73*Math.sqrt(Math.max(0,1-((158-y)/85)**2)):
     73*Math.pow(Math.max(0,1-f**2.62),.746)
   const sourceHalf=curve(sy,[[99,71],[170,224],[270,300],[370,332],[420,338],[520,326],[620,297],[720,267],[770,249],[820,217],[870,149],[920,46],[935,6]])
-  const cy=89+(y-36)*830/251
-  const my=curve(y,[[76,121],[125,314],[179,526],[221,698],[256,846],[283,951]])
   for(let i=0;i<W;i++){
    const x=(i+.5)/2-160,d=Math.abs(x),side=x>0?1:-1,k=j*W+i
    if(span>0&&d<span+.5){
@@ -68,70 +66,13 @@ async function head(r,lookup,tex,fresh){
     v[3]=Math.round(255*ease((edge+.44)/.88))
     skin.set(v,4*k)
    }
-   if(cy>83&&cy<921){
-    // Recess the central liner behind the jaw. The side silhouette remains free.
-    const sx=lerp(477,516,ease((cy-132)/414))+x*3.12
-    const v=tex(0,sx,cy)
-    const bottom=curve(d,[[0,219],[20,232],[27,254],[41,263],[56,266],[68,245],[78,240],[95,252],[109,250],[155,260]])
-    v[3]=Math.round(v[3]*ease((bottom-y)/1.3))
-    if(v[3]){
-     back.set(v,k*4)
-     const u=clamp((y-108)/156)
-     const t=d+.00165*(y-180)**2-6-6*Math.sin(u*3)
-     let code=y<78+.0034*d*d||d<23?1:t>113?2:t>91?3:t>66?4:5
-     rearCode[k]=code>1&&side>0?11-code:code
-    }
-   }
-   if(y<78||y>283)continue
-   // Register the new pointed locks under the unchanged fringe. Keep the
-   // existing bob length, ear coverage and outer silhouette.
-   const v=clamp((y-76)/207)
-   const inner=curve(y,[[76,32],[104,41],[134,52],[164,60],[186,60],[209,55],[232,48],[262,38],[284,25]])
-   const outer=curve(y,[[76,40],[101,77],[122,91],[156,100],[198,101],[219,97],[240,86],[258,67],[283,27]])
-   const t=(d-inner)/(outer-inner)
-   if(t<-.05||t>1.065)continue
-   const a=curve(my,[[121,1410],[170,1296],[220,1249],[270,1213],[320,1187],[370,1168],[420,1149],[470,1131],[520,1117],[570,1109],[620,1110],[670,1125],[720,1163],[770,1189],[820,1228],[870,1297],[920,1375],[951,1422]])
-   const b=curve(my,[[121,1418],[170,1404],[220,1374],[270,1353],[320,1336],[370,1321],[420,1310],[470,1299],[520,1294],[570,1294],[620,1302],[670,1322],[720,1334],[770,1354],[820,1370],[870,1386],[920,1411],[951,1430]])
-   const u=lerp(b-3,a+2,t)
-   // The highlight on the second lock has its own painted edge.
-   const rightA=curve(my,[[121,1630],[170,1648],[220,1684],[270,1708],[320,1726],[370,1741],[420,1751],[470,1760],[520,1763],[570,1759],[620,1744],[670,1753],[720,1737],[770,1722],[820,1705],[870,1688],[920,1667],[951,1647]])
-   const rightB=curve(my,[[121,1668],[170,1777],[220,1817],[270,1845],[320,1871],[370,1892],[420,1910],[470,1929],[520,1945],[570,1957],[620,1962],[670,1956],[720,1934],[770,1886],[820,1843],[870,1785],[920,1705],[951,1652]])
-   const z=fresh(1,(side<0?u:lerp(rightA+4,rightB-3,t))-1024,my)
-   const main=t<.67&&y>119&&y<234
-   if(main&&z[3]<250){
-    const q=fresh(1,lerp(b-4,a+3,Math.min(.59,Math.max(.05,t)))-1024,my)
-    if(q[3]>246)z.splice(0,4,...q)
-   }
-   // One inner edge, smoothly shaded, with fine tapered streaks.
-   const edge=ease((t+.045)/.056)*ease((1.05-t)/.09)
-   const line=ease((.04-t)/.066)*ease((y-120)/50)
-   const fine=Math.exp(-(((t-.32-.093*Math.sin(5*v))/.014)**2))*Math.sin(v*Math.PI)**2
-   for(let c=0;c<3;c++)z[c]=Math.round(lerp(z[c],[145,66,90][c],line*.56+fine*.17))
-   z[3]=Math.round(z[3]*edge*ease((y-81)/34)*ease((283-y)/6))
-   if(!z[3])continue
-   mid.set(z,k*4)
-   const arc=t+.095*Math.sin(v*4.25)+.02*side
-   const code=y<116+21*t?1:arc>.77?2:arc>.54?3:arc>.26?4:5
-   midCode[k]=code>1&&side>0?11-code:code
   }
  }
  face.src=out('face_clean');face.bounds={...B};face.pivot=[500,255];map.face_base=neutral(map.face_base)
  await dump(skin,W,H,face.src)
  for(const id of Object.keys(map))if(/^hair_(side|back)/.test(id))delete map[id]
- // Neutral coordinates for the new art. Retain the front registration on
- // its own grids, so a new section never inherits the old tilted silhouette.
- const hair=r.head9Axis.groups.hair,refHair=structuredClone(hair.center)
- for(const id of Object.keys(map))if(id.startsWith('hair_bangs')){
-  for(const key in map[id])for(const axis of ['dx','dy']){
-   const a=map[id][key][axis],g=hair.center[axis]
-   // Retain the original front registration in model space.
-   for(let i=0;i<a.length;i++)a[i]+=g[i]*.6
-  }
- }
- for(const key in hair)if(key!=='bounds')for(const axis of ['dx','dy']){
-  hair[key][axis]=hair[key][axis].map((v,i)=>v-refHair[axis][i])
- }
- const cuts=async(src,labels,backRow)=>{
+ // Preserve the registered layer IDs. fitHair binds the new common UVs.
+ const cuts=backRow=>{
   const items=[]
   for(const n of stack){
    const col=Math.min(n,11-n),sgn=n<6?-1:1,side=sgn<0?'R':'L'
@@ -145,26 +86,12 @@ async function head(r,lookup,tex,fresh){
    const item={id,name,nameZh:tag+' · '+(backRow?'后发':'中发')+(n===1?'底层':(sgn<0?'画面左':'画面右')+(col-1)),group:'hair',
     src:out(id),meshCols:32,meshRows:36,bounds:{...B},pivot:[500+sgn*tip,ty],opacity:1,visible:true,
     physicsScale:gain,grip:{part:'face_base',at:[500+sgn*root,ry]}}
-   const mask=Buffer.alloc(W*H)
-   // Overpaint only under a nearer opaque piece, up to 6 bind pixels.
-   for(let k=0;k<mask.length;k++)if(labels[k]===n)mask.fill(1,Math.max(0,k-12),k+13)
-   const buf=Buffer.from(src)
-   for(let k=0;k<labels.length;k++){
-    if(labels[k]===n)continue
-    if(src[k*4+3]===255&&stack.indexOf(labels[k])>stack.indexOf(n)){
-     let overlap=false
-     for(let j=k-12*W;j<=k+12*W;j+=W)if(mask[j]){overlap=true;break}
-     if(overlap)continue
-    }
-    buf.fill(0,k*4,k*4+4)
-   }
-   await dump(buf,W,H,item.src)
    map[id]=neutral(map.face_base)
    items.push(item)
   }
   return items
  }
- return [await cuts(back,rearCode,true),await cuts(mid,midCode,false)]
+ return [cuts(true),cuts(false)]
 }
 async function body(p){
  // The fitted collar and armholes come from the aligned original. Both
@@ -339,9 +266,9 @@ async function eyes(r,l){
  }
 }
 export async function rebuild(r){
- const l=Object.fromEntries(r.parts.map(p=>[p.id,p])),tex=await sheet('source/routek-1.23.jpg')
+ const l=Object.fromEntries(r.parts.map(p=>[p.id,p]))
  const fresh=await sheet('source/routek-1.24.png')
- const [back,mid]=await head(r,l,tex,fresh)
+ const [back,mid]=await head(r,l,fresh)
  const torso=await body(l.body_inner)
  await panels(l)
  await lapels(l)
@@ -362,16 +289,6 @@ export async function rebuild(r){
   }
   if(id==='face_base')parts.push(...back)
   if(id==='hair_bangs')parts.push(...mid)
-  if(id==='hair_bangs_wisp'){
-   const {data,info:{width,height}}=await sharp(p.src).ensureAlpha().raw().toBuffer({resolveWithObject:true})
-   for(let j=0;j<height;j++)for(let i=0;i<width;i++){
-    const k=(j*width+i)*4
-    data[k+3]=Math.round(data[k+3]*ease((252-j)/32))
-   }
-   p.src=out(id)
-   p.pivot=[480,160]
-   await dump(data,width,height,p.src)
-  }
   if(id==='headphones'){
    // Equalize cup centers at native resolution. Taper out before the hoop.
    const {data,info:{width,height}}=await sharp(p.src).ensureAlpha().raw().toBuffer({resolveWithObject:true})
@@ -389,6 +306,10 @@ export async function rebuild(r){
   parts.push(p)
  }
  r.bust={left:[547,410],right:[453,410],radius:[84,102],amount:.68}
- r.parts=parts.map((p,zIndex)=>({...p,zIndex}))
+ // Draw the sleeve as one articulated assembly across the lapel, under the forearm band.
+ const upper=parts.filter(p=>p.id.startsWith('arm_'))
+ const ordered=parts.filter(p=>!upper.includes(p))
+ ordered.splice(ordered.findIndex(p=>p.id==='hand_R'),0,...upper)
+ r.parts=ordered.map((p,zIndex)=>({...p,zIndex}))
  if(r.parts.length!==128)throw Error('Part budget '+r.parts.length)
 }
