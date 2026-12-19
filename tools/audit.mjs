@@ -42,7 +42,7 @@ try{
   let tested=0,moving=0
   for(const p of rig.parts){
    const m=mesh[p.id]
-   if(!p.visible){assert.equal(p.id,'headphones');rows.push([p.id,0,'off','','','','','',p.clipBy,p.grip?.part,p.src].join(','));continue}
+   if(!p.visible){assert.ok(p.id==='headphones'||p.src.startsWith('parts/segments/')&&p.id.includes('base'));rows.push([p.id,0,'off','','','','','',p.clipBy,p.grip?.part,p.src].join(','));continue}
    assert.ok(m?.vertices>0&&Number.isFinite(m.shift)&&m.hi>0,p.id)
    // A planted shoe may remain stationary throughout the patched sweep.
    // It still has to pass the isolated visibility test like every other layer.
@@ -53,23 +53,23 @@ try{
    tested++
   }
   assert.ok(moving>=100)
-  assert.equal(locks.length,54)
+  assert.equal(locks.length,102)
   assert.equal(eyes.length,21);assert.equal(motion.length,20)
   for(const [prefix,columns,results] of [
    ['eyes','open,gaze,iris_pixels_R,iris_pixels_L,height_R,height_L,leaks,holes,dy_render_px',eyes],
    ['torso','part,x,y,bust_y,bust_x,dx,dy',motion]
-  ])fs.writeFileSync(path.join(root,'logs',prefix+'-1.25'+tag+'.csv'),[columns,...results.map(a=>a.join(','))].join('\n')+'\n')
+  ])fs.writeFileSync(path.join(root,'logs',prefix+'-1.26'+tag+'.csv'),[columns,...results.map(a=>a.join(','))].join('\n')+'\n')
   for(const [id,{x,y}] of Object.entries(meshGrid)){
    if(mesh[id])assert.equal(x.length*y.length,mesh[id].vertices,id)
    for(const v of [x,y])assert.ok(v.every((k,i)=>Number.isFinite(k)&&(!i||k>v[i-1])),id)
   }
   if(!patched)fs.writeFileSync(path.join(root,'characters/huanguang/xy-grid.json'),JSON.stringify({version:rig.version,...frame,parts:meshGrid},null,2).replace(/\[[-\d\s,.e+]+\]/g,s=>s.replace(/\s/g,''))+'\n')
-  fs.writeFileSync(path.join(root,'logs','locks-1.25'+tag+'.csv'),['id,row_input,root_error,tip_travel',...locks.map(r=>r.join(','))].join('\n')+'\n')
+  fs.writeFileSync(path.join(root,'logs','locks-1.26'+tag+'.csv'),['id,row_input,root_error,tip_travel',...locks.map(r=>r.join(','))].join('\n')+'\n')
   assert.equal(camera.length,9)
   const grid=['angle_x,angle_y,neck_x,iris_R_x,iris_R_y,iris_L_x,iris_L_y,height_difference',
    ...camera.map(row=>row.map(x=>+x.toFixed(5)).join(','))]
-  fs.writeFileSync(path.join(root,'logs','camera-1.25'+tag+'.csv'),grid.join('\n')+'\n')
-  fs.writeFileSync(path.join(root,'logs','layers-1.25-front'+tag+'.csv'),rows.join('\n')+'\n')
+  fs.writeFileSync(path.join(root,'logs','camera-1.26'+tag+'.csv'),grid.join('\n')+'\n')
+  fs.writeFileSync(path.join(root,'logs','layers-1.26-front'+tag+'.csv'),rows.join('\n')+'\n')
   if(sheet)fs.writeFileSync(sheet,Buffer.from((await page.evaluate(()=>window.portrait())).split(',')[1],'base64'))
   console.log('Front',tested,'visible layers,',moving,'deformed, nine poses and return checked')
  }

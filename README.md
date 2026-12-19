@@ -8,13 +8,13 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.25.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.26.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 128 |
-| 头发 / Hair sections | 5 | 27 |
-| 后发 / Back hair | 单片变形 / One warped mesh | 底层与八束 / Base and eight locks |
-| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 九片前发、九片中发 / Nine front and nine temple sections |
+| 头发 / Hair sections | 5 | 51 |
+| 后发 / Back hair | 单片变形 / One warped mesh | 底层、八束及八细束 / Base, eight locks and eight filaments |
+| 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 前发与中发各十七片 / Seventeen each in the fringe and temples |
 | 显式绑定 / Explicit grip bindings | 0 | 75 |
 | 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组变形，发束共用头顶 / Group grids and a common crown |
 
@@ -23,7 +23,16 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 [版本摘要 / Release summaries](logs/versions.md) · [分层图 / Layer maps](logs/design.md) · [检查日志 / Tests](logs/README.md) · [源码与许可 / Source and license](studio-patch/README.md)
 
-## 幻光改动与渲染对比 / What changed in Huanguang
+## 幻光正视与素体对比 / Dressed front and mannequin
+
+[正视 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual) · [素体 / Mannequin](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-base&mode=manual) · [1.26.0 记录与测试 / Notes and tests](logs/README.md#v1-26-0) · [源码补丁 / Studio patch](studio-patch/README.md)
+
+默认显示服装。选择「幻光 · 素体」单独查看十七片关节模型。网页端请开启九轴和正视跟随，独立肘部控制需要本地补丁。  
+Front opens dressed. Select **Huanguang · Mannequin** for the 17-piece base. Enable nine-axis motion and Front camera follow on the hosted site. Independent elbows require the local patch.
+
+![正视、素体与叠加 / Front, mannequin, overlap and default](logs/base-1.26.webp)
+
+## 幻光改动与渲染对比 / What changed in Huanguang (1.24–1.25)
 
 幻光使用一套正视绑定。颈根与躯干中线位于 X = 500，耳机暂时隐藏。以下截图均为幻光，左栏为 1.24，右栏为 1.25。  
 Huanguang uses one Front rig. The neck and torso share the X = 500 centerline. The headset stays off. Both columns show Huanguang, with 1.24 on the left and 1.25 on the right.
@@ -71,13 +80,13 @@ The motion clip uses scripted input in the patched local renderer. The hosted pr
 
 ## 版本对比与更新索引 / Versions and changes
 
-[逐版摘要与快照 / Summaries and snapshots for all 29 versions](logs/versions.md) · [1.22–1.24 图文存档 / Illustrated archive](logs/overview-1.22-1.24.md)
+[逐版摘要与快照 / Summaries and snapshots for all 30 versions](logs/versions.md) · [1.22–1.24 图文存档 / Illustrated archive](logs/overview-1.22-1.24.md)
 
 点版本号直达更新详情。Select a version to jump to its update notes.
 
 | 阶段 / Focus | 版本详情 / Release details |
 | --- | --- |
-| 正视与分层 / Front rig | [1.25.0](logs/README.md#v1-25-0) · [1.24.0](logs/README.md#v1-24-0) · [1.23.0](logs/README.md#v1-23-0) · [1.22.0](logs/README.md#v1-22-0) · [1.21.0](logs/README.md#v1-21-0) |
+| 正视与分层 / Front rig | [1.26.0](logs/README.md#v1-26-0) · [1.25.0](logs/README.md#v1-25-0) · [1.24.0](logs/README.md#v1-24-0) · [1.23.0](logs/README.md#v1-23-0) · [1.22.0](logs/README.md#v1-22-0) · [1.21.0](logs/README.md#v1-21-0) |
 | 面捕与表情 / Face | [1.20.0](logs/history-through-1.20.md#v1-20-0) · [1.19.0](logs/history-through-1.20.md#v1-19-0) · [1.18.0](logs/history-through-1.20.md#v1-18-0) · [1.17.0](logs/history-through-1.20.md#v1-17-0) · [1.16.0](logs/history-through-1.20.md#v1-16-0) · [1.15.0](logs/history-through-1.20.md#v1-15-0) · [1.14.0](logs/history-through-1.20.md#v1-14-0) |
 | 姿态与物理 / Motion | [1.13.0](logs/history-through-1.20.md#v1-13-0) · [1.12.0](logs/history-through-1.20.md#v1-12-0) · [1.11.0](logs/history-through-1.20.md#v1-11-0) · [1.10.0](logs/history-through-1.20.md#v1-10-0) · [1.9.0](logs/history-through-1.20.md#v1-9-0) · [1.8.0](logs/history-through-1.20.md#v1-8-0) · [1.7.0](logs/history-through-1.20.md#v1-7-0) · [1.6.0](logs/history-through-1.20.md#v1-6-0) |
 | 角色包 / Artwork | [1.5.0](logs/history-through-1.20.md#v1-5-0) · [1.4.0](logs/history-through-1.20.md#v1-4-0) · [1.3.0](logs/history-through-1.20.md#v1-3-0) · [1.2.1](logs/history-through-1.20.md#v1-2-1) · [1.2.0](logs/history-through-1.20.md#v1-2-0) · [1.1.2](logs/history-through-1.20.md#v1-1-2) · [1.1.1](logs/history-through-1.20.md#v1-1-1) · [1.1.0](logs/history-through-1.20.md#v1-1-0) · [1.0.0](logs/history-through-1.20.md#v1-0-0) |

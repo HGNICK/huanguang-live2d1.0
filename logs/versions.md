@@ -17,6 +17,7 @@ Select a version for its notes or a commit for its files. The table covers Huang
 
 | 详情 / Details | 幻光更新 | Huanguang changes | 快照 / Snapshot |
 | --- | --- | --- | --- |
+| [1.26.0](README.md#v1-26-0) | 十七片素体、细发束、五官与九轴。 | Mannequin, filament motion, face and nine poses. | [绑定 / Rig](../characters/huanguang/rig.json) |
 | [1.25.0](README.md#v1-25-0) | 统一发顶，收拢翘发，让短袖盖住翻领。 | One crown, tapered hair strands and sleeves that overlap the lapels. | [ce482cd](https://github.com/HGNICK/huanguang-live2d1.0/tree/ce482cde20c7ec314c7f140c54c9e56c1318d232) |
 | [1.24.0](README.md#v1-24-0) | 修正俯仰与转头透视，重画眼睑，躯干拆为八片。 | Foreshortened the far eye, refined the jaw and eyelids, and split the torso into eight meshes. | [9acf1d3](https://github.com/HGNICK/huanguang-live2d1.0/tree/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e) |
 | [1.23.0](README.md#v1-23-0) | 前、中、后发各九片，分离躯干、衣物和遮罩。 | Split the bob into three rows of nine meshes and separated torso, clothing and eye masks. | [4f8250b](https://github.com/HGNICK/huanguang-live2d1.0/tree/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf) |

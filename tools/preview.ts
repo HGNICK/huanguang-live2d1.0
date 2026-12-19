@@ -1,6 +1,6 @@
 import {HuanguangCamera} from './src/engine/huanguangCamera'
 import {Live2DPhysicsEngine,hgDelays} from './src/engine/physics'
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.25.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.26.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -39,7 +39,7 @@ window.draw=i=>{
   const wink=1-Math.min(1,1.35*wave(2.15,.56))
   const p={...def,ParamAngleX:3.5+26*x,ParamAngleY:4+24*y,ParamAngleZ:22*x,
     ParamBodyAngleZ:10*x,ParamBodyPosX:x,ParamEyeBallX:.84*x,ParamEyeBallY:.55*y,ParamEyeLOpen:blink,ParamEyeROpen:blink*wink,ParamArmL:.48*wave(3.5,1.1),ParamArmR:.34*wave(4.36,1.21),
-    ParamMouthOpenY:.56*wave(.74,.44)+.31*wave(1.20,.33)+.41*wave(2.45,.52),ParamMouthForm:.3,ParamCheek:.18}
+    ParamMouthOpenY:.56*wave(.74,.44)+.31*wave(1.20,.33)+.41*wave(2.45,.52),ParamMouthFunnel:.87*wave(2.45,.52),ParamMouthForm:.3,ParamCheek:.18}
   camera.step(p,1/48,t<5.36,'webcam')
   data=engine.update(1/48,p,cfg,false)
  }
@@ -58,7 +58,7 @@ window.draw=i=>{
  const surface=at('body_chest_L_skin',547,410)
  const waist=at('body_torso',500,554)
  const metrics=[i,l[1]-right[1],sc[1],support[1],waist[0],waist[1],data.ParamEyeLOpen,data.ParamEyeROpen,surface[1]]
- if(!metrics.every(Number.isFinite)||Math.abs(metrics[1]+2*1.04*(raw.eyeLCenter[0]-500)/84*data.ParamAngleX*data.ParamAngleY/900)>.045||Math.abs(sc[1]-support[1])>.12||Math.abs(sc[1]-surface[1])>.12||Math.abs(waist[0]-500)>.02)throw Error('motion check '+metrics)
+ if(!metrics.every(Number.isFinite)||Math.abs(metrics[1])>.045||Math.abs(sc[1]-support[1])>.12||Math.abs(sc[1]-surface[1])>.12||Math.abs(waist[0]-500)>.02)throw Error('motion check '+metrics)
  ctx.fillStyle='#eff4fc';ctx.fillRect(0,0,720,720)
  ctx.drawImage(document.querySelector('canvas'),0,0)
  return {metrics,pose:Array.from(hgDelays.get(data).slice(14,18)),image:result.toDataURL(),error:r.gl.getError()}

@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.25.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.26.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -89,7 +89,7 @@ window.draw=(i)=>{
    if(r.gl.getError()!==r.gl.NO_ERROR)throw Error('WebGL error')
   }
   const strands=r.parts.filter(m=>m.meta.group==='hair')
-  if(strands.length!==27)throw Error('Expected a base and eight locks per row')
+  if(strands.length!==51)throw Error('Expected a base and sixteen moving pieces per row')
   const rest=new Map(strands.map(m=>[m.meta.id,point(m.meta.id,m.meta.pivot)]))
   const anchors=[['body_shirt',453,410],['body_shirt',547,410],['body_chest_R',453,410],['body_chest_L',547,410],
    ['body_chest_R_skin',453,410],['body_chest_L_skin',547,410],['body_inner',500,280],['body_torso',500,554],['body_shorts',500,638],['body_shorts',500,700]]
@@ -161,7 +161,7 @@ window.draw=(i)=>{
     ParamEyeBallDiffY:.8,...evaluateAgentKeyframes(follow.keyframes,.5)}
    r.render(tracked,opts)
    const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
-   const expected=2*1.04*(raw.eyeLCenter[0]-500)/84*(x*y/900)
+   const expected=0
    if(Math.abs(a[1]-b[1]-expected)>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
    for(const [id,y] of [['body_inner',410],['body_inner',638],['body_inner',700]]){
     const [x0]=point(id,[500,y])

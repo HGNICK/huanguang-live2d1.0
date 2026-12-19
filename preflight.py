@@ -34,19 +34,19 @@ def inspect_pack(root, character):
     hp=by_id['headphones']
     require(hp['group']=='accessory' and hp.get('attach')=='head' and hp['grip']['part']=='face_base','Head mount')
     require(hp['pivot'][0]==hp['grip']['at'][0]==axis,'Headset center')
-    front=[p for p in parts if p['id'].startswith('hair_bangs')]
+    front=[p for p in parts if p['id'].startswith('hair_bangs') and not p['id'].endswith('_fine26')]
     require([int(p['name'][:2]) for p in front]==[1,2,9,3,5,7,4,6,8],'Forelock order')
     require(front[0]['physicsScale']==0 and all(p['grip']['part']=='hair_bangs' and p['physicsScale']>0 for p in front[1:]),'Root bindings')
     for name in ('hair_side_', 'hair_back_'):
         row=[p for p in parts if p['id'].startswith(name)]
-        require(len(row)==9 and len([p for p in row if p['physicsScale']>0])==8 and
+        require(len(row)==17 and len([p for p in row if p['physicsScale']>0])==16 and
                 all(p['grip']['part']=='hair_bangs' for p in row), name+' incomplete')
-    require({p['id'] for p in parts if p['id'].startswith('body_')}==
+    require({p['id'] for p in parts if p['id'].startswith('body_') and not p['id'].startswith('body_base_')}==
             {'body_inner','body_torso','body_chest_R','body_chest_L','body_chest_R_skin','body_chest_L_skin','body_shirt','body_shorts'},'Torso separation')
     for side in ('R','L'):
         jacket=max(p['zIndex'] for p in parts if p['id'].startswith('jacket_torso_'))
-        upper=[p['zIndex'] for p in parts if p['id'].startswith('arm_'+side)]
-        require(len(upper)==3 and jacket<min(upper) and max(upper)<by_id['sleeve_'+side]['zIndex'],side+' sleeve occlusion')
+        upper=[p['zIndex'] for p in parts if p['id'].startswith('arm_'+side) and not p['id'].endswith('_base')]
+        require(len(upper)==2 and jacket<min(upper) and max(upper)<by_id['sleeve_'+side]['zIndex'],side+' sleeve occlusion')
         panel=by_id['body_chest_'+side]
         require(panel['zIndex']<by_id['body_shirt']['zIndex'] and
                 panel['pivot']==rig['bust']['left' if side=='L' else 'right'],side+' panel registration')
@@ -110,7 +110,7 @@ def inspect_pack(root, character):
         values = {v for k,v in gaze.items() if k.endswith(direction)}
         require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
     require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
-    require(rig['version']=='1.25.0','Patch version mismatch')
+    require(rig['version']=='1.26.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']
@@ -146,7 +146,7 @@ def inspect_pack(root, character):
             require(by_id[name+'_'+side]['pivot']==[500+sign*span,y],joint)
         bottom=0
         for p in parts:
-            if not p['id'].startswith('shoe_'+side): continue
+            if p['id']!='shoe_'+side: continue
             with Image.open(pack.parent/p['src']) as tex:
                 box=tex.convert('RGBA').getchannel('A').point(lambda a: 255 if a>=128 else 0).getbbox()
                 if box: bottom=max(bottom,p['bounds']['y']+(box[3]-.5)*p['bounds']['h']/tex.height)
@@ -179,8 +179,29 @@ def inspect_export(root):
 
 if __name__=='__main__':
     root = Path(__file__).resolve().parent
-    require(read(root/'langcore.json')['characters']==[{'id':'huanguang','pack':'characters/huanguang/pack.json'}],
-            'Only the front rig should be selectable')
+    entries=read(root/'langcore.json')['characters']
+    require([c['id'] for c in entries]==['huanguang','huanguang-base'],'Dressed front must come first')
+    folder=root/'characters/huanguang'
+    preview=read(asset(root,entries[1]['pack']))
+    require(preview['id']=='huanguang-base','Base pack')
+    a=read(folder/'rig.json')
+    b=read(asset(folder,preview['rig']))
+    base={p['id'] for p in b['parts'] if p['visible']}
+    require(len(base)==17 and len(a['parts'])==128,'Base or rig count')
+    for p in b['parts']:
+        if p['visible']:
+            require(p['src']=='parts/segments/'+p['id']+'.png' and 'base' in p['id'] and
+                    p['id']!='face_base' and not p.get('grip'),'Base depends on outfit')
+        p['visible']=p['id'] not in base and p['id']!='headphones'
+    require(a==b,'Preview should change only visibility')
+    parts={p['id']:p for p in a['parts']}
+    fine=[p for p in a['parts'] if p['id'].endswith('_fine26')]
+    require(len(fine)==24 and parts['nose']['clipBy']=='face_base','Filaments and nose')
+    for p in fine:
+        parent=parts[p['id'][:-7]]
+        require(p['grip']==parent['grip'] and p['pivot']==parent['pivot'] and
+                p['physicsScale']>parent['physicsScale']>0 and p['src']!=parent['src'],p['id'])
+    print('17 isolated base meshes, 24 paired filaments, dressed default')
     inspect_pack(root,'huanguang')
     if len(sys.argv)>1:
         inspect_export(Path(sys.argv[1]))

@@ -7,12 +7,16 @@
     "ja": "幻光",
     "ko": "환광"
   },
-  "description": "Huanguang 1.25 · one upright front rig, 27 hair meshes, segmented torso, X-Y grid. Headset hidden.",
+  "description": "Huanguang 1.26 · dressed Front by default, optional 17-piece mannequin, 51 hair meshes.",
   "author": "HGNICK",
   "characters": [
     {
       "id": "huanguang",
       "pack": "characters/huanguang/pack.json"
+    },
+    {
+      "id": "huanguang-base",
+      "pack": "characters/huanguang/pack-base.json"
     }
   ],
   "plugins": [

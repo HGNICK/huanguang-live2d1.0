@@ -19,15 +19,15 @@ export function turnGrid(r){
    const yaw=x*(1-.06*Math.abs(y)),turn=Math.abs(yaw)
    // Move the bridge farther than the temples. Foreshorten the far eye
    // without changing the relation between lids, masks and catchlights.
-   face.dx[i]=snap(yaw*([12,27,32,30][j]-17*q)-turn*14*u)
-   face.dy[i]=snap(-y*([1,13,9,0][j]-4*q)-x*y*1.04*u)
+   face.dx[i]=snap(yaw*([12,27,32,30][j]-15*q)-turn*11*u)
+   face.dy[i]=snap(-y*([1,13,9,0][j]-4*q))
    // The cheek rim turns less than the tip of the chin. On looking up
    // the lower jaw lags behind the mouth. On looking down it foreshortens.
    skull.dx[i]=snap(yaw*([4,26,33,30][j]-[4,23,30,23][j]*q)-turn*5*u)
-   skull.dy[i]=snap(-y*([0,11,11,-5][j]-3*q)-x*y*.86*u+Math.max(0,-y)*1.4)
-   // Same world-space field for all 27 layers. Separate parallax grids
+   skull.dy[i]=snap(-y*([0,11,11,-5][j]-3*q)+Math.max(0,-y)*1.4)
+   // Same world-space field for all hair layers. Separate parallax grids
    // previously pulled the side roots away from the edge of the crown.
-   hair.dx[i]=snap(x*([1,18,31,22][j]-[1,25,38,26][j]*q)-turn*2*u)
+   hair.dx[i]=snap(x*([1,18,30,24][j]-[1,25,38,26][j]*q)-turn*2*u)
    hair.dy[i]=snap(y*([2,-5,-7,2][j]+4*q))
   }
   for(const set of Object.values(h.parts))set[key]=structuredClone(set.center)

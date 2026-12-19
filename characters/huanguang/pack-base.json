@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "huanguang-base",
+  "order": 101,
+  "accent": "#ed819c",
+  "assetBase": ".",
+  "rig": "rig-base.json",
+  "avatar": {
+    "candidates": [
+      "parts/segments/base_head.png"
+    ],
+    "badgeStyle": "icon"
+  },
+  "i18n": {
+    "en": {
+      "name": "Huanguang · Mannequin",
+      "studioTitle": "Huanguang · Mannequin",
+      "tagline": "17-piece base",
+      "featureHint": "Check left and right arm motion.",
+      "keywords": "huanguang 幻光"
+    },
+    "zh-CN": {
+      "name": "幻光 · 素体",
+      "studioTitle": "幻光 · 素体",
+      "tagline": "17 片独立素体",
+      "featureHint": "测试两侧手臂与肘部。",
+      "keywords": "huanguang 幻光"
+    },
+    "zh-TW": {
+      "name": "幻光 · 素体",
+      "studioTitle": "幻光 · 素体",
+      "tagline": "17 片独立素体",
+      "featureHint": "测试两侧手臂与肘部。",
+      "keywords": "huanguang 幻光"
+    },
+    "ja": {
+      "name": "Huanguang · Mannequin",
+      "studioTitle": "Huanguang · Mannequin",
+      "tagline": "17-piece base",
+      "featureHint": "Check left and right arm motion.",
+      "keywords": "huanguang 幻光"
+    },
+    "ko": {
+      "name": "Huanguang · Mannequin",
+      "studioTitle": "Huanguang · Mannequin",
+      "tagline": "17-piece base",
+      "featureHint": "Check left and right arm motion.",
+      "keywords": "huanguang 幻光"
+    }
+  },
+  "render": {
+    "lashBend": true,
+    "mouthLine": true,
+    "bangsShadow": {
+      "alpha": 0,
+      "offsetY": 1
+    },
+    "eyeGaze": {
+      "irisX": 1.9,
+      "irisUpY": 1.15,
+      "irisDownY": 1.15,
+      "pupilX": 1.9,
+      "pupilUpY": 1.15,
+      "pupilDownY": 1.15,
+      "highlightMainX": 1.9,
+      "highlightMainY": 1.15,
+      "highlightSubX": 1.9,
+      "highlightSubY": 1.15
+    }
+  }
+}

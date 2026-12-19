@@ -1,9 +1,11 @@
-// Huanguang 1.25 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.26 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
 import sharp from 'sharp'
 import {turnGrid} from './turn-grid.mjs'
+import {segments} from './segments.mjs'
+import {refine} from './filaments.mjs'
 import {fitHair} from './hair-uv.mjs'
 import {rebuild} from './rebuild.mjs'
 import {align,register} from './align.mjs'
@@ -152,6 +154,9 @@ for(const group of [...Object.values(rig.head9Axis.groups),...Object.values(rig.
  for(const pose of Object.keys(group))if(pose!=='bounds')group[pose]=structuredClone(group.center)
 await rebuild(rig)
 await fitHair(rig)
+const ids=await segments(rig)
+await refine(rig)
 turnGrid(rig)
 write('rig.json',rig)
+write('rig-base.json',{...rig,parts:rig.parts.map(p=>({...p,visible:ids.includes(p.id)}))})
 console.log(rig.parts.length+' meshes')

@@ -1,6 +1,6 @@
 import {HuanguangCamera} from './src/engine/huanguangCamera'
 import {Live2DPhysicsEngine,hgDelays} from './src/engine/physics'
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.25.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.26.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -37,7 +37,7 @@ window.draw=i=>{
    return point(id,[cx+14,cy])[0]-point(id,[cx-14,cy])[0]
  })
  if(x<0)widths.reverse()
- const metrics=[x,y,r.fLiveNeckBaseX,...point('eye_R_iris',raw.eyeRCenter),...point('eye_L_iris',raw.eyeLCenter),...point('face_base',[500,207]),...point('mouth_closed',raw.mouthCenter),...point('face_base',[500,253]),...widths]
+ const metrics=[x,y,r.fLiveNeckBaseX,...point('eye_R_iris',raw.eyeRCenter),...point('eye_L_iris',raw.eyeLCenter),...point('nose',[500,207]),...point('mouth_closed',raw.mouthCenter),...point('face_base',[500,253]),...widths]
  copy.fillStyle='#eef2f8';copy.fillRect(0,0,720,720);copy.drawImage(canvas,0,0)
  return {metrics,image:target.toDataURL(),error:r.gl.getError()}
 }}

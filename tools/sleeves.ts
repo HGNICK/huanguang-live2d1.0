@@ -59,7 +59,7 @@ window.draw=i=>{
  copy.fillStyle=i<3?'#201d27':'#fff'
  copy.fillRect(0,0,720,720);copy.drawImage(canvas,0,0)
  const prev=r.parts.map(m=>m.meta.visible)
- const sleeve=pass(id=>/^(arm|sleeve)_/.test(id)),jacket=pass(id=>id.startsWith('jacket_torso_'))
+ const sleeve=pass(id=>!id.endsWith('_base')&&/^(arm|sleeve)_/.test(id)),jacket=pass(id=>id.startsWith('jacket_torso_'))
  for(let side=0;side<2;side++){
   let overlap=0,bad=0
   for(let k=0;k<buf.length;k+=4){

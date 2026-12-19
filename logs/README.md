@@ -8,6 +8,63 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="v1-26-0"></a>
+
+## 幻光 1.26 与 1.25 对比 / Huanguang 1.26 vs. 1.25
+
+2026-12-19 · [1.25 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/5fcae00982eff7cd8a275ef58c83127484fc2b9c) · [补丁 / Patch](../studio-patch/huanguang-1.26.patch)
+
+### 素体与服装 / Mannequin and clothing
+
+![素体与默认服装 / Mannequin and clothing](base-1.26.webp)
+
+素体共十七片，头、颈、胸廓、腰、骨盆及两侧上臂、前臂、手、大腿、小腿、脚。默认显示原服装，素体预设只切换可见性。  
+The 17 independently drawn pieces cover the blank head, neck, thorax, waist, pelvis and six pieces per side. The [base preset](../characters/huanguang/rig-base.json) changes only visibility. Both rigs use the [same coordinates](../characters/huanguang/xy-grid.json).
+
+原图颈部与兜帽、内衬混合，手脚各处也带有服饰。原图完整保留在着装层。  
+The original body_inner includes neck, hood and jacket lining. The short sleeve and fold occupy arm textures. Glove fabric shares the hand artwork with fingertips. Shorts hems, stockings and bands occur on leg meshes. All mixed art stays in the dressed set. To fit the 128-part import limit, 42 detail slots were recovered by combining adjacent pieces with identical transforms. The individual source textures remain in parts/detail. Those trims now share runtime visibility with their parent.
+
+![左右肘 / Independent elbow test](elbows-1.26.webp)
+
+- [关节 / Joints](joints-1.26.csv) · 28° 单肘测试，另一只手腕位移为零。A 28° bend moved the driven wrist 100.57 model units. The idle wrist stayed fixed and the glove and base wrist coincided on both sides. The dedicated base pack matched isolated base pixels.
+- [袖口 / Sleeves](sleeves-1.26.csv) · 六组无遮挡。All six overlap checks passed. At 800 × 1224, the dressed body below row 240 differed from 1.25 by 0.106 per RGBA channel on average over the union of nontransparent pixels. Forcing all base pieces on exposed 46 pixels at rest (combined alpha above 128, outfit alpha below 32). The default hides the base to prevent edge bleed.
+
+### 细发与五官 / Filaments and face
+
+![表情对照 / Expression comparison](face-1.26.webp)
+
+前、中、后发各一片底层、八束主发和八束细发。每组共用弹簧，发根固定。鼻尖从脸部独立出来，调整虹膜反光、瞳孔和圆唇开口。  
+Each of 24 moving locks now has a separately masked edge strand sharing its root and spring. Finer painted lines within these 48 moving pieces still share a mesh. Three stationary bases bring the total to 51. The patch shares each pair’s delay and adds a bounded response on reversal. The nose now has its own face-clipped mesh. A dark pupil, lower iris reflection and small four-point catchlight preserve the blue anime eyes. The rounded mouth is wider, with softer teeth and lip opacity.
+
+- [发束 / Stock](locks-1.26.csv) · [补丁 / Patched](locks-1.26-patched.csv) · 102 measurements per renderer across both input signs. All grip errors below 0.005 model units.
+- [眼睛 / Stock](eyes-1.26.csv) · [补丁 / Patched](eyes-1.26-patched.csv) · 21 aperture and gaze combinations per renderer, zero iris leaks and holes.
+- [图层 / Stock](layers-1.26-front.csv) · [补丁 / Patched](layers-1.26-front-patched.csv) · 110 visible layers responded to individual visibility checks. [躯干 / Stock torso](torso-1.26.csv) · [补丁 / Patched](torso-1.26-patched.csv)
+
+### 九轴与回中 / Nine poses and recentering
+
+![九轴 / Nine poses](turns-1.26.webp)
+
+取消对角转头时附加的眼线倾斜，缓和远眼压缩。补丁保留独立肘部和直立姿势，降低面捕转向速度上限。  
+The diagonal grid no longer adds roll. The far eye compresses less during yaw. The local camera limits yaw/pitch to 23°/19° with maximum speeds of 99°/s and 84°/s. The Front camera preset holds roll and torso drift at zero. The front artwork supports partial turns.
+
+[原版九点 / Stock](camera-1.26.csv) · [补丁九点 / Patched](camera-1.26-patched.csv) · [十五个头位 / 15 poses](turns-1.26.csv). Neck X stayed at 500. Both iris centers stayed level at all nine endpoints. The local Studio build passed 477 tests, skipped three and built successfully. These measurements use scripted WebGL input. The private capture informed the visual review only. Live tracking and VTS remain unverified.
+
+### 复现 / Reproduce
+
+Use the [Studio instructions](../studio-patch/README.md) and run from this repository with Node 24, Sharp 0.35.6, esbuild, Playwright, Chromium, Python 3 and Pillow. OLD points to the baseline character repository, STOCK and STUDIO to clean and patched extractions of the supplied archive.
+
+```sh
+node tools/audit.mjs "$STOCK"
+node tools/audit.mjs "$STUDIO" --patched
+python preflight.py
+node logs/tests/render.mjs "$STUDIO" /tmp/old "$OLD"
+node logs/tests/render.mjs "$STUDIO" /tmp/new
+node logs/tests/check-poses.mjs /tmp/new /tmp/old
+node tools/turns.mjs "$STUDIO" /tmp/turns
+node tools/sleeves.mjs "$STUDIO" /tmp/sleeves
+node logs/tests/plates.mjs /tmp/old /tmp/new /tmp/turns
+```
+
 <a name="v1-25-0"></a>
 
 ## 幻光 1.25 与 1.24 对比 / Huanguang 1.25 vs. 1.24

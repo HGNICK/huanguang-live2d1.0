@@ -2,6 +2,25 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 幻光 1.26 与原版 Studio 对比 / Huanguang 1.26 vs. supplied Studio
+
+[1.26 累计补丁 / Cumulative patch](huanguang-1.26.patch) · [测试 / Checks](../logs/README.md#v1-26-0)
+
+在提供的 Studio 1.0.0 干净源码上只应用 1.26 补丁。使用 Node 24。  
+Use Node 24 in a clean extraction of the supplied Studio 1.0.0 source. Apply the cumulative 1.26 patch once.
+
+```sh
+git apply --check /path/to/huanguang-1.26.patch
+git apply /path/to/huanguang-1.26.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
+导入 HGNICK/huanguang-live2d1.0，选择正视或素体。  
+Import HGNICK/huanguang-live2d1.0 and select Front or Mannequin. The older patches and instructions below remain available for comparison.
+
 ## 幻光 1.25 与原版 Studio 对比 / Huanguang 1.25 vs. supplied Studio
 
 [1.25 累计补丁 / Cumulative patch](huanguang-1.25.patch) · [1.24 旧版说明 / Archived 1.24 instructions](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/studio-patch/README.md) · [测试 / Checks](../logs/README.md)
