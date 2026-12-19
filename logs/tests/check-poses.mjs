@@ -42,4 +42,6 @@ if(old){
  console.log('Dressed body mean absolute RGBA error (0–255)',err/total/4,'forced overlay exposed pixels',outside)
 }
 console.log(rows.join('\n'))
-fs.writeFileSync(new URL('../joints-1.26.csv',import.meta.url),rows.join('\n')+'\n')
+const version=JSON.parse(fs.readFileSync(new URL('../../characters/huanguang/rig.json',import.meta.url))).version
+assert.match(version,/^\d+\.\d+\.\d+$/)
+fs.writeFileSync(new URL('../joints-'+version.split('.').slice(0,2).join('.')+'.csv',import.meta.url),rows.join('\n')+'\n')

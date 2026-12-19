@@ -2,6 +2,22 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
+## 幻光 1.27 与原版 Studio 对比 / Huanguang 1.27 vs. supplied Studio
+
+[1.27 累计补丁 / Cumulative patch](huanguang-1.27.patch) · [检查结果 / Test results](../logs/README.md#v1-27-0)
+
+请在提供的 Studio 1.0.0 干净源代码上仅应用 1.27 补丁。该补丁支持 1.25、1.26 和 1.27 模型。
+Use a clean copy of the supplied Studio 1.0.0 source and Node 24. This patch includes the earlier changes and enables the Huanguang controls for 1.25.0, 1.26.0 and 1.27.0. Apply it once.
+
+```sh
+git apply --check /path/to/huanguang-1.27.patch
+git apply /path/to/huanguang-1.27.patch
+npm ci
+npm test
+npm run build
+npm run dev
+```
+
 ## 幻光 1.26 与原版 Studio 对比 / Huanguang 1.26 vs. supplied Studio
 
 [1.26 累计补丁 / Cumulative patch](huanguang-1.26.patch) · [测试 / Checks](../logs/README.md#v1-26-0)

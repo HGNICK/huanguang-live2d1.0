@@ -8,6 +8,64 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="v1-27-0"></a>
+
+## 幻光 1.27 与 1.26 发束对比 / Huanguang hair in 1.27 vs. 1.26
+
+2026-12-19 · [1.26.0 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/eafbd9cfe2f442aea4526ac21a6b964216d504e7) · [十五个头位 / Fifteen poses](hair-turns-1.27.webp) · [逐片检查 / Mesh checks](hair-1.27.csv)
+
+[六秒动作 / Six seconds of scripted motion](motion-1.27.mp4) · [逐帧测量 / Frame measurements](motion-1.27.csv) · [头位数据 / Pose measurements](turns-1.27.csv)
+
+![幻光正视发束对比 / Front hair comparison](hair-1.27.webp)
+
+使用 Routek Nano Banana 3 将幻光头发分为三组，再依次生成后发、两侧鬓发和发顶刘海。保留银粉配色，细化侧发的粉色渐变、刘海高光和发束内的细线。
+Routek Nano Banana 3 separated the hair using the existing rig as a guide. Three successive calls painted the [rear](../characters/huanguang/source/back-1.27.png), [temples](../characters/huanguang/source/side-1.27.png) and [crown with fringe](../characters/huanguang/source/bangs-1.27.png). Each PNG is registered at the rig’s 640 × 600 texture resolution.
+
+每组对应原有的十七个网格。仅按 UV 坐标更新颜色，不手动切层。新增的发丝细节随所属网格运动。
+Each generated section supplies color to 17 existing meshes. The [mapping tool](../tools/apply-hair-1.27.mjs) preserves every alpha value and blends the original paint back in where API coverage fades. New painted lines move with their parent meshes. The rig retains three fixed bases, 24 locks and 24 companion filaments.
+
+### 幻光本地检查 / Local Huanguang checks
+
+- 两套绑定均保留 128 个部件。除版本号外，绑定数据完全相同。所有非头发贴图保持原样。
+  Both 128-part manifests match the baseline except for the version. All non-hair textures match byte for byte.
+- 51 个网格共 338,001 个像素改变颜色，透明度变化为零。
+  Across the 51 textures, 338,001 nontransparent pixels changed RGB. Zero alpha values changed.
+- 在同一补丁版 Studio 中对照十五个头位。颈部、虹膜、鼻、嘴、下巴坐标和眼宽记录一致。
+  The same local patched Studio produced identical landmark and eye-width measurements for all 15 poses. No hosted import or VTS session was used for this release.
+- 在 1.27 补丁中启用关节、正视与延迟控制。双向测试中，48 片发束移动，三片底层固定，发根偏差为零。
+  The 1.27 Studio patch recognizes the new version for joint control, upright posture and hair delay. Both sway directions matched the 1.26 [lock measurements](locks-1.27-patched.csv) exactly. All 48 moving pieces responded, three bases stayed fixed and measured root separation was zero. The [visibility check](layers-1.27-front-patched.csv) detected all 110 enabled layers.
+- 素体与双肘测试结果与 1.26 一致。强制显示素体和服装时仍有 46 个轮廓像素露出。默认着装状态下隐藏素体。
+  The mannequin render and [elbow measurements](joints-1.27.csv) match 1.26. The forced overlap test still shows 46 exposed pixels at 800 × 1224. The default dressed preset hides the mannequin.
+- Studio 构建成功，477 项通过，3 项跳过。
+  Studio built successfully. 477 tests passed and three were skipped.
+
+复测使用 1.26.0 仓库副本和 1.27 版 [Studio 补丁](../studio-patch/README.md)。
+Use the 1.26.0 checkout as BASE and the 1.27-patched Studio directory as STUDIO. Run from the project root with the existing Node 24, Sharp, esbuild, Chromium and Playwright setup.
+
+```sh
+node tools/turns.mjs "$STUDIO" before "$BASE"
+node tools/turns.mjs "$STUDIO" after
+node logs/tests/hair-1.27.mjs before after "$BASE"
+node tools/audit.mjs "$STUDIO" --patched
+node tools/preview.mjs "$STUDIO" frames
+```
+
+### 幻光发色与分层复测 / Reproduce the Huanguang hair pass
+
+已保存的三张贴图足以离线重建此次发色。下列命令会在当前工作副本中更新 51 张运行时贴图，使用独立的 1.26.0 副本作为输入。
+Rebuild the 51 runtime textures offline with the three saved paints. This command writes into the current checkout. Supply the separate 1.26.0 baseline as its input.
+
+```sh
+node tools/apply-hair-1.27.mjs "$BASE"
+```
+
+如需重新生成，先用 `--prepare` 检查输入。只有 `--generate` 会发送请求。密钥通过环境变量提供，私有文件及生成目录保留在仓库外。
+For a fresh pass, use the [generator](../tools/generate-hair-1.27.mjs) with a new output directory outside the repository. The [prompts](../tools/hair-prompts-1.27.json) use the three published hair groups only.
+
+- `--prepare` composites the four reference PNGs locally.
+- `--generate` reads `ROUTEK_API_KEY` from the environment and makes four billable calls in sequence. It stops on a failed response. Inspect the new layers before replacing any saved paint.
+- `--replay CACHE` reads saved responses offline. Replay reproduced all three release PNGs byte for byte. A fresh generation may differ.
+
 <a name="v1-26-0"></a>
 
 ## 幻光 1.26 与 1.25 对比 / Huanguang 1.26 vs. 1.25
