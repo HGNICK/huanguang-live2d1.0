@@ -27,13 +27,13 @@ try{
  await page.waitForFunction(()=>window.draw!==undefined)
  const dir=process.argv[3]
  fs.mkdirSync(dir,{recursive:true})
- const table=['frame,iris_dy,shirt_y,chest_y,waist_x,waist_y,eye_L_open,eye_R_open']
+ const table=['frame,iris_dy,shirt_y,chest_y,waist_x,waist_y,eye_L_open,eye_R_open,skin_y']
  for(let i=0;i<144;i++){
    const data=await page.evaluate(i=>window.draw(i),i)
    if(data.error)throw Error(data.error)
    table.push(data.metrics.map(v=>+v.toFixed(5)).join(','))
    fs.writeFileSync(dir+'/'+String(i).padStart(3,'0')+'.png',Buffer.from(data.image.split(',')[1],'base64'))
-   if(i%15===0 || i===179)console.log(i,JSON.stringify(data.pose))
+   if(i%15===0 || i===143)console.log(i,JSON.stringify(data.pose))
  }
- fs.writeFileSync(path.join(root,'logs','motion-1.23.csv'),table.join('\n')+'\n')
+ fs.writeFileSync(path.join(root,'logs','motion-1.24.csv'),table.join('\n')+'\n')
 }finally{await browser.close()}

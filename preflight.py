@@ -42,7 +42,7 @@ def inspect_pack(root, character):
         require(len(row)==9 and len([p for p in row if p['physicsScale']>0])==8 and
                 all(p['grip']['part']=='face_base' for p in row), name+' incomplete')
     require({p['id'] for p in parts if p['id'].startswith('body_')}==
-            {'body_inner','body_torso','body_chest_R','body_chest_L','body_shirt','body_shorts'},'Torso separation')
+            {'body_inner','body_torso','body_chest_R','body_chest_L','body_chest_R_skin','body_chest_L_skin','body_shirt','body_shorts'},'Torso separation')
     for side in ('R','L'):
         panel=by_id['body_chest_'+side]
         require(panel['zIndex']<by_id['body_shirt']['zIndex'] and
@@ -62,6 +62,18 @@ def inspect_pack(root, character):
             'Missing face pose')
     for pose in poses.values():
         require(len(pose['dx']) == len(pose['dy']) == 16, 'Invalid face grid')
+    for group in ('head', 'face', 'hair'):
+        grids = rig['head9Axis']['groups'][group]
+        require(len({json.dumps(grids[key]) for key in poses}) == 9, group+' has duplicate poses')
+        for key in poses:
+            for channel in ('dx', 'dy'):
+                d = grids[key][channel]
+                require(len(d) == 16 and all(abs(v) <= 48 for v in d), group+' invalid control')
+                require(key != 'center' or all(v == 0 for v in d), group+' neutral drift')
+        for left,right in [('left','right'), ('upLeft','upRight'), ('downLeft','downRight')]:
+            for channel,sign in [('dx', -1), ('dy', 1)]:
+                require(all(abs(v-sign*grids[right][channel][i^3])<.0001
+                            for i,v in enumerate(grids[left][channel])), group+' asymmetric '+left)
     camera = read(asset(root, 'plugins/camera.json'))
     require([m['id'] for m in camera['motions']]==['front'], 'Expected one camera control')
     follow = camera['motions'][0]
@@ -95,7 +107,7 @@ def inspect_pack(root, character):
         values = {v for k,v in gaze.items() if k.endswith(direction)}
         require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
     require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
-    require(rig['version']=='1.23.0','Patch version mismatch')
+    require(rig['version']=='1.24.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']

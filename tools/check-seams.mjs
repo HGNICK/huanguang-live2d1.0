@@ -7,8 +7,8 @@ import {neckline,feather,smooth} from './seams.mjs'
 process.chdir(fileURLToPath(new URL('../characters/huanguang/',import.meta.url)))
 const read=name=>sharp(name).ensureAlpha().raw().toBuffer()
 const layer=name=>read('parts/detail/'+name+'.png')
-const [src,under,shirt,api]=await Promise.all([layer('torso-bind'),layer('body_inner'),layer('body_shirt'),read('source/routek-panels-1.23.png')])
-const rows=['side,columns,partial_alpha_texels,max_rgb_delta,max_composite_delta,contour_mismatches,disc_pixels,extended_arm_pixels']
+const [src,under,waist,api]=await Promise.all([layer('torso-bind'),layer('body_inner'),layer('body_torso'),read('source/routek-panels-1.23.png')])
+const rows=['side,columns,partial_alpha_texels,max_rgb_delta,max_composite_delta,contour_mismatches,disc_pixels,extended_arm_pixels,lower_partial_alpha']
 assert.equal(feather,6)
 for(const [side,origin] of [['R',200],['L',1237]]){
  const disc=await read('reference/panel-'+side+'.png'),mesh=await layer('body_chest_'+side)
@@ -38,7 +38,8 @@ for(const [side,origin] of [['R',200],['L',1237]]){
   }
  }
  assert.ok(extra>900,'No restored shoulder or elbow')
- let delta=0,gap=0,partial=0
+ const shirt=await layer('body_chest_'+side+'_skin')
+ let delta=0,gap=0,partial=0,lower=0
  // Inspect the complete exposed cut. Beyond the sampled span the jacket
  // meets the shirt and the armhole has its own six-pixel overlap.
  for(let n=0;n<60;n++){
@@ -66,8 +67,23 @@ for(const [side,origin] of [['R',200],['L',1237]]){
   assert.ok(samples>=5 && samples<=8,'Alpha strip at '+x)
   partial+=samples
  }
+ // Match the lower chest/abdomen cut to its independent stationary backing.
+ for(let n=0;n<70;n++){
+  const x=416+(side==='R'?-n-1:n)
+  for(let y=360;y<381;y++){
+   const v=(379-.0016*(x-416)**2-y)/Math.hypot(1,.0032*(x-416))
+   if(v<=0||v>=6)continue
+   const k=((y-110)*312+x-260)*4,j=(y*832+x)*4,b=((y-288)*328+x-252)*4
+   assert.equal(shirt[k+3],Math.round(255*smooth(v/6)))
+   assert.equal(waist[b+3],255)
+   if(!shirt[k+3]||shirt[k+3]===255)continue
+   for(let c=0;c<3;c++)delta=Math.max(delta,Math.abs(waist[b+c]-src[j+c]),Math.abs(shirt[k+c]-src[j+c]))
+   lower++
+  }
+ }
+ assert.ok(lower>360)
  assert.equal(delta+gap,0)
- rows.push([side,60,partial,delta,gap,changed,count,extra].join(','))
+ rows.push([side,60,partial,delta,gap,changed,count,extra,lower].join(','))
 }
 console.log(rows.join('\n'))
-fs.writeFileSync('../../logs/seams-1.23.csv',rows.join('\n')+'\n')
+fs.writeFileSync('../../logs/seams-1.24.csv',rows.join('\n')+'\n')

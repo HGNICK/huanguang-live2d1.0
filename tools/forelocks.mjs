@@ -30,6 +30,19 @@ export async function splitForelocks(rig,append,out){
  const p=rig.parts.find(t=>t.id==='hair_bangs'),wisp=rig.parts.find(t=>t.id==='hair_bangs_wisp')
  const {data,info:{width:w,height:h}}=await sharp(p.src).ensureAlpha().raw().toBuffer({resolveWithObject:true})
  if(w!==434||h!==522)throw Error('Unexpected fringe source size')
+ // Taper paired light and shadow strokes along the existing lock directions.
+ // Draw in the uncut UVs so strand boundaries retain identical shading.
+ const curves=[[201,52,173,107,190,176,211,199],[182,58,145,94,143,151,146,179],
+  [222,47,250,72,267,132,272,178],[227,64,254,119,238,214,221,289],
+  [242,62,266,71,292,113,303,164],[161,56,126,75,103,114,96,159],
+  [202,95,206,171,190,214,224,289],[269,61,304,85,317,121,326,144]]
+ const stroke=curves.map(([x,y,a,b,c,d,e,f],i)=>
+  '<path d="M'+x+' '+y+' C'+a+' '+b+' '+c+' '+d+' '+e+' '+f+' Q'+(c+2)+' '+d+' '+x+' '+y+'" fill="'+(i%2?'#b68b98':'#fffdf4')+'" opacity="'+(i%2?.16:.39)+'"/>').join('')
+ const detail=await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="434" height="522">'+stroke+'</svg>')).ensureAlpha().raw().toBuffer()
+ for(let k=0;k<data.length;k+=4)if(data[k+3]&&detail[k+3]){
+  const t=detail[k+3]/255
+  for(let n=0;n<3;n++)data[k+n]=Math.round((1-t)*data[k+n]+t*detail[k+n])
+ }
  const labels=Uint8Array.from({length:w*h},(_,j)=>region(j%w,Math.floor(j/w)))
  const map=rig.head9Axis.parts
  for(const n of stack){

@@ -6,9 +6,22 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
+## 幻光 1.24 与 1.23 分层对比 / Huanguang 1.24 vs. 1.23 construction
+
+[八片定位图 / Eight meshes](../reference/torso-xy.webp) · [坐标 / XY](../xy-grid.json) · [本次 RouteK 参考 / RouteK study](../source/routek-1.24.png) · [验证 / Measurements](../../../logs/seams-1.24.csv)
+
+- [右侧 / R](detail/body_chest_R_skin.png) 与 [左侧 / L](detail/body_chest_L_skin.png) 各自从 [对位原图 / Source](detail/torso-bind.png) 取色。两侧皮肤与颈部、腹部分开，上下交界各羽化六个原图像素。  
+  Both skin layers use the aligned source colors. They overlap the neck and abdomen through six-pixel alpha ramps at native resolution. The shirt covers the central area.
+- [右圆片 / R](../reference/panel-R.png) 与 [左圆片 / L](../reference/panel-L.png) 沿用原轮廓。左右皮肤、左右支撑片、上衣、领口内衬、腹部和短裤各自绑定。  
+  Each fitted support keeps its 1.23 contour. The two skin meshes, two supports, shirt, neck and lining, abdomen and shorts have separate bindings.
+- 保留 1.23 手臂补绘，肩部和肘部按遮挡轮廓延展，袖口固定在 (346, 499) 和 (654, 499)。鞋头与鞋面合并，保持 128 片。  
+  Hidden arm areas were inferred from the 1.23 repair atlas. Sleeve joins use the two grid points above. Each toe cap now travels with its shoe upper, leaving room for both skin meshes within 128 layers.
+- 本次参考图用于鬓角及高光，保留三组共 27 片短发，耳机关闭。  
+  The new study guides the temple locks and highlights. All three hair rows keep their original roots and the headset remains hidden.
+
 ## 幻光 1.23 原始素材与补绘对比 / Huanguang 1.23 source and reconstruction
 
-[原始对位图 / Aligned torso](detail/torso-bind.png) · [部件索引 / Torso map](../reference/torso-xy.webp) · [补绘图 / Repair atlas](../source/routek-panels-1.23.png) · [发型参考 / Hair atlas](../source/routek-1.23.jpg) · [虹膜参考 / Iris](../source/routek-iris-1.23.jpg)
+[原始对位图 / Aligned torso](detail/torso-bind.png) · [部件索引 / Torso map](https://github.com/HGNICK/huanguang-live2d1.0/blob/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf/characters/huanguang/reference/torso-xy.webp) · [补绘图 / Repair atlas](../source/routek-panels-1.23.png) · [发型参考 / Hair atlas](../source/routek-1.23.jpg) · [虹膜参考 / Iris](../source/routek-iris-1.23.jpg)
 
 下表按角色自身分左右。两片保留 API 原始轮廓，运行贴图在顶部增加透明区域，用于连到原来的颈部固定点。  
 The table uses character sides. The runtime textures add a transparent strip above both API cutouts so the original neck grip stays within each mesh.

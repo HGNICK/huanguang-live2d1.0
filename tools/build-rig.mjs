@@ -1,8 +1,9 @@
-// Huanguang 1.23 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
+// Huanguang 1.24 / Misakago LangCore NB3 v3. Run with Node 24 + sharp 0.35.6.
 // The source 1.18 rig and original PNGs remain intact. A region's children share
 // the original mesh and joint space so the boundary follows the same deformation.
 import fs from 'node:fs'
 import sharp from 'sharp'
+import {turnGrid} from './turn-grid.mjs'
 import {rebuild} from './rebuild.mjs'
 import {align,register} from './align.mjs'
 import {place} from './xy.mjs'
@@ -142,27 +143,13 @@ for(const p of rig.parts){
 rig.parts=parts
 await align(rig)
 place(rig)
-rig.version='1.23.0'
+rig.version='1.24.0'
 rig.expressionAxes={openMouth:0,closedMouth:0}
 rig.faceTurn={chinHeight:1.01}
-rig.head9Axis.parallaxScale=0
-for(const section of ['groups','parts'])for(const g of Object.values(rig.head9Axis[section])){
- for(const pose of Object.keys(g)){
-  if(pose==='bounds')continue
-  g[pose]=structuredClone(g.center)
-  if(section==='groups'){
-   // Match the neutral front mesh at every key. The renderer already
-   // carries the head 0.035 eye spans horizontally on the neck joint.
-   // Allow a small extra shift of the features inside the silhouette.
-   // Counter part of the native 5.11-unit pitch lift, leaving a modest nod.
-   const x=/left/i.test(pose)?-1:/right/i.test(pose)?1:0
-   const y=/up/i.test(pose)?-1:/down/i.test(pose)?1:0
-   const face=g===rig.head9Axis.groups.face
-   g[pose].dx=g[pose].dx.map(d=>+(d+x*(face?1.1:.25)).toFixed(5))
-   g[pose].dy=g[pose].dy.map(d=>+(d-y*(face?1.95:2.35)).toFixed(5))
-  }
- }
-}
+// Register only the neutral hair grids before fitting the new artwork.
+for(const group of [...Object.values(rig.head9Axis.groups),...Object.values(rig.head9Axis.parts)])
+ for(const pose of Object.keys(group))if(pose!=='bounds')group[pose]=structuredClone(group.center)
 await rebuild(rig)
+turnGrid(rig)
 write('rig.json',rig)
 console.log(rig.parts.length+' meshes')

@@ -45,24 +45,19 @@ function interp(x,points){
 async function arm(parts,side,atlas){
  const mirror=side==='L',old=272,w=304,h=740,sign=mirror?-1:1
  const layers=['','_fold','_upper_arm'].map(end=>parts['arm_'+side+end])
- const input=await Promise.all(layers.map(p=>sharp(p.src).ensureAlpha().raw().toBuffer()))
- const output=input.map(()=>Buffer.alloc(w*h*4))
+ const output=layers.map(()=>Buffer.alloc(w*h*4))
  // Match the shoulder, sleeve turn, lower cuff and elbow separately. Downsample
  // in premultiplied colour so the transparent side never contributes matte RGB.
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const k=(y*w+(mirror?w-1-x:x))*4,o=(y*old+(mirror?old-1-x:x))*4
-  if(x<old)for(let n=0;n<3;n++)input[n].copy(output[n],k,o,o+4)
-  if(y<86||y>373||x<169)continue
-  const inner=interp(y,[[86,251],[96,266],[110,271],[138,265],[153,266],[194,256],[238,245],[268,248],[300,242],[322,236],[350,234]])
-  // The original upper arm included a stray sliver of the elbow band.
-  // Remove that sliver behind the independent sleeve before filling in.
-  const cut=317+.326*(x-176)
-  if(y>=cut)output[2].fill(0,k,k+4)
-  const edge=feather+smooth((y-296)/12)*9
-  const mix=Math.max(smooth((x-inner+edge)/edge),smooth((y-cut+feather)/feather))
-  if(!mix)continue
-  const v=interp(y,[[86,934],[207,1316],[252,1492],[301,1681],[340,1812],[372,1893]])
-  const u=193+(x-151)*interp(y,[[86,3.73],[145,3.48],[206,3.55],[252,3.6],[296,3.58],[302,3.6]])+interp(y,[[301,0],[317,17],[330,20]])
+  const k=(y*w+(mirror?w-1-x:x))*4
+
+  if(y<82||y>376||x<142)continue
+  // Use a single registered source all the way through the fold.
+  // Splicing two versions along the inner edge left a notch in the cuff.
+  const v=interp(y,[[82,919],[86,934],[207,1316],[252,1492],[301,1681],[340,1812],[372,1893]])
+  // Seat the reconstructed elbow inside the forearm band as it turns.
+  const taper=smooth((y-309)/52)
+  const u=193+(x-151)*3.55+interp(y,[[86,46],[128,31],[176,10],[207,0],[259,0],[302,7],[320,22],[340,39],[370,65]])+(x-199)*taper*.55
   const rgba=[0,0,0,0]
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
    const t=4*((Math.round(v)+j)*2048+(mirror?2047:0)+sign*(Math.round(u)+i))
@@ -70,20 +65,40 @@ async function arm(parts,side,atlas){
    for(let n=0;n<3;n++)rgba[n]+=atlas[t+n]*a
    rgba[3]+=a
   }
-  const ink=output.reduce((a,b)=>a+b[k+3],0)
-  if(rgba[3]<.02)continue
-  const piece=y>254+.55*(Math.min(236,x)-155)?2:y>202+.64*(Math.min(241,x)-172)?1:0
-  const dest=output[piece]
-  const opacity=rgba[3]/9
-  const blend=ink?mix*opacity:1
-  if(ink&&!dest[k+3])continue
-  for(let n=0;n<3;n++)dest[k+n]=Math.round(dest[k+n]*(1-blend)+rgba[n]/rgba[3]*blend)
-  dest[k+3]=Math.max(dest[k+3],Math.round(255*opacity*mix))
+  if(rgba[3]<.05)continue
+  const cuff=202+.64*(Math.min(241,x)-172)
+  const elbow=254+.55*(Math.min(236,x)-155)
+  const rgb=rgba.slice(0,3).map(c=>Math.round(c/rgba[3]))
+  const opacity=Math.round(255*rgba[3]/9)
+  const region=y>elbow?2:y>cuff?1:0
+  output[region].set([...rgb,opacity],k)
+  if(region>0&&opacity===255&&y-(region===2?elbow:cuff)<4)output[region-1].set([...rgb,255],k)
  }
  for(let n=0;n<layers.length;n++){
   const p=layers[n],b=p.bounds
   if(mirror)b.x-=b.w*(w-old)/old
   b.w*=w/old
   await write(output[n],w,h,p.src)
+ }
+}
+
+// Fade the abrupt flat tops into the backing fabric. Keep the low hems at
+// their painted coordinates and let the zipper enter along the torso edge.
+export async function lapels(parts){
+ for(const side of ['R','L'])for(const suffix of ['','_lapel','_zip_edge','_hem']){
+  const p=parts['jacket_torso_'+side+suffix]
+  const {data,info:{width:w,height:h}}=await sharp(p.src).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const dest=Buffer.alloc(data.length)
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const ramp=smooth((y-49)/67)
+   const shift=(side==='L'?14:-1.5)*(1-smooth((y-125)/145))
+   const u=x-shift,i=Math.floor(u),t=u-i
+   if(i<0||i>w-2)continue
+   const k=4*(y*w+x),j=4*(y*w+i),a=data[j+3]*(1-t),b=data[j+7]*t
+   if(!(a+b))continue
+   for(let c=0;c<3;c++)dest[k+c]=Math.round((data[j+c]*a+data[j+c+4]*b)/(a+b))
+   dest[k+3]=Math.round((a+b)*ramp)
+  }
+  await write(dest,w,h,p.src)
  }
 }

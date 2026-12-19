@@ -6,7 +6,39 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22
+## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23
+
+2026-12-19 · [分层 / Layers](../characters/huanguang/parts/README.md) · [复现 / Reproduce](../studio-patch/README.md)
+
+对照两次面捕录像。较新录像约 3.0 秒出现翻领缺口，5.15 秒双眼连线偏斜，11.2 秒闭眼时仍有蓝边。录像与参考图未公开。  
+Both captures showed roll. In the newer recording the lapel had a notch around 3.0 s, the eyes tilted around 5.15 s and a blue sliver persisted near closure around 11.2 s. These are observations from video, without tracking telemetry. Recordings remain private.
+
+| 检查 / Check | 结果 / Result |
+| --- | --- |
+| [眼睑 / Eyes](eyes-1.24.csv) · [补丁 / Patched](eyes-1.24-patched.csv) | 七档开度 × 三个视向，无漏色或空洞。21 poses per build, no detected leaks or holes, no visible iris at full closure. |
+| [姿态 / Poses](camera-1.24.csv) · [补丁 / Patched](camera-1.24-patched.csv) | 颈部 X = 500，单轴双眼等高，对角差小于 0.85。The neck stayed at X = 500. Pure turns and nods kept both eyes level. Combined yaw and pitch produced less than 0.85 model unit of vertical separation. |
+| [羽化 / Feather](seams-1.24.csv) | 上缘 752 个半透明像素，原图色差为零。Across 60 columns per side, 752 upper and 797 lower partial-alpha samples. Upper RGB and composite deltas were zero against the aligned source. Neither panel changed at 50% coverage. |
+| [1.23](coverage-1.23.csv) · [1.24](coverage-1.24.csv) · [补丁 / Patched](coverage-1.24-patched.csv) | 静止时内衬低于 245 的像素从 1986 降为 0。At rest, lining pixels below alpha 245 fell from 1,986 to zero. Skin, lapels and lining reached minimum alpha 255 inside the tested windows across six renders in both current builds. |
+| [绑定 / Stock](layers-1.24-front.csv) · [补丁 / Patched](layers-1.24-front-patched.csv) | 128 片，启用 127 片。127 visible meshes deformed in stock. The patch moved 117 and planted 10 shoe meshes. The headset remains hidden. |
+
+**九点与中间姿态 / Key poses and intermediate turns**
+
+[渲染图 / Rendered views](turns-1.24.webp) · [十五组坐标 / Fifteen poses](turns-1.24.csv)
+
+三排对应抬头、平视、低头。每排正面、斜侧、最大转向各一次，补测反方向。固定颈根，脸部、下颌及头发分别变形，斜向转动额外修正眼线。  
+The diagram supplied the three elevations and three yaw magnitudes. The four diagonal keys include pitch-dependent foreshortening. The two intermediate turns per row test interpolation. Hair and jaw follow different curves over a stationary neck.
+
+- 平视时远眼采样宽度从 28 缩至 23.36 和 18.72。The level far-eye sample span fell from 28 to 23.36 to 18.72 units. The near span remained within 0.06 of 28.
+- 正视时从抬头到低头，嘴到下巴的距离从 30.64 变为 23.06 和 16.87。The frontal mouth-to-chin distance measured 30.64, 23.06 and 16.87 units from top to bottom.
+- 鼻、嘴、下巴的采样点横向差小于 0.5。Nose, mouth and chin samples stayed within 0.5 unit horizontally. The stock and patched coordinate tables matched to four decimal places.
+- 单一正视图的侧转有范围限制。The widest pose is a stylized partial turn. Pitch changes the visible lower jaw using the existing art.
+
+[眼部六态 / Eyelids](eyes-1.24.webp) · [明暗背景 / Jacket](skin-1.24.webp) · [躯干 / Torso](torso-1.24-patched.csv) · [发束 / Hair](locks-1.24-patched.csv) · [动画 / Motion](motion-1.24.mp4) · [逐帧数值 / Frames](motion-1.24.csv)
+
+本地 WebGL 模拟测试覆盖指定姿势与区域。仍需实机面捕及 VTS 验证。  
+The six-second clip shows 144 simulated frames at 24 fps. These local WebGL checks cover the listed poses and regions. Live camera tracking and VTS remain unverified.
+
+## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22 (archive)
 
 2026-12-18 · [1.22 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/57d7c3bbfc250e2209e144926bc15e1dc897f70f) · [部件与署名 / Parts and sources](../characters/huanguang/parts/README.md) · [上游移植与补丁 / Upstream credits and patch](../studio-patch/README.md)
 

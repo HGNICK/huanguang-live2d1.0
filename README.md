@@ -6,7 +6,36 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22
+## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23
+
+[九点与镜像 / Nine views and mirrored turns](logs/turns-1.24.webp) · [在线近景 / Studio close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [六种眼形 / Blink study](logs/eyes-1.24.webp) · [外套检查 / Jacket study](logs/skin-1.24.webp) · [模拟动作 / Simulated motion](logs/motion-1.24.mp4) · [1.23](https://github.com/HGNICK/huanguang-live2d1.0/tree/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf)
+
+仅保留一个正视角色，中心线 X = 500，耳机保持关闭。  
+One Front rig remains centered on X = 500. The headset stays off.
+
+| 部位 / Area | 1.23 | 1.24 |
+| --- | --- | --- |
+| 头部 / Head | 正面平移 / Front-view offsets | 颈根固定，远眼缩窄，抬头时下颌展开 / Fixed neck, far-eye foreshortening and a longer visible jaw on upward pitch |
+| 脸型 / Face | 下颌转折明显 / Angular jaw | 脸颊柔和收窄，圆润下巴，鼻尖微光 / Cheeks taper into a softer chin with a small nose highlight |
+| 眼睛 / Eyes | 闭眼时偶有蓝边 / Residual blue in recorded blinks | 弧形眼线、双高光、左右共用开合曲线 / Tapered lashes, paired glints and mirrored lid curves |
+| 短发 / Bob | 27 片 / 27 pieces | 保留轮廓与发色，细化鬓角与刘海光泽 / Same cut and silver-pink palette with tapered temple locks and broken highlights |
+| 躯干 / Torso | 六片 / Six meshes | [八片 / Eight meshes](characters/huanguang/reference/torso-xy.webp) · 两侧皮肤与腰腹分离，保留圆片轮廓 / Separate skin meshes on each side retain the original fitted panels |
+| 外套 / Jacket | 抬臂时露出背景 / Gaps during arm raises | 内衬延伸至翻领下，遮挡处补绘并连接袖口 / Extended lining under both lapels and rebuilt hidden arm sections up to the cuffs |
+
+![幻光九点与镜像对比 / Head poses and mirrored turns](logs/turns-1.24.webp)
+
+图中三排为抬头、平视、低头。由中央向右为正面、斜侧、最大转向，左侧为镜像验证。±30 是控制参数，正视贴图只展示有限的转向。  
+The center and right columns follow the supplied diagram at three elevations. The left columns test the mirrored poses. ±30 are Studio inputs. The single front illustration supports a partial turn at the outer columns. A true profile would need additional side artwork.
+
+**面捕 / Camera**  
+网页重新加载后，在自定义配件中启用正视跟随，正对镜头按 Zero。补丁版另含联动眨眼、独立回弹和呼吸同步。  
+After reloading Studio, choose **Custom Accessories → GitHub Repo → Huanguang camera → Front camera follow**. Face the camera and press **Zero**. The [source patch](studio-patch/README.md) adds blink coordination, independent springs and synchronized breathing. The motion study uses that build.
+
+[分层说明 / Construction](characters/huanguang/parts/README.md) · [测试结果 / Checks](logs/README.md) · [绑定 / Rig](characters/huanguang/rig.json) · [坐标 / Grid](characters/huanguang/xy-grid.json)
+
+![眼部对比 / Eyelid comparison](logs/eyes-1.24.webp)
+
+## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22 (archive)
 
 [在线检查 / Open Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [模拟动作 / Motion study](logs/motion-1.23.mp4) · [双眼 / Eye study](logs/eyes-1.23.webp) · [检查结果 / Checks](logs/README.md) · [1.22 原版 / Previous release](https://github.com/HGNICK/huanguang-live2d1.0/tree/57d7c3bbfc250e2209e144926bc15e1dc897f70f)
 
@@ -15,13 +44,13 @@ Front remains the only character, centered at X = 500. Headphones stay off. R an
 
 | 部位 / Area | 1.22 | 1.23 |
 | --- | --- | --- |
-| 躯干 / Torso | 衣物与身体合为一层 / One combined layer | [六个部件 / Six meshes](characters/huanguang/reference/torso-xy.webp) · [右圆片 / R panel](characters/huanguang/reference/panel-R.png) · [左圆片 / L panel](characters/huanguang/reference/panel-L.png) |
+| 躯干 / Torso | 衣物与身体合为一层 / One combined layer | [六个部件 / Six meshes](https://github.com/HGNICK/huanguang-live2d1.0/blob/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf/characters/huanguang/reference/torso-xy.webp) · [右圆片 / R panel](characters/huanguang/reference/panel-R.png) · [左圆片 / L panel](characters/huanguang/reference/panel-L.png) |
 | 皮肤与手臂 / Skin and arms | 袖内有截边 / Cropped under sleeves | 补全两肩与肘部，领口两侧羽化 6 像素 / Rebuilt hidden shoulders and elbows with six-pixel feathers at both neckline cuts |
 | 头发 / Hair | 21 片 / 21 meshes | [前 / Front](characters/huanguang/reference/forelocks-xy.webp) · [中 / Middle](characters/huanguang/reference/side-xy.webp) · [后 / Back](characters/huanguang/reference/back-xy.webp) · 每组底层加八束 / One base and eight locks per row |
 | 眼部 / Eyes | 虹膜与瞳孔分离 / Separate pupil and ring | 完整虹膜、对称眼睑和统一遮罩 / Solid iris discs and mirrored lids share a single aperture design |
 | 绑定 / Rig | 123 片 / 123 parts | [128 片，127 片启用 / 128 parts, 127 enabled](characters/huanguang/rig.json) · [坐标 / Grid](characters/huanguang/xy-grid.json) |
 
-![躯干与衣物 / Torso and fitted garment](characters/huanguang/reference/torso-xy.webp)
+![躯干与衣物 / Torso and fitted garment](https://github.com/HGNICK/huanguang-live2d1.0/blob/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf/characters/huanguang/reference/torso-xy.webp)
 
 网页读取角色与面捕预设。分束延迟、双侧独立回弹和失去追踪时的回中逻辑需要[源码补丁](studio-patch/README.md)。  
 The hosted Studio loads the rig and the camera preset. The [Studio patch](studio-patch/README.md) adds staggered hair response, left and right chest springs and recovery after tracking loss. The video shows this build using simulated inputs.
@@ -66,14 +95,14 @@ Coordinates start at the top left. X increases to the right and Y increases down
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.23.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.24.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 128 |
 | 头发 / Hair sections | 5 | 27 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 底层与八束 / Base and eight locks |
 | 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 九片前发、九片中发 / Nine front and nine temple sections |
-| 显式绑定 / Explicit grip bindings | 0 | 73 |
+| 显式绑定 / Explicit grip bindings | 0 | 75 |
 | 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组与逐束调整 / Group and per-lock adjustments |
 
 对比基于提供的源码包 `langcore-source_2.zip`，内含 Studio 1.0.0 和模型 `3.0.0-commercial-nb3-full`。语核酱的呆毛有单独的弹簧。幻光的发束共用前、侧、后三组弹簧，同组发束的摆幅可以不同。  

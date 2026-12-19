@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.23.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.24.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -92,7 +92,7 @@ window.draw=(i)=>{
   if(strands.length!==27)throw Error('Expected a base and eight locks per row')
   const rest=new Map(strands.map(m=>[m.meta.id,point(m.meta.id,m.meta.pivot)]))
   const anchors=[['body_shirt',453,410],['body_shirt',547,410],['body_chest_R',453,410],['body_chest_L',547,410],
-   ['body_inner',500,280],['body_torso',500,554],['body_shorts',500,638],['body_shorts',500,700]]
+   ['body_chest_R_skin',453,410],['body_chest_L_skin',547,410],['body_inner',500,280],['body_torso',500,554],['body_shorts',500,638],['body_shorts',500,700]]
   const initial=anchors.map(([id,x,y])=>point(id,[x,y]))
   for(const sway of [-1,1]){
    r.render({...p,ParamHairFront:sway,ParamHairSide1:sway,ParamHairSide2:sway,ParamHairBack1:sway,ParamHairBack2:sway},opts)
@@ -110,30 +110,35 @@ window.draw=(i)=>{
    r.render({...p,ParamBustY:sway*.5,ParamBustX:sway*.25},opts)
    const offsets=anchors.map(([id,x,y],k)=>{
     const [u,v]=point(id,[x,y]), dx=u-initial[k][0],dy=v-initial[k][1]
-    if(!Number.isFinite(dx+dy)||(k<4?dy*sway<1:Math.hypot(dx,dy)>.01))throw Error('Chest isolation '+id+' '+dx+' '+dy)
+    if(!Number.isFinite(dx+dy)||(k<6?dy*sway<1:Math.hypot(dx,dy)>.01))throw Error('Chest isolation '+id+' '+dx+' '+dy)
     motion.push([id,x,y,sway*.5,sway*.25,+dx.toFixed(5),+dy.toFixed(5)])
     return [dx,dy]
    })
-   for(let i=0;i<2;i++)if(Math.hypot(...offsets[i].map((v,k)=>v-offsets[2+i][k]))>.05)throw Error('Shirt slip')
+   for(let i=0;i<4;i++)if(Math.hypot(...offsets[i%2].map((v,k)=>v-offsets[2+i][k]))>.05)throw Error('Shirt slip')
   }
   // Test actual alpha from isolated sclera and clipped iris draws. Keep
   // identical head transforms and the original full rig loaded throughout.
   const prev=r.parts.map(m=>m.meta.visible)
   const gl=r.gl,w=gl.drawingBufferWidth,h=gl.drawingBufferHeight
+  const eyeView=opts
   function sample(params,iris){
    for(const m of r.parts)m.meta.visible=/^eye_[LR]_sclera$/.test(m.meta.id)||(iris&&/^eye_[LR]_iris$/.test(m.meta.id))
-   r.render(params,opts)
+   r.render(params,eyeView)
    const a=new Uint8Array(w*h*4)
    gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a)
    return a
   }
-  for(const open of [0,.2,.55,1,1.08])for(const gaze of [-1,0,1]){
+  for(const open of [0,.2,.25,.5,.75,1,1.08])for(const gaze of [-1,0,1]){
    const q={...p,ParamEyeLOpen:open,ParamEyeROpen:open,ParamAngleX:gaze*26,ParamAngleY:-gaze*20,
     ParamEyeBallX:gaze,ParamEyeBallY:-gaze,ParamEyeJellyX:.6*gaze,ParamEyeJellyY:-.7*gaze}
+   // Warm every mesh before hiding layers. Studio skips hidden vertices when the pose changes.
+   r.parts.forEach((m,i)=>m.meta.visible=prev[i])
+   r.render(q,eyeView)
    const white=sample(q,false),all=sample(q,true)
    let leak=0,counts=[0,0],sy=[0,0],gaps=0,peak=[0,0]
    for(let x=0;x<w;x++){
-    const side=Number(x>=w/2)
+    // Split at the projected bridge so the near iris never straddles the counter.
+    const side=Number(x>=w/2+gaze*23*w*eyeView.zoom/1530)
     let on=false,off=false,num=0
     for(let y=0;y<h;y++){
      const k=(y*w+x)*4
@@ -156,7 +161,8 @@ window.draw=(i)=>{
     ParamEyeBallDiffY:.8,...evaluateAgentKeyframes(follow.keyframes,.5)}
    r.render(tracked,opts)
    const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
-   if(Math.abs(a[1]-b[1])>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
+   const expected=2*1.04*(raw.eyeLCenter[0]-500)/84*(x*y/900)
+   if(Math.abs(a[1]-b[1]-expected)>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
    for(const [id,y] of [['body_inner',410],['body_inner',638],['body_inner',700]]){
     const [x0]=point(id,[500,y])
     if(!Number.isFinite(x0)||Math.abs(x0-500)>.02)throw Error('Spine drift '+x0)
@@ -172,8 +178,8 @@ window.draw=(i)=>{
 
   for(let n=0;n<9;n++){
    const [x,y]=grid[n], [cx,cy]=grid[4]
-   if(!Number.isFinite(x+y)||Math.abs(x-cx)>4 || Math.abs(y-cy)>4)throw Error('Excess camera travel')
-   if((n%3!==1 && (n%3-1)*(x-cx)<1) || (Math.floor(n/3)!==1 && (1-Math.floor(n/3))*(y-cy)<1))
+   if(!Number.isFinite(x+y)||Math.abs(x-cx)>30 || Math.abs(y-cy)>13)throw Error('Excess camera travel')
+   if((n%3!==1 && (n%3-1)*(x-cx)<26) || (Math.floor(n/3)!==1 && (1-Math.floor(n/3))*(y-cy)<11))
     throw Error('Missing directional response')
   }
   for(const direction of [-1,1]){

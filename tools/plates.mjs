@@ -17,7 +17,7 @@ const n2=i=>String(i).padStart(2,'0')
 const badge=(x,y,i,c=ink)=>dot(x,y,21,c)+label(x,y+6,n2(i),18,'#fff',700,'middle')
 const image=(src,x,y,w,h)=>'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" xlink:href="data:image/png;base64,'+src.toString('base64')+'"/>'
 const header=(n,cn,en)=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1280" font-family="Noto Sans CJK SC">'+rect(0,0,W,H,paper)+label(54,53,'HUANGUANG     /     MODEL STUDY     '+n2(n),19,berry,700)+label(54,120,'幻光 · '+cn,49,ink,700)+label(1746,116,en,28,muted,500,'end')+line(54,153,1746,153,rule,2)
-const footer=line(54,1208,1746,1208,rule,2)+label(54,1251,'HGNICK     /     Huanguang Front     1.23',19,ink,600)+label(1746,1251,'Source comparison     /     Misakago · langcore-live2d-studio     /     语核酱 LangCore NB3 v3',18,muted,400,'end')+'</svg>'
+const footer=line(54,1208,1746,1208,rule,2)+label(54,1251,'HGNICK     /     Huanguang Front     1.24',19,ink,600)+label(1746,1251,'Source comparison     /     Misakago · langcore-live2d-studio     /     语核酱 LangCore NB3 v3',18,muted,400,'end')+'</svg>'
 const save=async(s,name)=>sharp(Buffer.from(s+footer)).webp({quality:96,smartSubsample:true}).toFile('reference/'+name+'.webp')
 const locks=rig.parts.filter(p=>p.id.startsWith('hair_bangs')).sort((a,b)=>a.name.localeCompare(b.name))
 const montage=await sharp({create:{width:434,height:522,channels:4,background:'#00000000'}})
@@ -124,7 +124,7 @@ for(const [letter,section,cn,en,num] of [['M','side','中发','TEMPLE',3],['B','
  art+=rect(1078,1068,668,106,'#f1e5e8',14)+label(1105,1108,'叠放顺序    /    BACK TO FRONT',18,berry,700)+label(1105,1151,stack.map(n2).join('   →   '),21,ink,600)
  await save(art,section+'-xy')
 }
-s=header(5,'躯干与衣物分层','TORSO     /     06 MESHES')
+s=header(5,'躯干与衣物分层','TORSO     /     08 MESHES')
 const crop=await sharp(portrait).extract({left:245,top:215,width:510,height:605}).png().toBuffer()
 s+=rect(54,187,780,994,'#e8edf1',20)+image(crop,62,234,765,907.5)
 s+=line(444.5,212,444.5,1158,berry,1.2,'7 6')
@@ -136,11 +136,11 @@ for(const sign of [-1,1]){
 s+=label(82,231,'X = 500',19,berry,700)+label(82,1152,'胸部形变范围   /   Chest deformation field',20,teal,600)
 const slices=rig.parts.filter(p=>p.id.startsWith('body_'))
 for(const [i,p] of slices.entries()){
- const y=190+i*148
- const pic=await sharp(p.src).trim({threshold:4}).resize(178,124,{fit:'contain',background:'#00000000'}).png().toBuffer()
- s+=line(881,y,1746,y,rule)+badge(912,y+71,i+1,colors[i])+rect(965,y+9,190,130,'#dce3e8',10)+image(pic,970,y+12,178,124)
- s+=label(1191,y+42,p.nameZh,25,ink,700)+label(1191,y+76,p.name,22,muted)+label(1191,y+111,p.id,19,teal,600)
- s+=label(1745,y+75,p.pivot.join(' , '),22,ink,600,'end')
+ const y=188+i*111
+ const pic=await sharp(p.src).trim({threshold:4}).resize(165,94,{fit:'contain',background:'#00000000'}).png().toBuffer()
+ s+=line(881,y,1746,y,rule)+badge(912,y+55,i+1,colors[i])+rect(965,y+7,190,98,'#dce3e8',10)+image(pic,977,y+9,165,94)
+ s+=label(1191,y+30,p.nameZh,25,ink,700)+label(1191,y+60,p.name,22,muted)+label(1191,y+92,p.id,19,teal,600)
+ s+=label(1745,y+57,p.pivot.join(' , '),22,ink,600,'end')
 }
 s+=rect(880,1082,867,98,'#e7efee',13)+label(908,1122,'坐标为各部件轴心。上衣与左右支撑片共用形变区域。',22,teal,600)+label(908,1156,'Mesh pivots in pixels. Both panels and the shirt share the same deformation field.',19,ink)
 await save(s,'torso-xy')

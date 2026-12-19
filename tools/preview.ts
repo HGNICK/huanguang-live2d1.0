@@ -1,6 +1,6 @@
 import {HuanguangCamera} from './src/engine/huanguangCamera'
 import {Live2DPhysicsEngine,hgDelays} from './src/engine/physics'
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.23.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.24.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -55,9 +55,10 @@ window.draw=i=>{
  const l=at('eye_L_iris',...raw.eyeLCenter)
  const right=at('eye_R_iris',...raw.eyeRCenter)
  const sc=at('body_shirt',547,410),support=at('body_chest_L',547,410)
+ const surface=at('body_chest_L_skin',547,410)
  const waist=at('body_torso',500,554)
- const metrics=[i,l[1]-right[1],sc[1],support[1],waist[0],waist[1],data.ParamEyeLOpen,data.ParamEyeROpen]
- if(!metrics.every(Number.isFinite)||Math.abs(metrics[1])>.045||Math.abs(sc[1]-support[1])>.12||Math.abs(waist[0]-500)>.02)throw Error('motion check '+metrics)
+ const metrics=[i,l[1]-right[1],sc[1],support[1],waist[0],waist[1],data.ParamEyeLOpen,data.ParamEyeROpen,surface[1]]
+ if(!metrics.every(Number.isFinite)||Math.abs(metrics[1]+2*1.04*(raw.eyeLCenter[0]-500)/84*data.ParamAngleX*data.ParamAngleY/900)>.045||Math.abs(sc[1]-support[1])>.12||Math.abs(sc[1]-surface[1])>.12||Math.abs(waist[0]-500)>.02)throw Error('motion check '+metrics)
  ctx.fillStyle='#eff4fc';ctx.fillRect(0,0,720,720)
  ctx.drawImage(document.querySelector('canvas'),0,0)
  return {metrics,pose:Array.from(hgDelays.get(data).slice(14,18)),image:result.toDataURL(),error:r.gl.getError()}
