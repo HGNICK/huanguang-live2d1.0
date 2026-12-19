@@ -7,7 +7,12 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 const root=process.argv[4]?path.resolve(process.argv[4]):fileURLToPath(new URL('../',import.meta.url))
 const studio=path.resolve(process.argv[2])
-const probe=await build({stdin:{contents:fs.readFileSync(new URL('turns.ts',import.meta.url),'utf8'),loader:'ts',resolveDir:studio},bundle:true,write:false})
+// Optional fifth argument is the player 0.8 ESM entry. Keep the Studio grid sampler.
+const player=process.argv[5] && path.resolve(process.argv[5])
+const plugins=player?[{name:'player',setup(b){
+ b.onResolve({filter:/^\.\/src\/(characters\/parseRig|engine\/webglRenderer|types\/live2d)$/},()=>({path:player}))
+}}]:[]
+const probe=await build({plugins,stdin:{contents:fs.readFileSync(new URL('turns.ts',import.meta.url),'utf8'),loader:'ts',resolveDir:studio},bundle:true,write:false})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 try{
  const page=await browser.newPage()

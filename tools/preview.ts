@@ -16,7 +16,7 @@ await r.loadRig(rig,pack.render)
 const plugin=parseDeclarativePluginManifest(await get('../../plugins/camera.json'),{repo:{spec:'camera'},pluginId:'huanguang-camera',entryPath:'plugins/camera.json',pluginDir:'plugins',assetBaseUrl:''})
 const def=createDefaultParams()
 if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
-if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
+if (raw.parts.some(m=>m.id==='headphones')) throw Error('Headset')
 if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
 
 const camera=new HuanguangCamera(),engine=new Live2DPhysicsEngine()

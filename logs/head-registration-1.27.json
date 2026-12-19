@@ -1,0 +1,41 @@
+{
+  "portrait": "9f76d8345a99b7cef2df0e57e19de7d4d1ea913022b5a5f6c681f620ba3a0588",
+  "size": 1024,
+  "layers": {
+    "outer": {
+      "left": 91,
+      "top": 201,
+      "right": 978,
+      "bottom": 1023,
+      "count": 420659
+    },
+    "face": {
+      "left": 317,
+      "top": 321,
+      "right": 706,
+      "bottom": 811,
+      "count": 154039
+    },
+    "brows": {
+      "left": 358,
+      "top": 524,
+      "right": 664,
+      "bottom": 537,
+      "count": 1145
+    },
+    "eyes": {
+      "left": 329,
+      "top": 559,
+      "right": 694,
+      "bottom": 644,
+      "count": 15892
+    },
+    "noseLips": {
+      "left": 484,
+      "top": 663,
+      "right": 539,
+      "bottom": 745,
+      "count": 192
+    }
+  }
+}

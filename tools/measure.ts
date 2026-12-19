@@ -14,10 +14,8 @@ await r.loadRig(rig,pack.render)
 const plugin=parseDeclarativePluginManifest(await get('../../plugins/camera.json'),{repo:{spec:'camera'},pluginId:'huanguang-camera',entryPath:'plugins/camera.json',pluginDir:'plugins',assetBaseUrl:''})
 const def=createDefaultParams()
 if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
-if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
+if (raw.parts.some(m=>m.id==='headphones')) throw Error('Headset')
 if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
-const hp=r.partMap.get('headphones')
-if(hp.role!==PartRole.PROP_HEAD||hp.meta.group!=='accessory'||hp.meta.attach!=='head')throw Error('Head accessory binding')
 // Store the actual renderer grid, including extra breaks at grip points.
 const meshGrid=Object.fromEntries(r.parts.map(m=>{
  const g=m.grid,breaks=(start,size,n,values)=>Array.from({length:n+1},(_,i)=>+(start+size*(values?values[i]:i/n)).toFixed(6))

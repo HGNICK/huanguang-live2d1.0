@@ -8,6 +8,43 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="head-1-27"></a>
+
+## 幻光 1.27 头部转向对比 / Huanguang 1.27 head turns
+
+2026-12-20 · [1.27.0 基线 / Restored baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/98a49285cbd8f7024321f4237e92308194ac9030) · [Studio](head-studio-1.27.csv) · [Player 0.8.0](head-player-1.27.csv) · [测试 / Checks](tests/head-1.27.mjs)
+
+![幻光原版与调整后的头部转向 / Original and adjusted turns](head-1.27.webp)
+
+保留 1.27 正视原画、眼睛与全部 51 片头发。Routek Nano Banana 3 将幻光正视图分成外围、脸底、眉、眼、鼻口五层，用于校准。侧转时鼻尖先于嘴唇，下巴稍后，远眼收窄。耳机三份 PNG 只作存档，正视与素体均未绑定耳机。
+
+Routek Nano Banana 3 separated the [Huanguang render](head-front-1.27.png) into the outer layer, face, brows, eyes and nose with lips. The [registration measurements](head-registration-1.27.json) guide the turn. The sprites and all 51 hair meshes are unchanged. The measured eye-to-chin distance is 66.83 canvas units over a 68.4-unit eye span. The resulting chin height is 0.97705.
+
+The nose now leads the lips and the chin follows. At +30° yaw, Studio puts these three landmarks at X = 536.15, 533.31 and 530.19. [Originally](turns-1.27.csv) they were at 532.44, 532.81 and 532.54. The far eye measures 19.40 units across a 28-unit probe. The near eye measures 28.39. The two engines agree on direction but differ slightly in travel.
+
+The [hosted Studio](https://langcore-live2d-studio.togetherconsider.workers.dev/) uses group and part grids. The [upstream player integration](https://github.com/Misakago/langcore-live2d-studio/tree/111835d33f718d6caca733e8ec3a12bee6b5366a) uses top-level deformers. Both are generated from one set of poses. We adapted the [P2 segmentation process](https://github.com/Misakago/langcore-live2d-studio/blob/111835d33f718d6caca733e8ec3a12bee6b5366a/scripts/nb3-batch-split/README.en.md) and [face projection guidance](https://github.com/Misakago/langcore-live2d-studio/blob/111835d33f718d6caca733e8ec3a12bee6b5366a/docs/FACE_TURN.en.md) from Misakago/langcore-live2d-studio, including [BEIzzI-awa’s work](https://github.com/Misakago/langcore-live2d-studio/pull/253). The facial grids carry the extra depth. Applying the global parallax to all three hair planes opened a gap at the crown in a trial, so the shared 1.27 hair grid remains unchanged.
+
+### 幻光验证 / Huanguang checks
+
+- 15 poses per renderer passed in local Chromium WebGL2. Left and right turns mirror each other, the neck stays at X = 500 and the eye line remains level. The supplied Studio with the 1.27 patch reproduced the original front frame pixel for pixel.
+- The [layer audit](head-layers-1.27.csv) found 110 visible parts and 108 moving parts. All 21 [blink and gaze checks](head-eyes-1.27.csv) passed with zero iris leaks or mask holes. The [nine camera positions](head-camera-1.27.csv) passed the level-eye and return checks. [Hair roots](locks-1.27-patched.csv), [joints](joints-1.27.csv) and [torso](torso-1.27-patched.csv) reproduced their previous measurements.
+- Both manifests contain 127 parts. The default uses 110 and the mannequin uses 17. In six single-elbow trials across the mannequin, outfit and overlay, the driven wrist traveled 100.57 units, with zero measured movement at the opposite wrist and zero measured glove offset.
+- The [original](../characters/huanguang/parts/headphones.png), [runtime](../characters/huanguang/parts/runtime/headphones.png) and [fitted](../characters/huanguang/parts/detail/headphones-fit.png) headphones are archived outside both layer lists, binding grids and deformers.
+
+### 复现 / Reproduction
+
+Use Node 24, sharp, Playwright Chromium and esbuild. Set STUDIO to the [patched supplied source](../studio-patch/README.md), PLAYER to the banana-live2d-player 0.8.0 dist/index.js file, BASE to the restored snapshot above and OUT to a temporary directory. Run from the project root. The checked-in measurements allow an offline rebuild.
+
+```sh
+node tools/fit-head-1.27.mjs
+node tools/turns.mjs "$STUDIO" "$OUT/before" "$BASE"
+node tools/turns.mjs "$STUDIO" "$OUT/studio" .
+node tools/turns.mjs "$STUDIO" "$OUT/player" . "$PLAYER"
+node logs/tests/head-1.27.mjs "$BASE" "$OUT/before" "$OUT/studio" "$OUT/player"
+```
+
+For a new API measurement, provide ROUTEK_API_KEY privately and run `node tools/segment-head-1.27.mjs --generate logs/head-front-1.27.png "$OUT/layers"`. Use a new external directory. Use `--replay` on the same directory to repeat the measurements offline. Inspect all five outputs and compare the printed JSON with the recorded bounds before replacing any registration data. Never commit raw API responses or credentials.
+
 <a name="v1-27-0"></a>
 
 ## 幻光 1.27 与 1.26 发束对比 / Huanguang hair in 1.27 vs. 1.26

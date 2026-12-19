@@ -11,17 +11,23 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 | 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.27.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
-| 总部件 / Parts | 47 | 128 |
+| 总部件 / Parts | 47 | 127 |
 | 头发 / Hair sections | 5 | 51 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 底层、八束及八细束 / Base, eight locks and eight filaments |
 | 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 前发与中发各十七片 / Seventeen each in the fringe and temples |
-| 显式绑定 / Explicit grip bindings | 0 | 75 |
+| 显式绑定 / Explicit grip bindings | 0 | 74 |
 | 九轴网格 / Nine-axis grids | 未单独配置 / No explicit grids | 分组变形，发束共用头顶 / Group grids and a common crown |
 
 对比基于提供的源码包 `langcore-source_2.zip`，内含 Studio 1.0.0 和模型 `3.0.0-commercial-nb3-full`。语核酱的呆毛有单独的弹簧。幻光的发束共用前、侧、后三组弹簧，同组发束的摆幅可以不同。  
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 [版本摘要 / Release summaries](logs/versions.md) · [分层图 / Layer maps](logs/design.md) · [检查日志 / Tests](logs/README.md) · [源码与许可 / Source and license](studio-patch/README.md)
+
+## 幻光 1.27 头部转向对比 / Huanguang 1.27 head turns
+
+[近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [头部制作与验证 / Head workflow and tests](logs/README.md#head-1-27)
+
+![幻光头部转向对比 / Huanguang head turns](logs/head-1.27.webp)
 
 ## 幻光发束对比 / Huanguang hair comparison
 
@@ -40,8 +46,8 @@ Front opens dressed. Select **Huanguang · Mannequin** for the 17-piece base. En
 
 ## 幻光改动与渲染对比 / What changed in Huanguang (1.24–1.25)
 
-幻光使用一套正视绑定。颈根与躯干中线位于 X = 500，耳机暂时隐藏。以下截图均为幻光，左栏为 1.24，右栏为 1.25。  
-Huanguang uses one Front rig. The neck and torso share the X = 500 centerline. The headset stays off. Both columns show Huanguang, with 1.24 on the left and 1.25 on the right.
+幻光使用一套正视绑定。颈根与躯干中线位于 X = 500，耳机素材仅存档。以下截图均为幻光，左栏为 1.24，右栏为 1.25。<br>
+Huanguang uses one Front rig. The neck and torso share the X = 500 centerline. The headphones are archived separately. Both columns show Huanguang, with 1.24 on the left and 1.25 on the right.
 
 [在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [模拟动作 / Motion](logs/motion-1.25.mp4) · [袖口 / Sleeves](logs/sleeves-1.25.webp) · [九点与镜像 / Head turns](logs/turns-1.25.webp) · [检查记录 / Tests](logs/README.md) · [1.24](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md)
 

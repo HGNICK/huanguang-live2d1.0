@@ -1,27 +1,20 @@
-import {HuanguangCamera} from './src/engine/huanguangCamera'
-import {Live2DPhysicsEngine,hgDelays} from './src/engine/physics'
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.26.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.27.
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
 import {sampleGridInto} from './src/engine/gripBinding'
-import {classifyPartRole,PartRole} from './src/engine/partRole'
-import {parseDeclarativePluginManifest} from './src/plugins/declarativePlugins'
-import {evaluateAgentKeyframes} from './src/engine/agentTimeline'
 async function run(){
 const r=new Live2DWebGLRenderer(document.querySelector('canvas')), get=async u=>(await fetch(u)).json()
 const pack=await get('pack.json'),raw=await get(pack.rig)
 const rig=parseRigManifest(raw,pack.id,{maxParts:128,maxCanvasDim:4096})
 await r.loadRig(rig,pack.render)
-const plugin=parseDeclarativePluginManifest(await get('../../plugins/camera.json'),{repo:{spec:'camera'},pluginId:'huanguang-camera',entryPath:'plugins/camera.json',pluginDir:'plugins',assetBaseUrl:''})
 const def=createDefaultParams()
 if (raw.parts.length<101 || raw.parts.length>128) throw Error('Unexpected mesh count')
-if (raw.parts.find(m=>m.id==='headphones')?.visible!==false) throw Error('Headset')
+if (raw.parts.some(m=>m.id==='headphones' && (raw.deformers || m.visible))) throw Error('Headset')
 if(r.parts.length!==raw.parts.length) throw Error('Incomplete runtime load')
 
 
 const canvas=document.querySelector('canvas')
-const ctx=canvas.getContext('webgl2')
 const target=document.createElement('canvas')
 target.width=target.height=720
 const copy=target.getContext('2d')
