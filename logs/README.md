@@ -8,6 +8,46 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="v1-29-0"></a>
+
+## 幻光 1.29 与 1.27 五官及发束对比 / Huanguang eyes, nose and hair in 1.29 vs. 1.27
+
+2026-12-20 · [1.27 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/e91895f30e2e37a6bac442bc5202ed82ce89f992) · [在线正视 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual) · [本地补丁 / Studio patch](../studio-patch/huanguang-1.29.patch)
+
+![幻光正视 / Neutral portrait](portrait-1.29.webp)
+
+### 五官与发束 / Face and hair
+
+沿用幻光原有的脸形、蓝眼、银白粉色短发和着装。虹膜上部用深蓝色块连接瞳孔，下部保留明亮蓝色弧面。高光独立绑定。加深上睫毛，保留原有眼皮褶线。鼻尖使用浅暖色小三角和细线，保留原有中心点。嘴型、服装、素体和关节保持不变。
+
+Huanguang keeps her original face shape, blue eyes and silver bob with pink tips. The new iris joins the pupil and upper shadow in a dark navy shape above two arcs of blue. A separate catchlight follows each eye. The upper lash has a tapered ink edge over the original lid crease. A small warm shadow and a short angled stroke mark the nose tip at its original pivot. The mouth, outfit, mannequin and joints retain their previous artwork and motion.
+
+Routek Nano Banana 3 按现有分层逐组绘制头发。每组有 17 个网格。仅更新颜色，保留全部 51 片头发的透明度、变形网格和绑定点。
+
+Routek Nano Banana 3 painted the [fringe](../characters/huanguang/source/bangs-1.29.png), [side locks](../characters/huanguang/source/side-1.29.png) and [rear hair](../characters/huanguang/source/back-1.29.png) in separate sequential requests. The [texture mapping tool](../tools/apply-hair-1.29.mjs) uses the existing 17 meshes per group. Their transparency, pivots and motion weights stay unchanged. The new painted lines follow the existing moving locks.
+
+### 本地检查 / Local checks
+
+[表情 / Expressions](expression-1.29.webp) · [九个头位 / Head positions](turns-1.29.webp) · [发束 / Hair masks](hair-1.29.csv) · [双眼高光 / Eye reflections](reflections-1.29.csv) · [肘部 / Elbows](joints-1.29.csv)
+
+比较 23 个画面，发束透明度一致。九个头位方向正确，颈部中心在 x = 500。测试 12 种含高光的眼部组合，均无越界，闭眼时虹膜完全隐藏。
+
+The comparison covers 23 scripted views. Hair attachment error measured zero at the sampled grips. All 51 hair masks matched 1.27 byte for byte. Nine head positions kept the neck at x = 500. After adjusting the iris size, all 12 combined iris and catchlight tests passed. Full blinks hid both irises.
+
+The [supplied renderer](eyes-1.29.csv) and [patched renderer](eyes-1.29-patched.csv) each passed 21 additional iris mask checks. Neither showed holes or leaks. Each of the 110 visible layers changed the rendered image when hidden in its test pose. The [patch](../studio-patch/huanguang-1.29.patch) applied to a clean source tree. The build succeeded with 477 tests passed and 3 skipped.
+
+The 17-piece mannequin remains hidden in the dressed preset. The two independent elbow checks recorded zero movement at the opposite wrist. Forcing the separate mannequin and outfit on together still exposes 46 edge pixels at 800 × 1224, as in 1.27.
+
+复测 / Reproduce with Node 24, sharp, esbuild and Playwright with Chromium. Use the supplied Studio source with the 1.29 patch for the portrait comparison. Run from the repository root with HG127 pointing to a separate 1.27 checkout and STUDIO pointing to the patched source.
+
+```sh
+node logs/tests/portrait-1.29.mjs "$STUDIO" prior "$HG127"
+node logs/tests/portrait-1.29.mjs "$STUDIO" current
+node logs/tests/compare-1.29.mjs prior current "$HG127"
+node logs/tests/previews-1.29.mjs prior current
+node tools/audit.mjs "$STUDIO" --patched
+```
+
 <a name="v1-27-0"></a>
 
 ## 幻光 1.27 与 1.26 发束对比 / Huanguang hair in 1.27 vs. 1.26
