@@ -2,22 +2,6 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
-## 幻光 1.29 与原版 Studio 对比 / Huanguang 1.29 vs. supplied Studio
-
-[1.29 累计补丁 / Cumulative patch](huanguang-1.29.patch) · [检查结果 / Test results](../logs/README.md#v1-29-0)
-
-在提供的 Studio 1.0.0 干净副本上仅应用一次 1.29 补丁。沿用 1.27 的关节、正视和发束控制。
-Use Node 24 with a clean copy of the supplied Studio 1.0.0. This cumulative patch enables the existing Huanguang joint, camera and hair controls for the 1.29 rig. It also recognizes 1.25, 1.26 and 1.27.
-
-```sh
-git apply --check /path/to/huanguang-1.29.patch
-git apply /path/to/huanguang-1.29.patch
-npm ci
-npm test
-npm run build
-npm run dev
-```
-
 ## 幻光 1.27 与原版 Studio 对比 / Huanguang 1.27 vs. supplied Studio
 
 [1.27 累计补丁 / Cumulative patch](huanguang-1.27.patch) · [检查结果 / Test results](../logs/README.md#v1-27-0)

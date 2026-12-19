@@ -8,7 +8,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 ## 模型结构对比 / Rig comparison
 
-| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.29.0 |
+| 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.27.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
 | 总部件 / Parts | 47 | 128 |
@@ -22,12 +22,6 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 [版本摘要 / Release summaries](logs/versions.md) · [分层图 / Layer maps](logs/design.md) · [检查日志 / Tests](logs/README.md) · [源码与许可 / Source and license](studio-patch/README.md)
-
-## 幻光五官与发束对比 / Huanguang face and hair comparison
-
-[在线查看 / Open Huanguang](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual) · [1.29 记录与测试 / Notes and tests](logs/README.md#v1-29-0) · [表情 / Expressions](logs/expression-1.29.webp) · [九个头位 / Head positions](logs/turns-1.29.webp)
-
-![幻光正视对比 / Huanguang portrait comparison](logs/portrait-1.29.webp)
 
 ## 幻光发束对比 / Huanguang hair comparison
 
@@ -98,7 +92,7 @@ The motion clip uses scripted input in the patched local renderer. The hosted pr
 
 | 阶段 / Focus | 版本详情 / Release details |
 | --- | --- |
-| 正视与分层 / Front rig | [1.29.0](logs/README.md#v1-29-0) · [1.27.0](logs/README.md#v1-27-0) · [1.26.0](logs/README.md#v1-26-0) · [1.25.0](logs/README.md#v1-25-0) · [1.24.0](logs/README.md#v1-24-0) · [1.23.0](logs/README.md#v1-23-0) · [1.22.0](logs/README.md#v1-22-0) · [1.21.0](logs/README.md#v1-21-0) |
+| 正视与分层 / Front rig | [1.27.0](logs/README.md#v1-27-0) · [1.26.0](logs/README.md#v1-26-0) · [1.25.0](logs/README.md#v1-25-0) · [1.24.0](logs/README.md#v1-24-0) · [1.23.0](logs/README.md#v1-23-0) · [1.22.0](logs/README.md#v1-22-0) · [1.21.0](logs/README.md#v1-21-0) |
 | 面捕与表情 / Face | [1.20.0](logs/history-through-1.20.md#v1-20-0) · [1.19.0](logs/history-through-1.20.md#v1-19-0) · [1.18.0](logs/history-through-1.20.md#v1-18-0) · [1.17.0](logs/history-through-1.20.md#v1-17-0) · [1.16.0](logs/history-through-1.20.md#v1-16-0) · [1.15.0](logs/history-through-1.20.md#v1-15-0) · [1.14.0](logs/history-through-1.20.md#v1-14-0) |
 | 姿态与物理 / Motion | [1.13.0](logs/history-through-1.20.md#v1-13-0) · [1.12.0](logs/history-through-1.20.md#v1-12-0) · [1.11.0](logs/history-through-1.20.md#v1-11-0) · [1.10.0](logs/history-through-1.20.md#v1-10-0) · [1.9.0](logs/history-through-1.20.md#v1-9-0) · [1.8.0](logs/history-through-1.20.md#v1-8-0) · [1.7.0](logs/history-through-1.20.md#v1-7-0) · [1.6.0](logs/history-through-1.20.md#v1-6-0) |
 | 角色包 / Artwork | [1.5.0](logs/history-through-1.20.md#v1-5-0) · [1.4.0](logs/history-through-1.20.md#v1-4-0) · [1.3.0](logs/history-through-1.20.md#v1-3-0) · [1.2.1](logs/history-through-1.20.md#v1-2-1) · [1.2.0](logs/history-through-1.20.md#v1-2-0) · [1.1.2](logs/history-through-1.20.md#v1-1-2) · [1.1.1](logs/history-through-1.20.md#v1-1-1) · [1.1.0](logs/history-through-1.20.md#v1-1-0) · [1.0.0](logs/history-through-1.20.md#v1-0-0) |
