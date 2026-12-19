@@ -18,7 +18,7 @@ for(const name of ['rig.json','rig-base.json']){
  const h=r.head9Axis
  r.parts=r.parts.filter(p=>p.id!=='headphones')
  delete h.parts.headphones
- assert.equal(r.parts.length,127)
+ assert.equal(r.parts.length,r.parts.some(p=>p.id==='face_soft_shade')?128:127)
  assert.equal(r.parts.filter(p=>p.group==='hair').length,51)
  const skin=r.parts.find(p=>p.id==='face_base')
  const {data,info}=await sharp(dir+skin.src).extractChannel('alpha').raw().toBuffer({resolveWithObject:true})
@@ -59,6 +59,8 @@ for(const name of ['rig.json','rig-base.json']){
  r.deformers=['head','hair','face','nose'].map(id=>{
   const g=h.groups[id==='nose'?'face':id]
   const parts=r.parts.filter(p=>p.id==='nose'?id==='nose':p.group===id).map(p=>p.id)
+  // Keep optional overlays at the end of the binding list, independent of draw order.
+  if(parts.includes('face_soft_shade'))parts.push(...parts.splice(parts.indexOf('face_soft_shade'),1))
   const forms=order.map(k=>id!=='nose'?g[k]:Object.fromEntries(['dx','dy'].map(axis=>
    [axis,g[k][axis].map((v,i)=>snap(v+nose[k][axis][i]))])))
   return {id,parts,bounds:g.bounds,keyforms:{axes:['ParamAngleX','ParamAngleY'],keys:[[-30,0,30],[-30,0,30]],forms}}
@@ -71,4 +73,5 @@ const grid=read(dir+'xy-grid.json')
 delete grid.parts.headphones
 save('xy-grid.json',grid)
 const pack=dir+'pack.json'
-fs.writeFileSync(pack,fs.readFileSync(pack,'utf8').replace(/("tagline": ")128/g,'$1127'))
+const count=compiled[0][1].parts.length
+fs.writeFileSync(pack,fs.readFileSync(pack,'utf8').replace(/("tagline": ")12[78]/g,(_,prefix)=>prefix+count))

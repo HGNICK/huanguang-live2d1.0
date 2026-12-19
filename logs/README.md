@@ -8,6 +8,54 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="detail-1-27"></a>
+
+## 幻光 1.27 柔影与面捕对比 / Huanguang 1.27 shading and capture
+
+2026-12-20 · [上一版 / Previous revision](https://github.com/HGNICK/huanguang-live2d1.0/tree/44a7a3d13b70782f819299c0eea6ceeda16fe5b0) · [动作预览 / Scripted motion](detail-motion-1.27.mp4) · [柔影开关 / Shading off and on](shading-1.27.webp) · [逐帧数据 / Frame measurements](detail-motion-1.27.csv)
+
+![幻光刘海与眼周柔影对比 / Huanguang fringe and eye shading](shading-1.27.webp)
+
+### 幻光画面 / Artwork
+
+恢复刘海下方、上眼睑和外眼角的柔影。新增的柔影层在五官下方，裁剪到脸底，素体关闭此层。保留 51 片发束的轮廓及关节。耳机只存档。正视模型共 128 片，其中 111 片启用，素体启用 17 片。
+
+Routek Nano Banana 3 separated the fringe shadow and the soft washes around the eyes. Both use the same portrait coordinates. After softening their edges, we combined them on one editable layer, `face_soft_shade`, at 57% opacity. It follows the face, clips to the skin and sits behind the features. The mannequin keeps the layer off. The original lash strokes, eyelid creases and iris textures are intact.
+
+We checked the [deployed LangCore Studio](https://langcore-live2d-studio.togetherconsider.workers.dev/) and the [语核酱 rig](https://langcore-live2d-studio.togetherconsider.workers.dev/model/rig.json) by Misakago. Huanguang now uses the dedicated main reflection role for each eye. The reflections follow gaze with slightly less travel than the irises. A narrower, lighter nose mark and a slightly wider lip line help the face read at capture size.
+
+The API separated dark lines and shine from Huanguang’s own rear, side and fringe paintings in that order. We used the six alpha maps to refine 94,754 visible texels across 51 meshes. Every alpha byte, grip and pivot matches the prior revision. The long side tips have 16% more motion, rear locks 6% more and fringe 4% less. The shared crown stays fixed. No reference artwork or capture frames ship with the project.
+
+### 幻光面捕 / Capture
+
+![幻光面捕对比 / Huanguang expression comparison](detail-1.27.webp)
+
+短暂的左右眼开合偏差会触发误眨眼。补丁将模糊输入短暂联动，保留明确的单眼眨眼，普通闭眼期间暂时保持视线。网页可直接查看柔影、眼部高光和发束。面捕时间滤波需要本地 Studio 补丁。
+
+We saw uneven eyelid closure in the capture. The [local Studio patch](../studio-patch/huanguang-1.27.patch) links ambiguous differences for 65 ms, then eases into a sustained wink over 80 ms. Clear winks respond immediately. A short blink holds the last gaze for up to 150 ms. Loss of tracking and source changes clear that hold. The right column uses synthetic inputs to show the effect. The hosted viewer imports the artwork and rig. It does not install the local capture filter.
+
+### 验证 / Verification
+
+- [Eight paired renders](detail-shade-1.27.csv) cover neutral, a speaking turn, unequal lids, a wink, closed eyes, half-open eyes and two extreme gaze directions. The shading changes stayed in the face region. In the neutral frame the wash was visible beneath the fringe and on both sides of the eye line.
+- [Expression measurements](detail-poses-1.27.csv) show a matched 0.45 aperture on the ambiguous sample, an independent 0.04 / 1.00 wink and a fully closed 0 / 0 blink. The neck stayed at X = 500.
+- [Camera tests](tests/capture-1.27.mjs) passed at 21, 24, 30, 60 and 120 Hz. All 35 Huanguang tests passed on a clean patched Studio build. The [eye masks](detail-eyes-1.27.csv) passed all 21 isolated iris tests. The [hair tests](detail-locks-1.27.csv) recorded zero root separation in 102 samples. These isolated checks ran before the final wash was enabled.
+- [Player measurements](detail-turns-1.27.csv) cover the 15 head positions on banana-live2d-player 0.8.0. The four-second motion preview uses the patched Studio renderer with scripted input. No private media is included.
+
+### 复现 / Reproduction
+
+Use the dependencies and clean Studio setup from the [patch instructions](../studio-patch/README.md). Set BASE to a checkout of the previous revision above, STUDIO to the supplied source with this patch, OLD to the previously patched source and OUT to an external temporary directory. Run in the current checkout. The active art and rig already include the changes.
+
+```sh
+node logs/tests/capture-1.27.mjs "$STUDIO"
+node logs/tests/detail.mjs "$OLD" "$OUT/old" "$BASE"
+node logs/tests/detail.mjs "$STUDIO" "$OUT/off" . --no-shade
+node logs/tests/detail.mjs "$STUDIO" "$OUT/on" .
+node logs/tests/shade-1.27.mjs "$BASE" "$OUT/old" "$OUT/off" "$OUT/on"
+node tools/preview.mjs "$STUDIO" "$OUT/frames" --portrait
+```
+
+For an offline rebuild use a disposable checkout with the previous revision’s manifests and coordinate grid. Keep the current tools, shading texture and six ink and shine maps. Run `node tools/strand-detail-1.27.mjs --apply "$BASE"`, then `node tools/face-detail-1.27.mjs` and `node tools/soft-shade-1.27.mjs --bind`. The API generation modes are optional, require a private ROUTEK_API_KEY and write only to new review directories. The shading request accepts the reviewed portrait and original API eye guide by checksum. Raw responses stay outside Git.
+
 <a name="head-1-27"></a>
 
 ## 幻光 1.27 头部转向对比 / Huanguang 1.27 head turns

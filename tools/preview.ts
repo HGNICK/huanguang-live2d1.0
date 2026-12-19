@@ -23,7 +23,8 @@ const camera=new HuanguangCamera(),engine=new Live2DPhysicsEngine()
 const cfg={enabled:true,hairStiffness:1,hairDamping:.72,eyeJellyIntensity:1,clothIntensity:1,earBounce:1,bustIntensity:1,bustSoftness:1,breathEnabled:true,breathSpeed:1,breathAmp:1,autoBlink:false,ledPulse:false}
 const opts={zoom:3.1,panY:-2.18,panX:0,backgroundStyle:'transparent',head9AxisEnabled:true,showMeshWireframe:false,showBounds:false,showPivots:false}
 const result=document.createElement('canvas')
-result.width=result.height=720
+const size=document.querySelector('canvas').width
+result.width=result.height=size
 const ctx=result.getContext('2d')
 let ms=0
 performance.now=()=>ms
@@ -45,7 +46,7 @@ window.draw=i=>{
  }
  const view=Math.max(0,Math.min(1,(i-62)/17))
  const q=view*view*(3-2*view)
- const zoom=4.8-2.57*q,panY=1-zoom+.055
+ const zoom=size===512?4.7:4.8-2.57*q,panY=1-zoom+.055
  r.render(data,{...opts,zoom,panY})
  function at(id,x,y){
   const a=new Float32Array(2)
@@ -59,7 +60,7 @@ window.draw=i=>{
  const waist=at('body_torso',500,554)
  const metrics=[i,l[1]-right[1],sc[1],support[1],waist[0],waist[1],data.ParamEyeLOpen,data.ParamEyeROpen,surface[1]]
  if(!metrics.every(Number.isFinite)||Math.abs(metrics[1])>.045||Math.abs(sc[1]-support[1])>.12||Math.abs(sc[1]-surface[1])>.12||Math.abs(waist[0]-500)>.02)throw Error('motion check '+metrics)
- ctx.fillStyle='#eff4fc';ctx.fillRect(0,0,720,720)
+ ctx.fillStyle='#eff4fc';ctx.fillRect(0,0,size,size)
  ctx.drawImage(document.querySelector('canvas'),0,0)
  return {metrics,pose:Array.from(hgDelays.get(data).slice(14,18)),image:result.toDataURL(),error:r.gl.getError()}
 }}

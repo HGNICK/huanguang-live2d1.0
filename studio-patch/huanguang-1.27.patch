@@ -281,10 +281,10 @@ index 1dad3ed..3c81d82 100644
      });
 diff --git a/src/engine/huanguangCamera.ts b/src/engine/huanguangCamera.ts
 new file mode 100644
-index 0000000..5692aa1
+index 0000000..3a8596b
 --- /dev/null
 +++ b/src/engine/huanguangCamera.ts
-@@ -0,0 +1,156 @@
+@@ -0,0 +1,182 @@
 +// Huanguang 1.24 for the supplied Misakago LangCore Studio source. AGPL-3.0-only.
 +import type { ParamValues } from '../types/live2d.ts';
 +
@@ -365,12 +365,16 @@ index 0000000..5692aa1
 +  private elapsed = 0;
 +  private gazeTime = 0;
 +  private manual = false;
++  private blinkTime = 0;
++  private winkSide = 0;
++  private winkTime = 0;
 +
 +  get active(): boolean { return this.source !== ''; }
 +
 +  reset(source = '', manual = false): void {
 +    this.source = source;
 +    this.manual = manual;
++    this.blinkTime = this.winkTime = this.winkSide = 0;
 +    this.acquisition = this.elapsed = this.gazeTime = 0;
 +    this.center.fill(0);
 +    this.follow.fill(0);
@@ -391,7 +395,25 @@ index 0000000..5692aa1
 +      Number.isFinite(this.sample[2]) && Number.isFinite(this.sample[3]);
 +    p.ParamEyeLOpen = captureAperture(p.ParamEyeLOpen);
 +    p.ParamEyeROpen = captureAperture(p.ParamEyeROpen);
++    // A single frame of unbalanced capture can look like a wink. Require a
++    // short same-side hold for ambiguous lids. Clear winks remain immediate.
++    const l = p.ParamEyeLOpen, r = p.ParamEyeROpen;
++    const small = Math.min(l, r), large = Math.max(l, r);
++    const side = live && small < .32 && large - small > .38 ? (l < r ? -1 : 1) : 0;
++    if (!side || side !== this.winkSide) this.winkTime = 0;
++    this.winkSide = side;
++    if (side) {
++      this.winkTime = large >= .9 && small <= .08 ? .145 : Math.min(.145, this.winkTime + h);
++      const t = Math.max(0, Math.min(1, (this.winkTime - .065) / .08));
++      const independent = t * t * (3 - 2 * t);
++      const mean = (l + r) / 2;
++      p.ParamEyeLOpen = mean + independent * (l - mean);
++      p.ParamEyeROpen = mean + independent * (r - mean);
++    }
 +    faceHuanguangForward(p);
++    // During an ordinary blink the tracker temporarily loses the pupil.
++    // Hold gaze briefly, but always recover on a tracking loss or source switch.
++    this.blinkTime = live && !gaze ? this.blinkTime + h : 0;
 +    // A paired near-closure should not expose a narrow line of iris.
 +    // Leave large differences alone so a sustained wink still works.
 +    if (Math.max(p.ParamEyeLOpen,p.ParamEyeROpen)<.145) {
@@ -430,6 +452,10 @@ index 0000000..5692aa1
 +    // Limit velocity before the existing critically damped springs. Loss of
 +    // tracking drives the target to zero and keeps the established baseline.
 +    for (let i = 0; i < 4; i++) {
++      if (i >= 2 && live && !gaze && this.blinkTime <= .15) {
++        p[poseKeys[i]] = this.follow[i];
++        continue;
++      }
 +      const active = i < 2 ? live : gaze;
 +      const delta = active ? this.sample[i] - this.center[i] : 0;
 +      const travel = Math.max(0, Math.abs(delta) - deadbands[i]);

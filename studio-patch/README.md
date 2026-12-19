@@ -4,7 +4,7 @@
 
 ## 幻光 1.27 与原版 Studio 对比 / Huanguang 1.27 vs. supplied Studio
 
-[1.27 累计补丁 / Cumulative patch](huanguang-1.27.patch) · [检查结果 / Test results](../logs/README.md#v1-27-0)
+[1.27 累计补丁 / Cumulative patch](huanguang-1.27.patch) · [检查结果 / Test results](../logs/README.md#v1-27-0) · [眨眼与视线 / Blink and gaze](../logs/README.md#detail-1-27)
 
 请在提供的 Studio 1.0.0 干净源代码上仅应用 1.27 补丁。该补丁支持 1.25、1.26 和 1.27 模型。
 Use a clean copy of the supplied Studio 1.0.0 source and Node 24. This patch includes the earlier changes and enables the Huanguang controls for 1.25.0, 1.26.0 and 1.27.0. Apply it once.

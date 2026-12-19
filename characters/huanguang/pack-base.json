@@ -52,8 +52,8 @@
     "lashBend": true,
     "mouthLine": true,
     "bangsShadow": {
-      "alpha": 0,
-      "offsetY": 1
+      "alpha": 0.065,
+      "offsetY": 1.6
     },
     "eyeGaze": {
       "irisX": 1.9,
@@ -62,8 +62,8 @@
       "pupilX": 1.9,
       "pupilUpY": 1.15,
       "pupilDownY": 1.15,
-      "highlightMainX": 1.9,
-      "highlightMainY": 1.15,
+      "highlightMainX": 1.66,
+      "highlightMainY": 0.98,
       "highlightSubX": 1.9,
       "highlightSubY": 1.15
     }

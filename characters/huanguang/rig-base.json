@@ -1036,7 +1036,7 @@
       "pivot": [376,224],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3096,
+      "physicsScale": 0.328176,
       "grip": {
         "part": "hair_bangs",
         "at": [387,142]
@@ -1060,7 +1060,7 @@
       "pivot": [376,224],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.326628,
+      "physicsScale": 0.346226,
       "grip": {
         "part": "hair_bangs",
         "at": [387,142]
@@ -1084,7 +1084,7 @@
       "pivot": [624,224],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3096,
+      "physicsScale": 0.328176,
       "grip": {
         "part": "hair_bangs",
         "at": [613,142]
@@ -1108,7 +1108,7 @@
       "pivot": [624,224],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.329724,
+      "physicsScale": 0.349507,
       "grip": {
         "part": "hair_bangs",
         "at": [613,142]
@@ -1132,7 +1132,7 @@
       "pivot": [394,242],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3528,
+      "physicsScale": 0.373968,
       "grip": {
         "part": "hair_bangs",
         "at": [402,129]
@@ -1156,7 +1156,7 @@
       "pivot": [394,242],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.37926,
+      "physicsScale": 0.402016,
       "grip": {
         "part": "hair_bangs",
         "at": [402,129]
@@ -1180,7 +1180,7 @@
       "pivot": [447,253],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3312,
+      "physicsScale": 0.351072,
       "grip": {
         "part": "hair_bangs",
         "at": [445,111]
@@ -1204,7 +1204,7 @@
       "pivot": [447,253],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.359352,
+      "physicsScale": 0.380913,
       "grip": {
         "part": "hair_bangs",
         "at": [445,111]
@@ -1228,7 +1228,7 @@
       "pivot": [585,251],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3888,
+      "physicsScale": 0.412128,
       "grip": {
         "part": "hair_bangs",
         "at": [579,119]
@@ -1252,7 +1252,7 @@
       "pivot": [585,251],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.410184,
+      "physicsScale": 0.434795,
       "grip": {
         "part": "hair_bangs",
         "at": [579,119]
@@ -1276,7 +1276,7 @@
       "pivot": [415,251],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3888,
+      "physicsScale": 0.412128,
       "grip": {
         "part": "hair_bangs",
         "at": [421,119]
@@ -1300,7 +1300,7 @@
       "pivot": [415,251],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.414072,
+      "physicsScale": 0.438916,
       "grip": {
         "part": "hair_bangs",
         "at": [421,119]
@@ -1324,7 +1324,7 @@
       "pivot": [553,253],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3312,
+      "physicsScale": 0.351072,
       "grip": {
         "part": "hair_bangs",
         "at": [555,111]
@@ -1348,7 +1348,7 @@
       "pivot": [553,253],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.35604,
+      "physicsScale": 0.377402,
       "grip": {
         "part": "hair_bangs",
         "at": [555,111]
@@ -1372,7 +1372,7 @@
       "pivot": [606,242],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3528,
+      "physicsScale": 0.373968,
       "grip": {
         "part": "hair_bangs",
         "at": [598,129]
@@ -1396,7 +1396,7 @@
       "pivot": [606,242],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.382788,
+      "physicsScale": 0.405755,
       "grip": {
         "part": "hair_bangs",
         "at": [598,129]
@@ -1423,22 +1423,42 @@
       "opacity": 1
     },
     {
+      "id": "face_soft_shade",
+      "group": "face",
+      "name": "Fringe and eyelid shading",
+      "nameZh": "刘海与眼周柔影",
+      "zIndex": 63.5,
+      "pivot": [500,185.92],
+      "meshCols": 32,
+      "meshRows": 32,
+      "bounds": {
+        "x": 340.625,
+        "y": 0.17833,
+        "w": 318.75,
+        "h": 318.75
+      },
+      "src": "parts/segments/face_soft_shade.png",
+      "visible": false,
+      "opacity": 0.57,
+      "clipBy": "face_base"
+    },
+    {
       "id": "nose",
       "name": "Nose",
       "nameZh": "鼻尖",
       "group": "face",
       "pivot": [500,207],
       "bounds": {
-        "x": 488,
-        "y": 197,
-        "w": 24,
-        "h": 20
+        "x": 489.2,
+        "y": 197.3,
+        "w": 21.6,
+        "h": 19.4
       },
       "src": "parts/segments/nose.png",
       "meshCols": 16,
       "meshRows": 16,
       "visible": false,
-      "opacity": 1,
+      "opacity": 0.86,
       "clipBy": "face_base",
       "zIndex": 64
     },
@@ -1522,10 +1542,10 @@
       "clipBy": "eye_R_sclera"
     },
     {
-      "id": "eye_R_iris_catchlight",
+      "id": "eye_R_highlight_main",
       "group": "face",
-      "name": "Iris R · catchlight",
-      "nameZh": "Iris R · catchlight",
+      "name": "Eye reflection R",
+      "nameZh": "眼部高光 R",
       "zIndex": 69,
       "pivot": [465.8,185.92],
       "meshCols": 32,
@@ -1677,10 +1697,10 @@
       "clipBy": "eye_L_sclera"
     },
     {
-      "id": "eye_L_iris_catchlight",
+      "id": "eye_L_highlight_main",
       "group": "face",
-      "name": "Iris L · catchlight",
-      "nameZh": "Iris L · catchlight",
+      "name": "Eye reflection L",
+      "nameZh": "眼部高光 L",
       "zIndex": 77,
       "pivot": [534.2,185.92],
       "meshCols": 32,
@@ -1803,10 +1823,10 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_closed.png",
       "bounds": {
-        "x": 486,
-        "y": 219.145,
-        "w": 28,
-        "h": 22
+        "x": 484.74,
+        "y": 216.945,
+        "w": 30.52,
+        "h": 26.4
       },
       "visible": false,
       "opacity": 1
@@ -1822,10 +1842,10 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_closed_corner_L.png",
       "bounds": {
-        "x": 486,
-        "y": 219.145,
-        "w": 28,
-        "h": 22
+        "x": 484.74,
+        "y": 216.945,
+        "w": 30.52,
+        "h": 26.4
       },
       "visible": false,
       "opacity": 1
@@ -1841,10 +1861,10 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_closed_corner_R.png",
       "bounds": {
-        "x": 486,
-        "y": 219.145,
-        "w": 28,
-        "h": 22
+        "x": 484.74,
+        "y": 216.945,
+        "w": 30.52,
+        "h": 26.4
       },
       "visible": false,
       "opacity": 1
@@ -1860,9 +1880,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_cavity.png",
       "bounds": {
-        "x": 485.75,
+        "x": 484.4675,
         "y": 220.345,
-        "w": 28.5,
+        "w": 31.065,
         "h": 19.6
       },
       "visible": false,
@@ -1879,9 +1899,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_teeth.png",
       "bounds": {
-        "x": 485.75,
+        "x": 484.4675,
         "y": 220.345,
-        "w": 28.5,
+        "w": 31.065,
         "h": 19.6
       },
       "visible": false,
@@ -1899,9 +1919,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_cavity_tongue.png",
       "bounds": {
-        "x": 485.75,
+        "x": 484.4675,
         "y": 220.345,
-        "w": 28.5,
+        "w": 31.065,
         "h": 19.6
       },
       "visible": false,
@@ -1919,9 +1939,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_lip_open.png",
       "bounds": {
-        "x": 485.75,
+        "x": 484.4675,
         "y": 220.345,
-        "w": 28.5,
+        "w": 31.065,
         "h": 19.6
       },
       "visible": false,
@@ -1939,9 +1959,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_pout.png",
       "bounds": {
-        "x": 484.5,
+        "x": 483.105,
         "y": 220.145,
-        "w": 31,
+        "w": 33.79,
         "h": 20
       },
       "visible": false,
@@ -1958,9 +1978,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_pout_tongue.png",
       "bounds": {
-        "x": 484.5,
+        "x": 483.105,
         "y": 220.145,
-        "w": 31,
+        "w": 33.79,
         "h": 20
       },
       "visible": false,
@@ -1978,9 +1998,9 @@
       "meshRows": 16,
       "src": "parts/detail/mouth_pout_teeth.png",
       "bounds": {
-        "x": 484.5,
+        "x": 483.105,
         "y": 220.145,
-        "w": 31,
+        "w": 33.79,
         "h": 20
       },
       "visible": false,
@@ -2028,7 +2048,7 @@
       "pivot": [422,229],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.2926,
+      "physicsScale": 0.339416,
       "grip": {
         "part": "hair_bangs",
         "at": [416,136]
@@ -2052,7 +2072,7 @@
       "pivot": [422,229],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.308693,
+      "physicsScale": 0.358084,
       "grip": {
         "part": "hair_bangs",
         "at": [416,136]
@@ -2076,7 +2096,7 @@
       "pivot": [578,229],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.2926,
+      "physicsScale": 0.339416,
       "grip": {
         "part": "hair_bangs",
         "at": [584,136]
@@ -2100,7 +2120,7 @@
       "pivot": [578,229],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.311619,
+      "physicsScale": 0.361478,
       "grip": {
         "part": "hair_bangs",
         "at": [584,136]
@@ -2124,7 +2144,7 @@
       "pivot": [436,249],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3465,
+      "physicsScale": 0.40194,
       "grip": {
         "part": "hair_bangs",
         "at": [424,133]
@@ -2148,7 +2168,7 @@
       "pivot": [436,249],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.372487,
+      "physicsScale": 0.432085,
       "grip": {
         "part": "hair_bangs",
         "at": [424,133]
@@ -2172,7 +2192,7 @@
       "pivot": [453,246],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3234,
+      "physicsScale": 0.375144,
       "grip": {
         "part": "hair_bangs",
         "at": [440,125]
@@ -2196,7 +2216,7 @@
       "pivot": [453,246],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.350889,
+      "physicsScale": 0.407031,
       "grip": {
         "part": "hair_bangs",
         "at": [440,125]
@@ -2220,7 +2240,7 @@
       "pivot": [556,254],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3927,
+      "physicsScale": 0.455532,
       "grip": {
         "part": "hair_bangs",
         "at": [568,129]
@@ -2244,7 +2264,7 @@
       "pivot": [556,254],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.414298,
+      "physicsScale": 0.480586,
       "grip": {
         "part": "hair_bangs",
         "at": [568,129]
@@ -2268,7 +2288,7 @@
       "pivot": [444,254],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3927,
+      "physicsScale": 0.455532,
       "grip": {
         "part": "hair_bangs",
         "at": [432,129]
@@ -2292,7 +2312,7 @@
       "pivot": [444,254],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.418225,
+      "physicsScale": 0.485141,
       "grip": {
         "part": "hair_bangs",
         "at": [432,129]
@@ -2316,7 +2336,7 @@
       "pivot": [547,246],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3234,
+      "physicsScale": 0.375144,
       "grip": {
         "part": "hair_bangs",
         "at": [560,125]
@@ -2340,7 +2360,7 @@
       "pivot": [547,246],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.347655,
+      "physicsScale": 0.40328,
       "grip": {
         "part": "hair_bangs",
         "at": [560,125]
@@ -2364,7 +2384,7 @@
       "pivot": [564,249],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.3465,
+      "physicsScale": 0.40194,
       "grip": {
         "part": "hair_bangs",
         "at": [576,133]
@@ -2388,7 +2408,7 @@
       "pivot": [564,249],
       "opacity": 1,
       "visible": false,
-      "physicsScale": 0.375952,
+      "physicsScale": 0.436104,
       "grip": {
         "part": "hair_bangs",
         "at": [576,133]
@@ -2433,7 +2453,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.4814,
+      "physicsScale": 0.462144,
       "grip": {
         "part": "hair_bangs",
         "at": [441,108]
@@ -2457,7 +2477,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.507877,
+      "physicsScale": 0.487562,
       "grip": {
         "part": "hair_bangs",
         "at": [441,108]
@@ -2481,7 +2501,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.4316,
+      "physicsScale": 0.414336,
       "grip": {
         "part": "hair_bangs",
         "at": [558,107]
@@ -2505,7 +2525,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.459654,
+      "physicsScale": 0.441268,
       "grip": {
         "part": "hair_bangs",
         "at": [558,107]
@@ -2529,7 +2549,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.6308,
+      "physicsScale": 0.605568,
       "grip": {
         "part": "hair_bangs",
         "at": [458,94]
@@ -2553,7 +2573,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.67811,
+      "physicsScale": 0.650986,
       "grip": {
         "part": "hair_bangs",
         "at": [458,94]
@@ -2577,7 +2597,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.8798,
+      "physicsScale": 0.844608,
       "grip": {
         "part": "hair_bangs",
         "at": [488,89]
@@ -2601,7 +2621,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.954583,
+      "physicsScale": 0.9164,
       "grip": {
         "part": "hair_bangs",
         "at": [488,89]
@@ -2625,7 +2645,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.6723,
+      "physicsScale": 0.645408,
       "grip": {
         "part": "hair_bangs",
         "at": [517,88]
@@ -2649,7 +2669,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.709276,
+      "physicsScale": 0.680905,
       "grip": {
         "part": "hair_bangs",
         "at": [517,88]
@@ -2673,7 +2693,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.7221,
+      "physicsScale": 0.693216,
       "grip": {
         "part": "hair_bangs",
         "at": [472,88]
@@ -2697,7 +2717,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.769036,
+      "physicsScale": 0.738275,
       "grip": {
         "part": "hair_bangs",
         "at": [472,88]
@@ -2721,7 +2741,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.7802,
+      "physicsScale": 0.748992,
       "grip": {
         "part": "hair_bangs",
         "at": [500,79]
@@ -2745,7 +2765,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.838715,
+      "physicsScale": 0.805166,
       "grip": {
         "part": "hair_bangs",
         "at": [500,79]
@@ -2769,7 +2789,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.5976,
+      "physicsScale": 0.573696,
       "grip": {
         "part": "hair_bangs",
         "at": [538,93]
@@ -2793,7 +2813,7 @@
       },
       "visible": false,
       "opacity": 1,
-      "physicsScale": 0.648396,
+      "physicsScale": 0.62246,
       "grip": {
         "part": "hair_bangs",
         "at": [538,93]
@@ -5140,7 +5160,7 @@
         "blush_L",
         "eye_R_sclera",
         "eye_R_iris",
-        "eye_R_iris_catchlight",
+        "eye_R_highlight_main",
         "eye_R_starry",
         "eye_R_lashes_lower",
         "eye_R_lashes_upper",
@@ -5148,7 +5168,7 @@
         "brow_R",
         "eye_L_sclera",
         "eye_L_iris",
-        "eye_L_iris_catchlight",
+        "eye_L_highlight_main",
         "eye_L_starry",
         "eye_L_lashes_lower",
         "eye_L_lashes_upper",
@@ -5163,7 +5183,8 @@
         "mouth_lip_open",
         "mouth_pout",
         "mouth_pout_tongue",
-        "mouth_pout_teeth"
+        "mouth_pout_teeth",
+        "face_soft_shade"
       ],
       "bounds": {
         "x": 416,

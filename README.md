@@ -11,7 +11,7 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 | 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.27.0 |
 | --- | --- | --- |
 | 画布 / Canvas | 864 × 1152 | 1000 × 1530 |
-| 总部件 / Parts | 47 | 127 |
+| 总部件 / Parts | 47 | 128 |
 | 头发 / Hair sections | 5 | 51 |
 | 后发 / Back hair | 单片变形 / One warped mesh | 底层、八束及八细束 / Base, eight locks and eight filaments |
 | 前发与侧发 / Front and sides | 刘海、两侧发与呆毛 / Fringe, two side locks and crown tuft | 前发与中发各十七片 / Seventeen each in the fringe and temples |
@@ -22,6 +22,12 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`. LangCore has a dedicated crown-tuft spring. Huanguang uses shared front, side and rear spring channels with different motion scales per lock.
 
 [版本摘要 / Release summaries](logs/versions.md) · [分层图 / Layer maps](logs/design.md) · [检查日志 / Tests](logs/README.md) · [源码与许可 / Source and license](studio-patch/README.md)
+
+## 幻光 1.27 柔影与面捕对比 / Huanguang 1.27 shading and capture
+
+[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [柔影开关 / Shading comparison](logs/shading-1.27.webp) · [动作 / Motion](logs/detail-motion-1.27.mp4) · [更新与验证 / Notes and tests](logs/README.md#detail-1-27)
+
+![幻光发丝、眼部高光与眨眼对比 / Hair detail, eye reflections and blink response](logs/detail-1.27.webp)
 
 ## 幻光 1.27 头部转向对比 / Huanguang 1.27 head turns
 
