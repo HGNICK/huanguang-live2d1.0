@@ -8,48 +8,6 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
-<a name="v1-28-0"></a>
-
-## 幻光 1.28 与 1.27 头部对比 / Huanguang head options in 1.28 and 1.27
-
-2026-12-19 · [1.27.0 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/1648d084b9a73ff04d987abca49bb030c7df93af) · [伊卡洛斯 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-ikaros&mode=manual) · [绑定 / Rig](../characters/huanguang/rig-ikaros.json) · [本地补丁 / Studio patch](../studio-patch/huanguang-1.28.patch)
-
-保留 1.27 的幻光正视和素体。新增伊卡洛斯短发头部，沿用原有着装身体和关节。
-
-The 1.28 pack adds the Ikaros short-hair head to the existing dressed body. The 1.27 Front and mannequin packs are unchanged. The reference images are user-supplied illustrations of Ikaros from *Heaven’s Lost Property*. Character-sheet credit ©2009 水無月すう／角川書店／空美町新大陸発見部.
-
-![头部分层 / Head layers](ikaros-1.28.webp)
-
-### 头部分层 / Head construction
-
-Routek Nano Banana 3 从参考图中提取正面头部并分层。重绘后发，去除重复刘海和脸部轮廓。耳部装置在脸后单独绑定，避免转头时穿过脸颊。
-
-Routek Nano Banana 3 reconstructed an upright head and returned separate transparent layers. A second rear-hair pass removed the duplicate fringe and face outline. The earpieces follow the crown on a separate mesh behind the skin. This corrects the visible split during diagonal turns. The pair shares one mesh.
-
-### 本地渲染检查 / Local render checks
-
-[九个头位 / Nine poses](ikaros-poses-1.28.webp) · [表情和发束 / Expressions and sway](ikaros-expression-1.28.webp) · [位置数据 / Measurements](ikaros-1.28.csv) · [眼部遮罩 / Eye masks](ikaros-eyes-1.28.csv)
-
-[手动转动 / Manual roll](ikaros-roll-1.28.webp) · [网格 / Mesh coordinates](../characters/huanguang/xy-grid-ikaros.json)
-
-新预设含 78 个部件，其中 46 个身体部件与 1.27 完全一致。后发、左右侧发、刘海与发顶、呆毛共五组。眉毛、虹膜、鼻子和闭口唇形单独绑定。眼白、眼睑、睫毛与开口表情沿用幻光的素材。
-
-The 78 meshes include all 46 body parts from 1.27. The rear bob, left and right locks, crown with fringe, and arched strand move as five groups. The fine painted lines within the fringe share its mesh. The API supplied the layers without manual cutting. Each brow and iris has its own control. Both irises use the same new teal texture. The nose and resting lips are separate. Huanguang supplies the eye whites, lids, lashes and open-mouth shapes.
-
-本地在原版与补丁版各检查 23 个画面和 12 种眼部遮罩组合。头部水平、俯仰以及手动侧倾方向正确，颈部中心保持在 x = 500。闭眼时没有虹膜残留。
-
-Both the supplied Studio 1.0.0 and the locally patched build passed 23 rendered views and 12 eye-mask cases each. Nine yaw/pitch positions moved in the expected directions. The neck stayed at x = 500. The largest measured hair attachment error in the patched views was below 0.00004 model units. No iris escaped the eye mask at any tested gaze or aperture. Full closure hid both irises.
-
-The patch allows manual head roll inputs up to ±20° for this preset and continues to suppress webcam roll. The hosted viewer uses its own engine. Local checks use scripted inputs and no private capture files.
-
-Run these checks from the project root with Playwright, Chromium, esbuild and sharp installed. Point STUDIO at the source checkout with its dependencies installed.
-
-```sh
-node logs/tests/ikaros.mjs "$STUDIO" poses
-node logs/tests/check-ikaros.mjs poses
-node logs/tests/ikaros-plates.mjs poses logs
-```
-
 <a name="v1-27-0"></a>
 
 ## 幻光 1.27 与 1.26 发束对比 / Huanguang hair in 1.27 vs. 1.26

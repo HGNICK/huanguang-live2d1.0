@@ -2,23 +2,6 @@
 
 © 2026 Misakago / LangCore Live2D Studio Contributors. [Source license / 源码许可 AGPL-3.0-only](AGPL-3.0.txt). [Original model notice / 原模型署名](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt). No reference model assets are included. 本补丁不含语核酱素材。
 
-## 幻光 1.28 与原版 Studio 对比 / Huanguang 1.28 vs. supplied Studio
-
-[1.28 累计补丁 / Cumulative patch](huanguang-1.28.patch) · [分层与测试 / Layers and tests](../logs/README.md#v1-28-0)
-
-在提供的 Studio 1.0.0 干净副本上单独使用 1.28 补丁，支持 1.25 至 1.28 版的关节和发束控制。
-
-Use Node 24 and a clean copy of the supplied Studio 1.0.0 source. Apply only the 1.28 cumulative patch. The patch recognizes the Ikaros head variant and retains Huanguang controls for versions 1.25.0 through 1.28.0.
-
-```sh
-git apply --check /path/to/huanguang-1.28.patch
-git apply /path/to/huanguang-1.28.patch
-npm ci
-npm test
-npm run build
-npm run dev
-```
-
 ## 幻光 1.27 与原版 Studio 对比 / Huanguang 1.27 vs. supplied Studio
 
 [1.27 累计补丁 / Cumulative patch](huanguang-1.27.patch) · [检查结果 / Test results](../logs/README.md#v1-27-0)

@@ -6,20 +6,6 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
-## 幻光与伊卡洛斯短发头部对比 / Huanguang and the Ikaros short-hair head
-
-[伊卡洛斯 · 在线查看 / Open Ikaros in Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-ikaros&mode=manual) · [分层与测试 / Layers and checks](logs/README.md#v1-28-0) · [本地补丁 / Local patch](studio-patch/huanguang-1.28.patch)
-
-幻光正视仍是默认角色。伊卡洛斯仅替换头部，共用幻光的着装身体。原有素体可独立选择。
-
-Huanguang Front remains the default. Choose **Ikaros · Short hair** for the alternative head on the same dressed body. The mannequin is a separate selection.
-
-伊卡洛斯出自水無月すう的《天降之物》。本项目为非官方同人改编，依据用户提供的参考图制作。设定图署名为 ©2009 水無月すう／角川書店／空美町新大陸発見部。
-
-Ikaros is from Suu Minazuki’s *Heaven’s Lost Property* (*Sora no Otoshimono*). This unofficial adaptation uses user-supplied references. The character sheet credits ©2009 水無月すう／角川書店／空美町新大陸発見部. The original images are excluded.
-
-![伊卡洛斯分层 / Ikaros head layers](logs/ikaros-1.28.webp)
-
 ## 模型结构对比 / Rig comparison
 
 | 项目 / Feature | 语核酱 / LangCore NB3 v3 | 幻光 / Huanguang 1.27.0 |
