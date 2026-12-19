@@ -6,7 +6,13 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [语核酱素材声明 / Reference asset notice](https://github.com/Misakago/langcore-live2d-studio/blob/main/public/model/NOTICE.txt) · © 2026 Misakago / LangCore Live2D Studio Contributors · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
+[主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
+
+<a name="v1-25-0"></a>
+
 ## 幻光 1.25 与 1.24 对比 / Huanguang 1.25 vs. 1.24
+
+[版本索引 / All versions](versions.md) · [ce482cd](https://github.com/HGNICK/huanguang-live2d1.0/tree/ce482cde20c7ec314c7f140c54c9e56c1318d232)
 
 2026-12-19 · [1.24 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md) · [复现 / Reproduce](../studio-patch/README.md)
 
@@ -24,12 +30,19 @@ The new 28.86 s capture shows the lapel cutting across the sleeve and sideways t
 袖口测试使用深浅两种背景，分别静止和左右抬臂。独立绘制袖子与外套，限定袖子透明度至少 254、外套至少 220 的重合区，任意颜色通道差超过 3 判定为遮挡。  
 The sleeve check compares the isolated sleeves to the full render at rest and on each arm raise against two backgrounds. It counts pixels with sleeve alpha at least 254 and jacket alpha at least 220. A difference above three in any RGB channel flags an obstruction.
 
+两个渲染器中逐一隐藏 127 个启用部件，画面均有变化。原版 127 片变形，补丁版 117 片变形，10 片鞋部保持固定。两版各 21 组眼部测试均无漏色或空洞。  
+In both renderers, hiding each of the 127 enabled layers changed the image. All 127 deformed in stock Studio. The patch deformed 117 and kept ten shoe meshes planted. Neither renderer showed leaks or holes in the 21 eye tests.
+
 [原版绑定 / Stock layers](layers-1.25-front.csv) · [补丁绑定 / Patched layers](layers-1.25-front-patched.csv) · [逐帧数据 / Frames](motion-1.25.csv) · [模拟视频 / Motion](motion-1.25.mp4)
 
 本地 WebGL 测试与模拟输入。未验证真实摄像头或 VTS。  
 The local renderer used simulated input. These checks do not validate a live camera or VTS.
 
+<a name="v1-24-0"></a>
+
 ## 幻光 1.24 与 1.23 对比 / Huanguang 1.24 vs. 1.23 (archive)
+
+[版本索引 / All versions](versions.md) · [9acf1d3](https://github.com/HGNICK/huanguang-live2d1.0/tree/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e) · [图文对比 / Overview](overview-1.22-1.24.md#overview-1-24)
 
 2026-12-19 · [分层 / Layers](../characters/huanguang/parts/README.md) · [复现 / Reproduce](../studio-patch/README.md)
 
@@ -61,7 +74,11 @@ The diagram supplied the three elevations and three yaw magnitudes. The four dia
 本地 WebGL 模拟测试覆盖指定姿势与区域。仍需实机面捕及 VTS 验证。  
 The six-second clip shows 144 simulated frames at 24 fps. These local WebGL checks cover the listed poses and regions. Live camera tracking and VTS remain unverified.
 
+<a name="v1-23-0"></a>
+
 ## 幻光 1.23 与 1.22 对比 / Huanguang 1.23 vs. 1.22 (archive)
+
+[版本索引 / All versions](versions.md) · [4f8250b](https://github.com/HGNICK/huanguang-live2d1.0/tree/4f8250baea7e2cfaa1a3e679d0683d1c39fd5faf) · [图文对比 / Overview](overview-1.22-1.24.md#overview-1-23)
 
 2026-12-18 · [1.22 基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/57d7c3bbfc250e2209e144926bc15e1dc897f70f) · [部件与署名 / Parts and sources](../characters/huanguang/parts/README.md) · [上游移植与补丁 / Upstream credits and patch](../studio-patch/README.md)
 
@@ -99,7 +116,11 @@ All nine Front poses kept the neck at X = 500 and the iris pivots level. All 15 
 本地补丁版模拟转头、眨眼、口型、手臂和追踪中断。构建成功，475 项测试通过，3 项跳过。摆链使用 30、60、120 和 240 Hz 相同采样输入复查。实际摄像头和 VTS 播放未验证。  
 The local patch passed its production build and 475 tests with three skips. The pendulum test compared the same held inputs at 30, 60, 120 and 240 Hz. The video uses simulated turns, blinks, speech, arm motion and tracking loss. Live webcam input and VTS playback remain unverified.
 
+<a name="v1-22-0"></a>
+
 ## 幻光 1.22 与 1.21 对比 / Huanguang 1.22 vs. 1.21
+
+[版本索引 / All versions](versions.md) · [57d7c3b](https://github.com/HGNICK/huanguang-live2d1.0/tree/57d7c3bbfc250e2209e144926bc15e1dc897f70f) · [图文对比 / Overview](overview-1.22-1.24.md#overview-1-22)
 
 2026-12-17 · [正面角色 / Front](../README.md) · [前发拆分 / Hair map](../characters/huanguang/reference/forelocks-xy.webp) · [站姿坐标 / Stance](../characters/huanguang/reference/body-xy.webp) · [完整网格 / Grid](../characters/huanguang/xy-grid.json) · [补丁 / Patch](../studio-patch/huanguang-1.22.patch)
 
@@ -122,7 +143,11 @@ The supplied Studio source ran locally with WebGL 2. With Front camera follow ac
 
 下方记录只描述各自版本。 / Earlier sections document the controls and results for those releases.
 
+<a name="v1-21-0"></a>
+
 ## 幻光 1.21 与 1.20 对比 / Huanguang 1.21 vs. 1.20
+
+[版本索引 / All versions](versions.md) · [b949cd4](https://github.com/HGNICK/huanguang-live2d1.0/tree/b949cd44fc7d78efa5dd33e22536b78331328840)
 
 2026-12-16 · [在线查看 / Open Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0) · [使用说明 / Setup](../README.md) · [源码补丁 / Patch](../studio-patch/huanguang-1.21.patch)
 
