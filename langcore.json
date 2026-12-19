@@ -7,7 +7,7 @@
     "ja": "幻光",
     "ko": "환광"
   },
-  "description": "Huanguang 1.27 · dressed Front by default, optional 17-piece mannequin, 51 hair meshes.",
+  "description": "Huanguang · dressed Front by default, optional segmented mannequin and Ikaros short-hair head.",
   "author": "HGNICK",
   "characters": [
     {
@@ -17,6 +17,10 @@
     {
       "id": "huanguang-base",
       "pack": "characters/huanguang/pack-base.json"
+    },
+    {
+      "id": "huanguang-ikaros",
+      "pack": "characters/huanguang/pack-ikaros.json"
     }
   ],
   "plugins": [

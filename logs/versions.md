@@ -17,6 +17,7 @@ Select a version for its notes or a commit for its files. The table covers Huang
 
 | 详情 / Details | 幻光更新 | Huanguang changes | 快照 / Snapshot |
 | --- | --- | --- | --- |
+| [1.28.0](README.md#v1-28-0) | 伊卡洛斯短发头部预设，保留幻光默认着装与素体。 | Separate Ikaros head on the Huanguang rig. | [绑定 / Rig](../characters/huanguang/rig-ikaros.json) |
 | [1.27.0](README.md#v1-27-0) | API 分层后逐组生成后发、侧发与刘海。 | API separation followed by rear, temple and fringe generation. | [发束对比 / Comparison](hair-1.27.webp) |
 | [1.26.0](README.md#v1-26-0) | 十七片素体、细发束、五官与九轴。 | Mannequin, filament motion, face and nine poses. | [59089cb](https://github.com/HGNICK/huanguang-live2d1.0/tree/59089cb1a16ec5962463db4487dc0fe783fe087e) |
 | [1.25.0](README.md#v1-25-0) | 统一发顶，收拢翘发，让短袖盖住翻领。 | One crown, tapered hair strands and sleeves that overlap the lapels. | [ce482cd](https://github.com/HGNICK/huanguang-live2d1.0/tree/ce482cde20c7ec314c7f140c54c9e56c1318d232) |

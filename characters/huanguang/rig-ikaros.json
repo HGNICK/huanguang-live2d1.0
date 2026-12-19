@@ -1,0 +1,1982 @@
+{
+  "schema": 2,
+  "bust": {
+    "left": [547,410],
+    "right": [453,410],
+    "radius": [84,102],
+    "amount": 0.68
+  },
+  "modelName": "Huanguang",
+  "version": "1.28.0",
+  "canvasWidth": 1000,
+  "canvasHeight": 1530,
+  "headPivot": [500,266],
+  "neckPivot": [500,280],
+  "eyeLCenter": [534.2,185.92],
+  "eyeRCenter": [465.8,185.92],
+  "mouthCenter": [500,230.145],
+  "parts": [
+    {
+      "id": "shoe_R_base",
+      "name": "Base · Foot R",
+      "nameZh": "素体 · Foot R",
+      "group": "body",
+      "pivot": [400,1344],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/shoe_R_base.png",
+      "bounds": {
+        "x": 346,
+        "y": 1308,
+        "w": 110,
+        "h": 205
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 0
+    },
+    {
+      "id": "leg_R_base_calf",
+      "name": "Base · Calf R",
+      "nameZh": "素体 · Calf R",
+      "group": "body",
+      "pivot": [404,1038],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/leg_R_base_calf.png",
+      "bounds": {
+        "x": 345,
+        "y": 988,
+        "w": 120,
+        "h": 390
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 1
+    },
+    {
+      "id": "leg_R_base_thigh",
+      "name": "Base · Thigh R",
+      "nameZh": "素体 · Thigh R",
+      "group": "body",
+      "pivot": [410,770],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/leg_R_base_thigh.png",
+      "bounds": {
+        "x": 327,
+        "y": 678,
+        "w": 175,
+        "h": 410
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 2
+    },
+    {
+      "id": "hand_R_base",
+      "name": "Base · Hand R",
+      "nameZh": "素体 · Hand R",
+      "group": "body",
+      "pivot": [244,725],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/hand_R_base.png",
+      "bounds": {
+        "x": 175,
+        "y": 689,
+        "w": 110,
+        "h": 145
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 3
+    },
+    {
+      "id": "sleeve_R_base",
+      "name": "Base · Forearm R",
+      "nameZh": "素体 · Forearm R",
+      "group": "body",
+      "pivot": [326,534],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/sleeve_R_base.png",
+      "bounds": {
+        "x": 207,
+        "y": 485,
+        "w": 170,
+        "h": 277
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 4
+    },
+    {
+      "id": "arm_R_base",
+      "name": "Base · Upper arm R",
+      "nameZh": "素体 · Upper arm R",
+      "group": "body",
+      "pivot": [372,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/arm_R_base.png",
+      "bounds": {
+        "x": 282,
+        "y": 295,
+        "w": 149,
+        "h": 285
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 5
+    },
+    {
+      "id": "shoe_L_base",
+      "name": "Base · Foot L",
+      "nameZh": "素体 · Foot L",
+      "group": "body",
+      "pivot": [600,1344],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/shoe_L_base.png",
+      "bounds": {
+        "x": 544,
+        "y": 1308,
+        "w": 110,
+        "h": 205
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 6
+    },
+    {
+      "id": "leg_L_base_calf",
+      "name": "Base · Calf L",
+      "nameZh": "素体 · Calf L",
+      "group": "body",
+      "pivot": [596,1038],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/leg_L_base_calf.png",
+      "bounds": {
+        "x": 535,
+        "y": 988,
+        "w": 120,
+        "h": 390
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 7
+    },
+    {
+      "id": "leg_L_base_thigh",
+      "name": "Base · Thigh L",
+      "nameZh": "素体 · Thigh L",
+      "group": "body",
+      "pivot": [590,770],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/leg_L_base_thigh.png",
+      "bounds": {
+        "x": 498,
+        "y": 678,
+        "w": 175,
+        "h": 410
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 8
+    },
+    {
+      "id": "hand_L_base",
+      "name": "Base · Hand L",
+      "nameZh": "素体 · Hand L",
+      "group": "body",
+      "pivot": [756,725],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/hand_L_base.png",
+      "bounds": {
+        "x": 715,
+        "y": 689,
+        "w": 110,
+        "h": 145
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 9
+    },
+    {
+      "id": "sleeve_L_base",
+      "name": "Base · Forearm L",
+      "nameZh": "素体 · Forearm L",
+      "group": "body",
+      "pivot": [674,534],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/sleeve_L_base.png",
+      "bounds": {
+        "x": 623,
+        "y": 485,
+        "w": 170,
+        "h": 277
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 10
+    },
+    {
+      "id": "arm_L_base",
+      "name": "Base · Upper arm L",
+      "nameZh": "素体 · Upper arm L",
+      "group": "body",
+      "pivot": [628,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/arm_L_base.png",
+      "bounds": {
+        "x": 569,
+        "y": 295,
+        "w": 149,
+        "h": 285
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 11
+    },
+    {
+      "id": "body_base_pelvis",
+      "name": "Base · Pelvis",
+      "nameZh": "素体 · Pelvis",
+      "group": "body",
+      "pivot": [500,700],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/body_base_pelvis.png",
+      "bounds": {
+        "x": 320,
+        "y": 559,
+        "w": 360,
+        "h": 232
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 12
+    },
+    {
+      "id": "body_base_waist",
+      "name": "Base · Waist",
+      "nameZh": "素体 · Waist",
+      "group": "body",
+      "pivot": [500,554],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/body_base_waist.png",
+      "bounds": {
+        "x": 368,
+        "y": 411,
+        "w": 264,
+        "h": 241
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 13
+    },
+    {
+      "id": "body_base_neck",
+      "name": "Base · Neck",
+      "nameZh": "素体 · Neck",
+      "group": "body",
+      "pivot": [500,280],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/body_base_neck.png",
+      "bounds": {
+        "x": 430,
+        "y": 192,
+        "w": 140,
+        "h": 155
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 14
+    },
+    {
+      "id": "body_base_chest",
+      "name": "Base · Thorax",
+      "nameZh": "素体 · Thorax",
+      "group": "body",
+      "pivot": [500,410],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/body_base_chest.png",
+      "bounds": {
+        "x": 337,
+        "y": 261,
+        "w": 326,
+        "h": 241
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 15
+    },
+    {
+      "id": "base_head",
+      "name": "Base · Head",
+      "nameZh": "素体 · Head",
+      "group": "head",
+      "pivot": [500,266],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/base_head.png",
+      "bounds": {
+        "x": 390,
+        "y": 40,
+        "w": 220,
+        "h": 238
+      },
+      "opacity": 1,
+      "visible": false,
+      "zIndex": 16
+    },
+    {
+      "id": "leg_R",
+      "name": "Outfit · Right leg",
+      "nameZh": "服装 · 右腿",
+      "group": "body",
+      "pivot": [406,890],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/segments/leg_R_outfit.png",
+      "bounds": {
+        "x": 243.63158,
+        "y": 719.60797,
+        "w": 317.47368,
+        "h": 658.36761
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 17,
+      "grip": {
+        "part": "body_inner",
+        "at": [410,770]
+      }
+    },
+    {
+      "id": "shoe_R",
+      "name": "Outfit · Right sneaker",
+      "nameZh": "服装 · 右鞋",
+      "group": "body",
+      "pivot": [400,1344],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/segments/shoe_R_outfit.png",
+      "bounds": {
+        "x": 337.26316,
+        "y": 1309.62532,
+        "w": 130.52632,
+        "h": 210.47558
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 18
+    },
+    {
+      "id": "leg_L",
+      "name": "Outfit · Left leg",
+      "nameZh": "服装 · 左腿",
+      "group": "body",
+      "pivot": [594,890],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/segments/leg_L_outfit.png",
+      "bounds": {
+        "x": 354.80526,
+        "y": 719.60797,
+        "w": 432,
+        "h": 658.36761
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 19,
+      "grip": {
+        "part": "body_inner",
+        "at": [590,770]
+      }
+    },
+    {
+      "id": "shoe_L",
+      "name": "Outfit · Left sneaker",
+      "nameZh": "服装 · 左鞋",
+      "group": "body",
+      "pivot": [600,1344],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/segments/shoe_L_outfit.png",
+      "bounds": {
+        "x": 528,
+        "y": 1311.30913,
+        "w": 142.31579,
+        "h": 210.47558
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 20
+    },
+    {
+      "id": "body_inner",
+      "name": "Neck, hood and jacket lining",
+      "nameZh": "颈部、兜帽与外套内衬",
+      "group": "body",
+      "pivot": [500,280],
+      "meshCols": 46,
+      "meshRows": 52,
+      "src": "parts/detail/body_inner.png",
+      "bounds": {
+        "x": 149.5,
+        "y": 185,
+        "w": 700.63158,
+        "h": 635.63625
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 21
+    },
+    {
+      "id": "body_torso",
+      "name": "Torso and waist",
+      "nameZh": "躯干与腰部",
+      "group": "body",
+      "pivot": [500,554],
+      "meshCols": 40,
+      "meshRows": 38,
+      "src": "parts/detail/body_torso.png",
+      "bounds": {
+        "x": 361.71052663461535,
+        "y": 427.4678675496689,
+        "w": 276.21052673076923,
+        "h": 215.52699337748345
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 22,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,520]
+      }
+    },
+    {
+      "id": "body_chest_R_skin",
+      "name": "Right upper chest",
+      "nameZh": "右侧胸部皮肤",
+      "group": "body",
+      "pivot": [453,410],
+      "meshCols": 40,
+      "meshRows": 38,
+      "src": "parts/detail/body_chest_R_skin.png",
+      "bounds": {
+        "x": 368.44736875,
+        "y": 277.6092549668874,
+        "w": 262.7368425,
+        "h": 239.94216059602653
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 23,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,302]
+      }
+    },
+    {
+      "id": "body_chest_L_skin",
+      "name": "Left upper chest",
+      "nameZh": "左侧胸部皮肤",
+      "group": "body",
+      "pivot": [547,410],
+      "meshCols": 40,
+      "meshRows": 38,
+      "src": "parts/detail/body_chest_L_skin.png",
+      "bounds": {
+        "x": 368.44736875,
+        "y": 277.6092549668874,
+        "w": 262.7368425,
+        "h": 239.94216059602653
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 24,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,302]
+      }
+    },
+    {
+      "id": "body_chest_R",
+      "name": "Right chest panel",
+      "nameZh": "右胸支撑片",
+      "group": "body",
+      "pivot": [453,410],
+      "meshCols": 32,
+      "meshRows": 48,
+      "src": "parts/detail/body_chest_R.png",
+      "bounds": {
+        "x": 399.18421090144227,
+        "y": 299.4808582557971,
+        "w": 101.89473699519232,
+        "h": 153.67730825504415
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 25,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,302]
+      }
+    },
+    {
+      "id": "body_chest_L",
+      "name": "Left chest panel",
+      "nameZh": "左胸支撑片",
+      "group": "body",
+      "pivot": [547,410],
+      "meshCols": 32,
+      "meshRows": 48,
+      "src": "parts/detail/body_chest_L.png",
+      "bounds": {
+        "x": 498.55263210336534,
+        "y": 299.4808582557971,
+        "w": 101.89473699519232,
+        "h": 153.67730825504415
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 26,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,302]
+      }
+    },
+    {
+      "id": "body_shirt",
+      "name": "Fitted shirt",
+      "nameZh": "上衣",
+      "group": "body",
+      "pivot": [500,315],
+      "meshCols": 40,
+      "meshRows": 38,
+      "src": "parts/detail/body_shirt.png",
+      "bounds": {
+        "x": 368.44736875,
+        "y": 277.6092549668874,
+        "w": 262.7368425,
+        "h": 239.94216059602653
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 27,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,302]
+      }
+    },
+    {
+      "id": "body_shorts",
+      "name": "Shorts and waistband",
+      "nameZh": "短裤与腰头",
+      "group": "body",
+      "pivot": [500,700],
+      "meshCols": 32,
+      "meshRows": 22,
+      "src": "parts/detail/body_shorts.png",
+      "bounds": {
+        "x": 290.9736844230769,
+        "y": 521.7609271523179,
+        "w": 417.68421115384615,
+        "h": 294.66581125827815
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 28,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "jacket_torso_R",
+      "name": "Outfit · Right jacket panel",
+      "nameZh": "服装 · 右侧外套",
+      "group": "body",
+      "pivot": [351,701],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/segments/jacket_torso_R_outfit.png",
+      "bounds": {
+        "x": 242.84211,
+        "y": 361.79949,
+        "w": 193.68421,
+        "h": 381.38175
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 29,
+      "grip": {
+        "part": "body_inner",
+        "at": [384,452]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "jacket_torso_L",
+      "name": "Outfit · Left jacket panel",
+      "nameZh": "服装 · 左侧外套",
+      "group": "body",
+      "pivot": [649,701],
+      "meshCols": 20,
+      "meshRows": 28,
+      "src": "parts/segments/jacket_torso_L_outfit.png",
+      "bounds": {
+        "x": 540.94737,
+        "y": 364.40138,
+        "w": 186.94737,
+        "h": 386.12401
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 30,
+      "grip": {
+        "part": "body_inner",
+        "at": [616,452]
+      },
+      "physicsScale": 0.64
+    },
+    {
+      "id": "ribbon_drawstring_R",
+      "name": "Right drawstring · cord",
+      "nameZh": "右抽绳 · cord",
+      "group": "body",
+      "pivot": [488,706],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_R.png",
+      "bounds": {
+        "x": 416.65263,
+        "y": 600.05784,
+        "w": 119.57895,
+        "h": 148.17481
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.305,
+      "zIndex": 31,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_R_aglet",
+      "name": "Right drawstring · aglet",
+      "nameZh": "右抽绳 · aglet",
+      "group": "body",
+      "pivot": [488,706],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_R_aglet.png",
+      "bounds": {
+        "x": 416.65263,
+        "y": 600.05784,
+        "w": 119.57895,
+        "h": 148.17481
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.314,
+      "zIndex": 32,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_L",
+      "name": "Left drawstring · cord",
+      "nameZh": "左抽绳 · cord",
+      "group": "body",
+      "pivot": [512,706],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_L.png",
+      "bounds": {
+        "x": 416.65263,
+        "y": 600.05784,
+        "w": 119.57895,
+        "h": 148.17481
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.305,
+      "zIndex": 33,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_drawstring_L_aglet",
+      "name": "Left drawstring · aglet",
+      "nameZh": "左抽绳 · aglet",
+      "group": "body",
+      "pivot": [512,706],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_drawstring_L_aglet.png",
+      "bounds": {
+        "x": 416.65263,
+        "y": 600.05784,
+        "w": 119.57895,
+        "h": 148.17481
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.314,
+      "zIndex": 34,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow",
+      "name": "Waist bow · knot",
+      "nameZh": "腰部蝴蝶结 · knot",
+      "group": "body",
+      "pivot": [500,673],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow.png",
+      "bounds": {
+        "x": 404.02105,
+        "y": 587.42931,
+        "w": 146.52632,
+        "h": 127.96915
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 35,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow_left_loop",
+      "name": "Waist bow · left loop",
+      "nameZh": "腰部蝴蝶结 · left loop",
+      "group": "body",
+      "pivot": [500,673],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow_left_loop.png",
+      "bounds": {
+        "x": 404.02105,
+        "y": 587.42931,
+        "w": 146.52632,
+        "h": 127.96915
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 36,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "ribbon_waist_bow_right_loop",
+      "name": "Waist bow · right loop",
+      "nameZh": "腰部蝴蝶结 · right loop",
+      "group": "body",
+      "pivot": [500,673],
+      "meshCols": 20,
+      "meshRows": 32,
+      "src": "parts/detail/ribbon_waist_bow_right_loop.png",
+      "bounds": {
+        "x": 404.02105,
+        "y": 587.42931,
+        "w": 146.52632,
+        "h": 127.96915
+      },
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.03,
+      "zIndex": 37,
+      "grip": {
+        "part": "body_inner",
+        "at": [500,638]
+      }
+    },
+    {
+      "id": "arm_R",
+      "name": "Outfit · Right upper arm and jacket sleeve",
+      "nameZh": "服装 · 右上臂与短袖",
+      "group": "body",
+      "pivot": [372,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/segments/arm_R_outfit.png",
+      "bounds": {
+        "x": 176,
+        "y": 215,
+        "w": 255.99999823529413,
+        "h": 623.00771
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 38,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [346,499]
+      }
+    },
+    {
+      "id": "arm_R_upper_arm",
+      "name": "Right upper arm and jacket sleeve · upper arm",
+      "nameZh": "右上臂与短袖 · upper arm",
+      "group": "body",
+      "pivot": [372,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_R_upper_arm.png",
+      "bounds": {
+        "x": 176,
+        "y": 215,
+        "w": 255.99999823529413,
+        "h": 623.00771
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 39,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [346,499]
+      }
+    },
+    {
+      "id": "arm_L",
+      "name": "Outfit · Left upper arm and jacket sleeve",
+      "nameZh": "服装 · 左上臂与短袖",
+      "group": "body",
+      "pivot": [628,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/segments/arm_L_outfit.png",
+      "bounds": {
+        "x": 568.0000017647059,
+        "y": 215,
+        "w": 255.99999823529413,
+        "h": 623.00771
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 40,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [654,499]
+      }
+    },
+    {
+      "id": "arm_L_upper_arm",
+      "name": "Left upper arm and jacket sleeve · upper arm",
+      "nameZh": "左上臂与短袖 · upper arm",
+      "group": "body",
+      "pivot": [628,350],
+      "meshCols": 24,
+      "meshRows": 54,
+      "src": "parts/detail/arm_L_upper_arm.png",
+      "bounds": {
+        "x": 568.0000017647059,
+        "y": 215,
+        "w": 255.99999823529413,
+        "h": 623.00771
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 41,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [654,499]
+      }
+    },
+    {
+      "id": "hand_R",
+      "name": "Outfit · Right hand and glove",
+      "nameZh": "服装 · 右手与手套",
+      "group": "body",
+      "pivot": [372,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/hand_R_outfit.png",
+      "bounds": {
+        "x": 176,
+        "y": 669.62725,
+        "w": 229.05263,
+        "h": 168.38046
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 42,
+      "grip": {
+        "part": "sleeve_R",
+        "at": [244,725]
+      }
+    },
+    {
+      "id": "sleeve_R",
+      "name": "Outfit · Right arm warmer",
+      "nameZh": "服装 · 右袖套",
+      "group": "body",
+      "pivot": [372,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/sleeve_R_outfit.png",
+      "bounds": {
+        "x": 176,
+        "y": 459.15167,
+        "w": 229.05263,
+        "h": 307.29434
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 43
+    },
+    {
+      "id": "hand_L",
+      "name": "Outfit · Left hand and glove",
+      "nameZh": "服装 · 左手与手套",
+      "group": "body",
+      "pivot": [628,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/hand_L_outfit.png",
+      "bounds": {
+        "x": 594.94737,
+        "y": 669.62725,
+        "w": 229.05263,
+        "h": 168.38046
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 44,
+      "grip": {
+        "part": "sleeve_L",
+        "at": [756,725]
+      }
+    },
+    {
+      "id": "sleeve_L",
+      "name": "Outfit · Left arm warmer",
+      "nameZh": "服装 · 左袖套",
+      "group": "body",
+      "pivot": [628,350],
+      "meshCols": 24,
+      "meshRows": 40,
+      "src": "parts/segments/sleeve_L_outfit.png",
+      "bounds": {
+        "x": 594.94737,
+        "y": 459.15167,
+        "w": 229.05263,
+        "h": 307.29434
+      },
+      "opacity": 1,
+      "visible": true,
+      "zIndex": 45
+    },
+    {
+      "id": "hair_back_core",
+      "name": "Rear bob",
+      "nameZh": "Rear bob",
+      "group": "hair",
+      "src": "parts/ikaros/hair_back_core.png",
+      "meshCols": 40,
+      "meshRows": 44,
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": [500,245],
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.095,
+      "grip": {
+        "part": "hair_bangs",
+        "at": [500,73]
+      },
+      "zIndex": 46
+    },
+    {
+      "id": "hair_back_earpieces",
+      "name": "Earpieces",
+      "nameZh": "Earpieces",
+      "group": "hair",
+      "src": "parts/ikaros/hair_back_earpieces.png",
+      "meshCols": 40,
+      "meshRows": 44,
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": [500,172],
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0,
+      "grip": {
+        "part": "hair_bangs",
+        "at": [500,73]
+      },
+      "zIndex": 47
+    },
+    {
+      "id": "face_base",
+      "group": "head",
+      "name": "Face • skin",
+      "nameZh": "Face • skin",
+      "zIndex": 48,
+      "pivot": [500,255],
+      "meshCols": 32,
+      "meshRows": 36,
+      "src": "parts/ikaros/face_base.png",
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush_R",
+      "group": "face",
+      "name": "Cheek R",
+      "nameZh": "右腮红",
+      "pivot": [464,208.025],
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "parts/runtime/cheek-falloff.png",
+      "bounds": {
+        "x": 443,
+        "y": 196.525,
+        "w": 42,
+        "h": 23
+      },
+      "opacity": 0.28,
+      "visible": true,
+      "clipBy": "face_base",
+      "zIndex": 49
+    },
+    {
+      "id": "blush_L",
+      "group": "face",
+      "name": "Cheek L",
+      "nameZh": "左腮红",
+      "pivot": [536,208.025],
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "parts/runtime/cheek-falloff.png",
+      "bounds": {
+        "x": 515,
+        "y": 196.525,
+        "w": 42,
+        "h": 23
+      },
+      "opacity": 0.28,
+      "visible": true,
+      "clipBy": "face_base",
+      "zIndex": 50
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "Nose",
+      "group": "face",
+      "pivot": [500,208],
+      "bounds": {
+        "x": 497.75,
+        "y": 204.5,
+        "w": 4.5,
+        "h": 7
+      },
+      "src": "parts/ikaros/nose.png",
+      "meshCols": 16,
+      "meshRows": 16,
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "face_base",
+      "zIndex": 51
+    },
+    {
+      "id": "mouth_closed",
+      "group": "face",
+      "name": "Resting lips",
+      "nameZh": "Resting lips",
+      "zIndex": 52,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/ikaros/mouth_closed.png",
+      "bounds": {
+        "x": 492.5,
+        "y": 225,
+        "w": 15,
+        "h": 6
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "group": "face",
+      "name": "Eye white R",
+      "nameZh": "Eye white R",
+      "zIndex": 53,
+      "pivot": [465.8,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_R_sclera.png",
+      "bounds": {
+        "x": 438.3,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "group": "face",
+      "name": "Teal iris R",
+      "nameZh": "Teal iris R",
+      "zIndex": 54,
+      "pivot": [465.8,185.92],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/ikaros/eye_R_iris.png",
+      "bounds": {
+        "x": 451.90000000000003,
+        "y": 172.72,
+        "w": 27.8,
+        "h": 26.4
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "group": "face",
+      "name": "Starlight R",
+      "nameZh": "Starlight R",
+      "zIndex": 55,
+      "pivot": [465.8,185.92],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/runtime/eye_R_starry.png",
+      "bounds": {
+        "x": 453.7,
+        "y": 174.09799999999998,
+        "w": 24.2,
+        "h": 23.644000000000002
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "group": "face",
+      "name": "Lower lashes R",
+      "nameZh": "下睫毛 R",
+      "zIndex": 56,
+      "pivot": [465.8,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 438.3,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes R",
+      "nameZh": "Upper lashes R",
+      "zIndex": 57,
+      "pivot": [465.8,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 438.3,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "group": "face",
+      "name": "Closed eyelid R",
+      "nameZh": "Closed eyelid R",
+      "zIndex": 58,
+      "pivot": [465.8,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_R_closed.png",
+      "bounds": {
+        "x": 438.3,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "group": "face",
+      "name": "Brow R",
+      "nameZh": "Brow R",
+      "zIndex": 59,
+      "pivot": [465.8,159],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/ikaros/brow_R.png",
+      "bounds": {
+        "x": 444.8,
+        "y": 155.5,
+        "w": 42,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "group": "face",
+      "name": "Eye white L",
+      "nameZh": "Eye white L",
+      "zIndex": 60,
+      "pivot": [534.2,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_L_sclera.png",
+      "bounds": {
+        "x": 506.7,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "group": "face",
+      "name": "Teal iris L",
+      "nameZh": "Teal iris L",
+      "zIndex": 61,
+      "pivot": [534.2,185.92],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/ikaros/eye_L_iris.png",
+      "bounds": {
+        "x": 520.3000000000001,
+        "y": 172.72,
+        "w": 27.8,
+        "h": 26.4
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "group": "face",
+      "name": "Starlight L",
+      "nameZh": "Starlight L",
+      "zIndex": 62,
+      "pivot": [534.2,185.92],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/runtime/eye_L_starry.png",
+      "bounds": {
+        "x": 522.1,
+        "y": 174.09799999999998,
+        "w": 24.2,
+        "h": 23.644000000000002
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "group": "face",
+      "name": "Lower lashes L",
+      "nameZh": "下睫毛 L",
+      "zIndex": 63,
+      "pivot": [534.2,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 506.7,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "group": "face",
+      "name": "Upper lashes L",
+      "nameZh": "Upper lashes L",
+      "zIndex": 64,
+      "pivot": [534.2,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 506.7,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "group": "face",
+      "name": "Closed eyelid L",
+      "nameZh": "Closed eyelid L",
+      "zIndex": 65,
+      "pivot": [534.2,183.99],
+      "meshCols": 32,
+      "meshRows": 24,
+      "src": "parts/detail/eye_L_closed.png",
+      "bounds": {
+        "x": 506.7,
+        "y": 165.2844,
+        "w": 55,
+        "h": 37.72
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "group": "face",
+      "name": "Brow L",
+      "nameZh": "Brow L",
+      "zIndex": 66,
+      "pivot": [534.2,159],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/ikaros/brow_L.png",
+      "bounds": {
+        "x": 513.2,
+        "y": 155.5,
+        "w": 42,
+        "h": 7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "group": "face",
+      "name": "mouth cavity",
+      "nameZh": "口腔",
+      "zIndex": 67,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_cavity.png",
+      "bounds": {
+        "x": 489.3125,
+        "y": 220.258,
+        "w": 21.375,
+        "h": 15.484000000000002
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_teeth",
+      "group": "face",
+      "name": "mouth teeth",
+      "nameZh": "上齿",
+      "zIndex": 68,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_teeth.png",
+      "bounds": {
+        "x": 489.3125,
+        "y": 220.258,
+        "w": 21.375,
+        "h": 15.484000000000002
+      },
+      "visible": true,
+      "opacity": 0.88,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_cavity_tongue",
+      "group": "face",
+      "name": "mouth cavity tongue",
+      "nameZh": "内舌",
+      "zIndex": 69,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_cavity_tongue.png",
+      "bounds": {
+        "x": 489.3125,
+        "y": 220.258,
+        "w": 21.375,
+        "h": 15.484000000000002
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "group": "face",
+      "name": "mouth lip open",
+      "nameZh": "唇缘",
+      "zIndex": 70,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_lip_open.png",
+      "bounds": {
+        "x": 489.3125,
+        "y": 220.258,
+        "w": 21.375,
+        "h": 15.484000000000002
+      },
+      "visible": true,
+      "opacity": 0.78,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_pout",
+      "group": "face",
+      "name": "mouth pout",
+      "nameZh": "圆唇",
+      "zIndex": 71,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout.png",
+      "bounds": {
+        "x": 488.375,
+        "y": 220.1,
+        "w": 23.25,
+        "h": 15.8
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout_tongue",
+      "group": "face",
+      "name": "mouth pout tongue",
+      "nameZh": "圆唇舌尖",
+      "zIndex": 72,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout_tongue.png",
+      "bounds": {
+        "x": 488.375,
+        "y": 220.1,
+        "w": 23.25,
+        "h": 15.8
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_pout"
+    },
+    {
+      "id": "mouth_pout_teeth",
+      "group": "face",
+      "name": "mouth pout teeth",
+      "nameZh": "圆唇上齿",
+      "zIndex": 73,
+      "pivot": [500,228],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "parts/detail/mouth_pout_teeth.png",
+      "bounds": {
+        "x": 488.375,
+        "y": 220.1,
+        "w": 23.25,
+        "h": 15.8
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_pout"
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Side lock R",
+      "nameZh": "Side lock R",
+      "group": "hair",
+      "src": "parts/ikaros/hair_side_R.png",
+      "meshCols": 40,
+      "meshRows": 44,
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": [462,266],
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.34,
+      "grip": {
+        "part": "hair_bangs",
+        "at": [434,104]
+      },
+      "zIndex": 74
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Side lock L",
+      "nameZh": "Side lock L",
+      "group": "hair",
+      "src": "parts/ikaros/hair_side_L.png",
+      "meshCols": 40,
+      "meshRows": 44,
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "pivot": [538,266],
+      "opacity": 1,
+      "visible": true,
+      "physicsScale": 0.34,
+      "grip": {
+        "part": "hair_bangs",
+        "at": [566,104]
+      },
+      "zIndex": 75
+    },
+    {
+      "id": "hair_bangs",
+      "group": "hair",
+      "name": "Crown and fringe",
+      "nameZh": "Crown and fringe",
+      "zIndex": 76,
+      "pivot": [500,84],
+      "meshCols": 40,
+      "meshRows": 44,
+      "src": "parts/ikaros/hair_bangs.png",
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.09
+    },
+    {
+      "id": "ahoge",
+      "group": "hair",
+      "name": "Antenna",
+      "nameZh": "Antenna",
+      "zIndex": 77,
+      "pivot": [562,23],
+      "meshCols": 40,
+      "meshRows": 44,
+      "src": "parts/ikaros/ahoge.png",
+      "bounds": {
+        "x": 340,
+        "y": 0,
+        "w": 320,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1,
+      "physicsScale": 0.55,
+      "grip": {
+        "part": "hair_bangs",
+        "at": [494,57]
+      }
+    }
+  ],
+  "head9Axis": {
+    "version": 1,
+    "parallaxScale": 0,
+    "groups": {
+      "head": {
+        "bounds": {
+          "x": 416,
+          "y": 75,
+          "w": 168,
+          "h": 180
+        },
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [3,-1,-1,3,-8,-12,-12,-8,-8,-12,-12,-8,8,4,4,8]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [-1.6,2.4,2.4,-1.6,9.4,13.4,13.4,9.4,9.4,13.4,13.4,9.4,-6.6,-2.6,-2.6,-6.6]
+        },
+        "left": {
+          "dx": [5,-3.66667,-7,-5,2,-32,-35.33333,-8,2,-41.33333,-44.66667,-8,-2,-36,-39.33333,-12],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [5,7,3.66667,-5,8,35.33333,32,-2,8,44.66667,41.33333,-2,12,39.33333,36,2],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [4.7,-3.44667,-6.58,-4.7,1.88,-30.08,-33.21333,-7.52,1.88,-38.85333,-41.98667,-7.52,-1.88,-33.84,-36.97333,-11.28],
+          "dy": [3,-1,-1,3,-8,-12,-12,-8,-8,-12,-12,-8,8,4,4,8]
+        },
+        "upRight": {
+          "dx": [4.7,6.58,3.44667,-4.7,7.52,33.21333,30.08,-1.88,7.52,41.98667,38.85333,-1.88,11.28,36.97333,33.84,1.88],
+          "dy": [3,-1,-1,3,-8,-12,-12,-8,-8,-12,-12,-8,8,4,4,8]
+        },
+        "downLeft": {
+          "dx": [4.7,-3.44667,-6.58,-4.7,1.88,-30.08,-33.21333,-7.52,1.88,-38.85333,-41.98667,-7.52,-1.88,-33.84,-36.97333,-11.28],
+          "dy": [-1.6,2.4,2.4,-1.6,9.4,13.4,13.4,9.4,9.4,13.4,13.4,9.4,-6.6,-2.6,-2.6,-6.6]
+        },
+        "downRight": {
+          "dx": [4.7,6.58,3.44667,-4.7,7.52,33.21333,30.08,-1.88,7.52,41.98667,38.85333,-1.88,11.28,36.97333,33.84,1.88],
+          "dy": [-1.6,2.4,2.4,-1.6,9.4,13.4,13.4,9.4,9.4,13.4,13.4,9.4,-6.6,-2.6,-2.6,-6.6]
+        }
+      },
+      "face": {
+        "bounds": {
+          "x": 416,
+          "y": 75,
+          "w": 168,
+          "h": 180
+        },
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [3,-2.33333,-2.33333,3,-9,-14.33333,-14.33333,-9,-5,-10.33333,-10.33333,-5,4,-1.33333,-1.33333,4]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [-3,2.33333,2.33333,-3,9,14.33333,14.33333,9,5,10.33333,10.33333,5,-4,1.33333,1.33333,-4]
+        },
+        "left": {
+          "dx": [14,-13.33333,-20.66667,-8,-1,-28.33333,-35.66667,-23,-6,-33.33333,-40.66667,-28,-4,-31.33333,-38.66667,-26],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [8,20.66667,13.33333,-14,23,35.66667,28.33333,1,28,40.66667,33.33333,6,26,38.66667,31.33333,4],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [13.16,-12.53333,-19.42667,-7.52,-0.94,-26.63333,-33.52667,-21.62,-5.64,-31.33333,-38.22667,-26.32,-3.76,-29.45333,-36.34667,-24.44],
+          "dy": [3,-2.33333,-2.33333,3,-9,-14.33333,-14.33333,-9,-5,-10.33333,-10.33333,-5,4,-1.33333,-1.33333,4]
+        },
+        "upRight": {
+          "dx": [7.52,19.42667,12.53333,-13.16,21.62,33.52667,26.63333,0.94,26.32,38.22667,31.33333,5.64,24.44,36.34667,29.45333,3.76],
+          "dy": [3,-2.33333,-2.33333,3,-9,-14.33333,-14.33333,-9,-5,-10.33333,-10.33333,-5,4,-1.33333,-1.33333,4]
+        },
+        "downLeft": {
+          "dx": [13.16,-12.53333,-19.42667,-7.52,-0.94,-26.63333,-33.52667,-21.62,-5.64,-31.33333,-38.22667,-26.32,-3.76,-29.45333,-36.34667,-24.44],
+          "dy": [-3,2.33333,2.33333,-3,9,14.33333,14.33333,9,5,10.33333,10.33333,5,-4,1.33333,1.33333,-4]
+        },
+        "downRight": {
+          "dx": [7.52,19.42667,12.53333,-13.16,21.62,33.52667,26.63333,0.94,26.32,38.22667,31.33333,5.64,24.44,36.34667,29.45333,3.76],
+          "dy": [-3,2.33333,2.33333,-3,9,14.33333,14.33333,9,5,10.33333,10.33333,5,-4,1.33333,1.33333,-4]
+        }
+      },
+      "hair": {
+        "bounds": {
+          "x": 340,
+          "y": 0,
+          "w": 320,
+          "h": 300
+        },
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [6,0.66667,0.66667,6,-1,-6.33333,-6.33333,-1,-3,-8.33333,-8.33333,-3,6,0.66667,0.66667,6]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [-6,-0.66667,-0.66667,-6,1,6.33333,6.33333,1,3,8.33333,8.33333,3,-6,-0.66667,-0.66667,-6]
+        },
+        "left": {
+          "dx": [2,-0.66667,-2,-2,9,-25.66667,-27,5,10,-42,-43.33333,6,4,-32,-33.33333,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [2,2,0.66667,-2,-5,27,25.66667,-9,-6,43.33333,42,-10,0,33.33333,32,-4],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [1.88,-0.70667,-1.96,-1.88,8.88,-25.70667,-26.96,5.12,9.88,-42.04,-43.29333,6.12,3.88,-32.04,-33.29333,0.12],
+          "dy": [6,0.66667,0.66667,6,-1,-6.33333,-6.33333,-1,-3,-8.33333,-8.33333,-3,6,0.66667,0.66667,6]
+        },
+        "upRight": {
+          "dx": [1.88,1.96,0.70667,-1.88,-5.12,26.96,25.70667,-8.88,-6.12,43.29333,42.04,-9.88,-0.12,33.29333,32.04,-3.88],
+          "dy": [6,0.66667,0.66667,6,-1,-6.33333,-6.33333,-1,-3,-8.33333,-8.33333,-3,6,0.66667,0.66667,6]
+        },
+        "downLeft": {
+          "dx": [1.88,-0.70667,-1.96,-1.88,8.88,-25.70667,-26.96,5.12,9.88,-42.04,-43.29333,6.12,3.88,-32.04,-33.29333,0.12],
+          "dy": [-6,-0.66667,-0.66667,-6,1,6.33333,6.33333,1,3,8.33333,8.33333,3,-6,-0.66667,-0.66667,-6]
+        },
+        "downRight": {
+          "dx": [1.88,1.96,0.70667,-1.88,-5.12,26.96,25.70667,-8.88,-6.12,43.29333,42.04,-9.88,-0.12,33.29333,32.04,-3.88],
+          "dy": [-6,-0.66667,-0.66667,-6,1,6.33333,6.33333,1,3,8.33333,8.33333,3,-6,-0.66667,-0.66667,-6]
+        }
+      }
+    },
+    "parts": {
+      "hair_bangs": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      },
+      "face_base": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      },
+      "hair_back_core": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      },
+      "hair_side_R": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      },
+      "hair_side_L": {
+        "center": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "left": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "right": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "up": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "down": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "upRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downLeft": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        },
+        "downRight": {
+          "dx": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+          "dy": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+        }
+      }
+    }
+  },
+  "expressionAxes": {
+    "openMouth": 0,
+    "closedMouth": 0
+  },
+  "faceTurn": {
+    "chinHeight": 1.01
+  }
+}
