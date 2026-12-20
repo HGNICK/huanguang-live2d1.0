@@ -23,15 +23,24 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 [版本摘要 / Release summaries](logs/versions.md) · [分层图 / Layer maps](logs/design.md) · [检查日志 / Tests](logs/README.md) · [源码与许可 / Source and license](studio-patch/README.md)
 
+## 幻光 1.27 发束与面部透视对比 / Huanguang fringe and face perspective
+
+[仅加载幻光 / Character only](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [分层与测试 / Layers and tests](logs/README.md#ribbons-1-27)
+
+在线预览仅载入幻光正视角色，不载入素体或面捕插件。上排为上次更新，下排为本次更新。保留银白短发、粉色发尾、蓝眼睛和原有服装。刘海内的细束单独摆动，斜向转头时远眼收窄，鼻尖、嘴唇和下巴的位移各不相同。  
+The character-only preview loads dressed Huanguang without the mannequin or camera plugin. The lower row shows the updated fringe and diagonal turns. Huanguang retains the silver bob, pink tips, blue eyes and outfit. Fine strands move with their locks, while the nose leads the lips and chin through a turn.
+
+![幻光正视与斜向转头 / Huanguang front and diagonal turns](logs/ribbons-1.27.webp)
+
 ## 幻光 1.27 柔影与面捕对比 / Huanguang 1.27 shading and capture
 
-[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [柔影开关 / Shading comparison](logs/shading-1.27.webp) · [动作 / Motion](logs/detail-motion-1.27.mp4) · [更新与验证 / Notes and tests](logs/README.md#detail-1-27)
+[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [柔影开关 / Shading comparison](logs/shading-1.27.webp) · [动作 / Motion](logs/detail-motion-1.27.mp4) · [更新与验证 / Notes and tests](logs/README.md#detail-1-27)
 
 ![幻光发丝、眼部高光与眨眼对比 / Hair detail, eye reflections and blink response](logs/detail-1.27.webp)
 
 ## 幻光 1.27 头部转向对比 / Huanguang 1.27 head turns
 
-[近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [头部制作与验证 / Head workflow and tests](logs/README.md#head-1-27)
+[近景 / Close-up](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [头部制作与验证 / Head workflow and tests](logs/README.md#head-1-27)
 
 ![幻光头部转向对比 / Huanguang head turns](logs/head-1.27.webp)
 
@@ -43,7 +52,7 @@ The supplied archive contains Studio 1.0.0 and model `3.0.0-commercial-nb3-full`
 
 ## 幻光正视与素体对比 / Dressed front and mannequin
 
-[正视 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual) · [素体 / Mannequin](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-base&mode=manual) · [1.26.0 记录与测试 / Notes and tests](logs/README.md#v1-26-0) · [源码补丁 / Studio patch](studio-patch/README.md)
+[正视 / Front](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual) · [素体 / Mannequin](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang-base&mode=manual) · [1.26.0 记录与测试 / Notes and tests](logs/README.md#v1-26-0) · [源码补丁 / Studio patch](studio-patch/README.md)
 
 默认显示服装。选择「幻光 · 素体」单独查看十七片关节模型。网页端请开启九轴和正视跟随，独立肘部控制需要本地补丁。  
 Front opens dressed. Select **Huanguang · Mannequin** for the 17-piece base. Enable nine-axis motion and Front camera follow on the hosted site. Independent elbows require the local patch.
@@ -55,7 +64,7 @@ Front opens dressed. Select **Huanguang · Mannequin** for the 17-piece base. En
 幻光使用一套正视绑定。颈根与躯干中线位于 X = 500，耳机素材仅存档。以下截图均为幻光，左栏为 1.24，右栏为 1.25。<br>
 Huanguang uses one Front rig. The neck and torso share the X = 500 centerline. The headphones are archived separately. Both columns show Huanguang, with 1.24 on the left and 1.25 on the right.
 
-[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [模拟动作 / Motion](logs/motion-1.25.mp4) · [袖口 / Sleeves](logs/sleeves-1.25.webp) · [九点与镜像 / Head turns](logs/turns-1.25.webp) · [检查记录 / Tests](logs/README.md) · [1.24](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md)
+[在线近景 / Studio](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual&zoom=1.85&panY=-0.85) · [模拟动作 / Motion](logs/motion-1.25.mp4) · [袖口 / Sleeves](logs/sleeves-1.25.webp) · [九点与镜像 / Head turns](logs/turns-1.25.webp) · [检查记录 / Tests](logs/README.md) · [1.24](https://github.com/HGNICK/huanguang-live2d1.0/blob/9acf1d3ec547022bd6a9ececb5409b4ca1bfd48e/README.md)
 
 ### 发顶与发梢 / Crown and tips
 

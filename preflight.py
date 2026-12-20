@@ -27,13 +27,10 @@ def inspect_pack(root, character):
     require(len(ids)==len(parts) and 100<=len(parts)<=128, 'Unexpected part count or duplicate ID')
     require(len({p['zIndex'] for p in parts})==len(parts), 'Ambiguous draw order')
     by_id = {p['id']:p for p in parts}
-    require(by_id['headphones']['visible'] is False, 'Keep headset hidden pending user review')
+    require('headphones' not in by_id, 'Headphones must stay archived')
     require(rig['headPivot'][0] == rig['neckPivot'][0], 'Head and neck centerlines differ')
     axis = rig['neckPivot'][0]
     require(axis==rig['canvasWidth']/2==500 and rig['canvasHeight']==1530,'Canvas center')
-    hp=by_id['headphones']
-    require(hp['group']=='accessory' and hp.get('attach')=='head' and hp['grip']['part']=='face_base','Head mount')
-    require(hp['pivot'][0]==hp['grip']['at'][0]==axis,'Headset center')
     front=[p for p in parts if p['id'].startswith('hair_bangs') and not p['id'].endswith('_fine26')]
     require([int(p['name'][:2]) for p in front]==[1,2,9,3,5,7,4,6,8],'Forelock order')
     require(front[0]['physicsScale']==0 and all(p['grip']['part']=='hair_bangs' and p['physicsScale']>0 for p in front[1:]),'Root bindings')
@@ -107,10 +104,11 @@ def inspect_pack(root, character):
     gaze = read(pack)['render']['eyeGaze']
     require(rig['head9Axis']['parallaxScale']==0, 'Extra head parallax')
     for direction, limit in [('X',2),('Y',1.25)]:
-        values = {v for k,v in gaze.items() if k.endswith(direction)}
+        values = {v for k,v in gaze.items() if k.endswith(direction) and not k.startswith('highlightMain')}
+        require(all(0 < v <= limit for k,v in gaze.items() if k.endswith(direction)), 'Gaze bounds')
         require(len(values)==1 and 0<next(iter(values))<=limit,'Inconsistent gaze')
     require(read(pack)['id']==character and read(pack)['rig']=='rig.json','Unexpected model')
-    require(rig['version']=='1.26.0','Patch version mismatch')
+    require(rig['version']=='1.27.0','Patch version mismatch')
     links = {p['id']:p['grip']['part'] for p in parts if 'grip' in p}
     for p in parts:
         node = p['id']

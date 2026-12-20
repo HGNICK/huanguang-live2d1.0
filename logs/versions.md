@@ -17,6 +17,7 @@ Select a version for its notes or a commit for its files. The table covers Huang
 
 | 详情 / Details | 幻光更新 | Huanguang changes | 快照 / Snapshot |
 | --- | --- | --- | --- |
+| [1.27 发束透视 / Fringe](README.md#ribbons-1-27) | 更新细束遮罩，调整斜向眼线和下巴透视。 | Rebind fine strands and refine the eye line and chin in diagonal turns. | [转向对比 / Comparison](ribbons-1.27.webp) |
 | [1.27 柔影 / Shading](README.md#detail-1-27) | 恢复刘海和眼周柔影，优化发丝、高光与眨眼。 | Restore fringe and eyelid shading, refine hair and stabilize blinks. | [柔影对比 / Comparison](shading-1.27.webp) |
 | [1.27 头部 / Head](README.md#head-1-27) | 五层校准，耳机仅存档。 | Five-layer alignment and depth cues in head turns. Headphones archived. | [转向对比 / Turns](head-1.27.webp) |
 | [1.27.0](README.md#v1-27-0) | API 分层后逐组生成后发、侧发与刘海。 | API separation followed by rear, temple and fringe generation. | [发束对比 / Comparison](hair-1.27.webp) |

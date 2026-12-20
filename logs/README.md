@@ -8,6 +8,45 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="ribbons-1-27"></a>
+
+## 幻光 1.27 发束与面部透视对比 / Huanguang fringe and face perspective
+
+2026-12-20 · [基线 / Baseline](https://github.com/HGNICK/huanguang-live2d1.0/tree/7ec6aa3d8a7458a3176972d9247bfd4ef062032d) · [前后对比 / Before and after](ribbons-1.27.webp) · [发束 / Strand data](ribbons-1.27.csv) · [转向 / Head motion](ribbon-turns-1.27.csv) · [表情 / Expressions](ribbon-gaze-1.27.csv)
+
+幻光原有的 51 片头发包括三个固定底层、24 束主发和 24 片细束。通过两次图像 API 调用，先生成刘海分束图，再提取细束透明层。沿用已有的 RouteK 墨线和高光遮罩。自动对齐后将细束绑定到现有网格，保留外轮廓与发根。未在本次更新中调用 RouteK，未上传参考图。
+
+Two image API passes on Huanguang’s fringe produced the [cel layer](../characters/huanguang/source/fringe-cel-1.27.png) and [isolated strands](../characters/huanguang/source/fringe-ribbons-1.27.png). The [registration tool](../tools/strand-projection-1.27.mjs) fits one transparent layer across the fringe. It also reuses six saved RouteK ink and highlight maps. No new RouteK calls or manual cuts were made. The rig retains 3 fixed bases, 24 primary locks and 24 separately moving fine meshes. No reference pack or capture frames are included.
+
+24 组细束中，透明度达到 128 的纹理像素合计由 42,743 增至 51,771。透明区域边界不变。正面五官、眼周柔影、衣装和素体保持原样。侧转时鼻尖先于嘴唇，下巴稍后。斜向转头时眼线随俯仰变化。
+
+Across all 24 fine meshes the number of texels with alpha at least 128 rose from 42,743 to 51,771. Each pair kept the same nonzero coverage at rest, with a maximum composite alpha difference below 0.48 out of 255. Face and outfit textures are unchanged. At 30° yaw and zero pitch the far eye measures 18.33 model units versus 28.45 for the near eye. The eye line tilts with combined yaw and pitch. At neutral the grids retain the original positions.
+
+在应用 1.27 补丁的 Studio 中完成 15 个头位与 8 组表情渲染。测试通过 477 项，跳过 3 项。预检同步更新耳机归档状态、版本号和眼部高光跟随范围。  
+The supplied Studio with its 1.27 patch rendered 15 head poses and 8 expression and gaze cases. Its test suite passed 477 checks and skipped 3. Preflight now checks the archived headset, 1.27 version and separate catchlight travel.
+
+### 左右对称与在线预览 / Symmetry and preview
+
+[对称检查 / Paired bindings](mirror-1.27.csv) · [正视角色 / Character only](https://live2d.misakamikoto.tech/?pkg=HGNICK/huanguang-live2d1.0@huanguang-only&char=huanguang&mode=manual&zoom=1.85&panY=-0.85)
+
+校正外侧刘海相差一个模型单位的轴心与发根。后发、侧发和外侧刘海共 18 对网格的发根、轴心和摆幅左右匹配。保留中间刘海的不对称分缝。预览分支只包含正视角色及其所需素材和署名，主分支保留完整项目。
+
+The two outer fringe pivots and roots each moved half a unit per axis to remove the mismatch. Eighteen mirrored mesh pairs now have equal motion gains and mirrored pivots and roots. The central sweep remains asymmetric. Across 416 hair rows wider than a quarter of the texture at half opacity, median absolute midpoint drift was zero and the maximum was 3 units on a 1,000-unit canvas. Seven pairs of eye layers have matched pivots and sizes. The character-only branch serves a single 111-part rig, with no hidden mannequin parts, secondary packs, camera or plugins.
+
+### 复测 / Reproduction
+
+Use a fresh copy, Node 24, sharp, esbuild, Playwright and the [patched Studio](../studio-patch/README.md). BASE points to the baseline checkout, STUDIO to the patched source and OUT to a scratch directory. Run from the project root.
+
+~~~sh
+node tools/strand-projection-1.27.mjs "$BASE"
+node tools/mirror-1.27.mjs
+python3 preflight.py
+node tools/turns.mjs "$STUDIO" "$OUT/turns"
+node logs/tests/detail.mjs "$STUDIO" "$OUT/gaze"
+node logs/tests/ribbons-1.27.mjs "$BASE" "$OUT/turns" "$OUT/gaze"
+node logs/tests/capture-1.27.mjs "$STUDIO"
+~~~
+
 <a name="detail-1-27"></a>
 
 ## 幻光 1.27 柔影与面捕对比 / Huanguang 1.27 shading and capture
