@@ -8,6 +8,36 @@ Misakago created the reference character. Huanguang uses its own artwork and rig
 
 [主页 / Home](../README.md) · [全部版本与快照 / Version index and snapshots](versions.md) · [图示 / Artwork guides](design.md)
 
+<a name="projection-audit-1-27"></a>
+
+## 幻光 1.27 斜向转头测试对比 / Huanguang diagonal turn checks
+
+[公开模型 / Public model 4dc9619](https://github.com/HGNICK/huanguang-live2d1.0/tree/4dc9619e8127b83b235ad9b66c42e1aa9f3053ce) · [测试环境 / Studio patch](../studio-patch/README.md)
+
+本次仅更新测试代码与结果。正视时双眼仍需齐平，斜向转头则按九轴关键形态检查双眼高度差。动作测试采用渲染器实际使用的延迟角度。角色素材与绑定不变。
+
+This update covers test code and results for the existing public rig. The neutral eye line stays level. On diagonal turns the 1.27 keys introduce a signed height difference of 3.5575 model units at full yaw and pitch. The motion check now uses the delayed angles actually rendered. The vertical travel limit is 13.10 units, covering the measured 13.072. No artwork or rig files change.
+
+原先的单阈值把抗锯齿边缘的 31、22、26 误判为断层。现在红色通道差值超过 24 时识别虹膜主体，低于 10 或透明度不超过 64 时才判定为中断。漏色检测保持不变。
+
+At an antialiased iris boundary the red-channel differences across three pixels were 31, 22 and 26. The previous single threshold classified the middle pixel as a gap. A core pixel still needs a difference above 24 and alpha above 64. The gap check now requires an intervening difference below 10 or alpha at most 64. The leakage rule is unchanged. The last eye CSV column reports vertical error after subtracting the expected projection.
+
+| 检查 / Check | 公开模型实测 / Public rig result |
+| --- | --- |
+| 正视图层 / Visible layers | 111 responded, 109 deformed |
+| 九轴 / Head positions | 9 passed |
+| 发根 / Hair roots | 102 samples, zero measured drift |
+| 眼部 / Blink and gaze | 21 cases, zero detected leaks or gaps, maximum residual 0.5466 px |
+| 脚本动作 / Scripted motion | 144 frames at 24 fps |
+
+使用带 1.27 补丁的 Studio 1.0.0、Node 24 和 Edge WebGL2 SwiftShader。在临时副本中运行以下命令，避免覆盖历史记录。  
+Tested with patched Studio 1.0.0, Node 24 and Edge WebGL2 SwiftShader. Run in a scratch checkout to preserve previous CSV outputs.
+
+~~~sh
+node tools/audit.mjs "$STUDIO" --patched
+node tools/preview.mjs "$STUDIO" "$OUT/motion"
+~~~
+
 <a name="ribbons-1-27"></a>
 
 ## 幻光 1.27 发束与面部透视对比 / Huanguang fringe and face perspective

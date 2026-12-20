@@ -56,7 +56,7 @@ try{
   assert.equal(locks.length,102)
   assert.equal(eyes.length,21);assert.equal(motion.length,20)
   for(const [prefix,columns,results] of [
-   ['eyes','open,gaze,iris_pixels_R,iris_pixels_L,height_R,height_L,leaks,holes,dy_render_px',eyes],
+   ['eyes','open,gaze,iris_pixels_R,iris_pixels_L,height_R,height_L,leaks,holes,dy_residual_px',eyes],
    ['torso','part,x,y,bust_y,bust_x,dx,dy',motion]
   ])fs.writeFileSync(path.join(root,'logs',prefix+'-1.27'+tag+'.csv'),[columns,...results.map(a=>a.join(','))].join('\n')+'\n')
   for(const [id,{x,y}] of Object.entries(meshGrid)){

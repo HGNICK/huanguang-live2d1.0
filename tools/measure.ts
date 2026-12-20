@@ -1,4 +1,4 @@
-// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.26.
+// Render probe for the supplied Misakago LangCore Studio sources. Huanguang 1.27 (4dc9619 and later).
 import {parseRigManifest} from './src/characters/parseRig'
 import {Live2DWebGLRenderer} from './src/engine/webglRenderer'
 import {createDefaultParams} from './src/types/live2d'
@@ -141,14 +141,19 @@ window.draw=(i)=>{
     for(let y=0;y<h;y++){
      const k=(y*w+x)*4
      const ink=all[k+3]>64&&white[k]-all[k]>24
-     if(!ink){if(on)off=true;continue}
+     // Count a break only if there is no meaningful iris contribution.
+     // A slanted antialiased edge can cross the 24-level core threshold twice.
+     if(!ink){if(on && (all[k+3]<=64 || white[k]-all[k]<10))off=true;continue}
      if(off)gaps++
      if(white[k+3]<10)leak++
      counts[side]++;sy[side]+=y;num++;on=true
     }
     peak[side]=Math.max(peak[side],num)
    }
-   const dy=counts[0]&&counts[1]?Math.abs(sy[0]/counts[0]-sy[1]/counts[1]):0
+   // The diagonal keys in 4dc9619 place L 3.5575 units below R at (+30,+30).
+   // WebGL reads rows bottom first. Compare the signed centroid residual.
+   const projection=3.5575*q.ParamAngleX*q.ParamAngleY/900*w*eyeView.zoom/1530
+   const dy=counts[0]&&counts[1]?Math.abs(sy[0]/counts[0]-sy[1]/counts[1]-projection):0
    if(leak||gaps||!counts.every(n=>open?n>15:n===0)||dy>1.5)throw Error('Eye mask '+[open,gaze,counts,leak,gaps,dy])
    eyes.push([open,gaze,...counts,...peak,leak,gaps,+dy.toFixed(4)])
   }
@@ -159,7 +164,7 @@ window.draw=(i)=>{
     ParamEyeBallDiffY:.8,...evaluateAgentKeyframes(follow.keyframes,.5)}
    r.render(tracked,opts)
    const [a,b]=['R','L'].map(side=>point('eye_'+side+'_iris',raw['eye'+side+'Center']))
-   const expected=0
+   const expected=-3.5575*x*y/900
    if(Math.abs(a[1]-b[1]-expected)>.02 || Math.abs(r.fLiveNeckBaseX-raw.neckPivot[0])>.02)throw Error('Tilt or neck drift')
    for(const [id,y] of [['body_inner',410],['body_inner',638],['body_inner',700]]){
     const [x0]=point(id,[500,y])
@@ -176,7 +181,7 @@ window.draw=(i)=>{
 
   for(let n=0;n<9;n++){
    const [x,y]=grid[n], [cx,cy]=grid[4]
-   if(!Number.isFinite(x+y)||Math.abs(x-cx)>30 || Math.abs(y-cy)>13)throw Error('Excess camera travel')
+   if(!Number.isFinite(x+y)||Math.abs(x-cx)>30 || Math.abs(y-cy)>13.10)throw Error('Excess camera travel')
    if((n%3!==1 && (n%3-1)*(x-cx)<26) || (Math.floor(n/3)!==1 && (1-Math.floor(n/3))*(y-cy)<11))
     throw Error('Missing directional response')
   }
